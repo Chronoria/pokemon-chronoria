@@ -81,7 +81,7 @@ Pokedex = Venusaur's flower is said to take on vivid colors if it gets plenty of
 Generation = 1
 Flags = InheritFormWithEverStone
 #-------------------------------
-[VENUSAUR,3]
+[VENUSAUR,2]
 FormName = Mega Bisaflor X
 MegaStone = VENUSAURITEX
 BaseStats = 100,100,123,50,122,130
@@ -94,7 +94,7 @@ Pokedex = In order to support its flower, which has grown larger due to Mega Evo
 Generation = 1
 UnmegaForm = 0
 #-------------------------------
-[VENUSAUR,2]
+[VENUSAUR,3]
 FormName = Mega Bisaflor Y
 MegaStone = VENUSAURITEY
 Types = GRASS,POISON
@@ -216,19 +216,6 @@ Pokedex = Its bond with its Trainer is the source of its power. It boasts speed 
 Generation = 6
 Color = Red
 UnmegaForm = 1
-#-------------------------------
-[CHARIZARD,4]
-FormName = Mega Glurak Z
-MegaStone = CHARIZARDITEZ
-Types = DRAGON,FIRE
-BaseStats = 78,144,124,65,103,120
-BaseExp = 317
-Abilities = FLAMEBODY
-HiddenAbilities = FLAMEBODY
-Height = 28.0
-Weight = 9999.9
-Pokedex = This colossal, flame-winged figure of a Charizard was brought about by Gigantamax energy.
-Generation = 8
 #-------------------------------
 [SQUIRTLE,1]
 FormName = Kanto
@@ -4362,9 +4349,106 @@ Color = White
 Habitat = Forest
 Evolutions = NOCTOWL,Level,20
 #-------------------------------
+[CHIMCHAR,1]
+FormName = Sinnoh
+Types = FIRE
+BaseStats = 44,58,44,61,58,44
+GenderRatio = FemaleOneEighth
+GrowthRate = Parabolic
+BaseExp = 62
+EVs = SPEED,1
+CatchRate = 45
+Happiness = 50
+Abilities = BLAZE
+HiddenAbilities = IRONFIST
+Moves = 1,LEER,1,SCRATCH,6,EMBER,9,TAUNT,15,FURYSWIPES,17,FLAMEWHEEL,23,NASTYPLOT,25,TORMENT,31,FACADE,33,FIRESPIN,39,ACROBATICS,41,SLACKOFF,47,FLAMETHROWER
+TutorMoves = ACROBATICS,AGILITY,BRICKBREAK,BULKUP,BURNINGJEALOUSY,DIG,DOUBLEEDGE,ENCORE,ENDEAVOR,ENDURE,FACADE,FAKETEARS,FIREBLAST,FIREPLEDGE,FIREPUNCH,FIRESPIN,FLAMECHARGE,FLAMETHROWER,FLAREBLITZ,FLING,FOCUSPUNCH,GRASSKNOT,GUNKSHOT,HEATWAVE,HELPINGHAND,HIDDENPOWER,KNOCKOFF,LOWKICK,LOWSWEEP,METRONOME,MUDSLAP,NASTYPLOT,OVERHEAT,POISONJAB,PROTECT,PSYCHUP,REST,ROCKSLIDE,ROCKTOMB,SHADOWCLAW,SLEEPTALK,STEALTHROCK,SUBSTITUTE,SUNNYDAY,SWIFT,SWORDSDANCE,TAKEDOWN,TAUNT,TEMPERFLARE,THIEF,THUNDERPUNCH,UPROAR,UTURN,VACUUMWAVE,WILLOWISP,ZENHEADBUTT
+EggMoves = COUNTER,DOUBLEKICK,ENCORE,FAKEOUT,FIREPUNCH,FOCUSENERGY,HEATWAVE,HELPINGHAND,SWITCHEROO,THUNDERPUNCH
+EggGroups = Field,Humanlike
+HatchSteps = 5120
+Height = 0.5
+Weight = 6.2
+Color = Brown
+Shape = BipedalTail
+Habitat = Forest
+Category = Chimp
+Pokedex = It agilely scales sheer cliffs to live atop craggy mountains. Its fire is put out when it sleeps.
+Generation = 4
+Flags = InheritFormWithEverStone
+Evolutions = MONFERNO,Level,14
+#-------------------------------
+[MONFERNO,1]
+FormName = Sinnoh
+Types = FIRE,FIGHTING
+BaseStats = 64,78,52,81,78,52
+GenderRatio = FemaleOneEighth
+GrowthRate = Parabolic
+BaseExp = 142
+EVs = SPECIAL_ATTACK,1,SPEED,1
+CatchRate = 45
+Happiness = 50
+Abilities = BLAZE
+HiddenAbilities = IRONFIST
+Moves = 0,MACHPUNCH,1,LEER,1,EMBER,1,SCRATCH,9,TAUNT,16,FURYSWIPES,19,FLAMEWHEEL,26,FEINT,29,TORMENT,36,CLOSECOMBAT,39,FIRESPIN,46,ACROBATICS,49,SLACKOFF,56,FLAREBLITZ
+TutorMoves = ACROBATICS,AGILITY,BRICKBREAK,BULKUP,BURNINGJEALOUSY,CLOSECOMBAT,DIG,DOUBLEEDGE,DRAINPUNCH,ENCORE,ENDEAVOR,ENDURE,FACADE,FAKETEARS,FIREBLAST,FIREPLEDGE,FIREPUNCH,FIRESPIN,FLAMECHARGE,FLAMETHROWER,FLAREBLITZ,FLING,FOCUSBLAST,FOCUSPUNCH,GRASSKNOT,GUNKSHOT,HEATWAVE,HELPINGHAND,HIDDENPOWER,KNOCKOFF,LASHOUT,LOWKICK,LOWSWEEP,METRONOME,MUDSLAP,NASTYPLOT,OVERHEAT,POISONJAB,PROTECT,PSYCHUP,REST,REVERSAL,ROCKSLIDE,ROCKTOMB,SHADOWCLAW,SLEEPTALK,SMACKDOWN,STEALTHROCK,SUBSTITUTE,SUNNYDAY,SWIFT,SWORDSDANCE,TAKEDOWN,TAUNT,TEMPERFLARE,THIEF,THUNDERPUNCH,UPPERHAND,UPROAR,UTURN,VACUUMWAVE,WILLOWISP,ZENHEADBUTT
+EggGroups = Field,Humanlike
+HatchSteps = 5120
+Height = 0.9
+Weight = 22.0
+Color = Brown
+Shape = BipedalTail
+Habitat = Forest
+Category = Playful
+Pokedex = To intimidate attackers, it stretches the fire on its tail to make itself appear bigger.
+Generation = 4
+Flags = InheritFormWithEverStone
+Evolutions = INFERNAPE,Level,36
+#-------------------------------
 [INFERNAPE,1]
+FormName = Sinnoh
+Types = FIRE,FIGHTING
+BaseStats = 76,104,71,108,104,71
+GenderRatio = FemaleOneEighth
+GrowthRate = Parabolic
+BaseExp = 267
+EVs = ATTACK,1,SPECIAL_ATTACK,1,SPEED,1
+CatchRate = 45
+Happiness = 50
+Abilities = BLAZE
+HiddenAbilities = IRONFIST
+Moves = 0,SLACKOFF,0,TAUNT,0,CLOSECOMBAT,1,LEER,1,EMBER,1,MACHPUNCH,1,SCRATCH,16,FURYSWIPES,19,FLAMEWHEEL,26,FEINT,29,TORMENT,42,FIRESPIN,47,FLAREBLITZ,52,ACROBATICS,58,CALMMIND,65,RAGINGFURY
+TutorMoves = ACROBATICS,AERIALACE,AGILITY,AURASPHERE,BLASTBURN,BODYSLAM,BRICKBREAK,BULKUP,BULLDOZE,BURNINGJEALOUSY,CALMMIND,CLOSECOMBAT,COACHING,DIG,DOUBLEEDGE,DRAINPUNCH,EARTHQUAKE,ENCORE,ENDEAVOR,ENDURE,FACADE,FAKETEARS,FIREBLAST,FIREPLEDGE,FIREPUNCH,FIRESPIN,FLAMECHARGE,FLAMETHROWER,FLAREBLITZ,FLING,FOCUSBLAST,FOCUSPUNCH,GIGAIMPACT,GRASSKNOT,GUNKSHOT,HEATWAVE,HELPINGHAND,HIDDENPOWER,HYPERBEAM,KNOCKOFF,LASHOUT,LOWKICK,LOWSWEEP,METRONOME,MUDSLAP,NASTYPLOT,OVERHEAT,POISONJAB,PROTECT,PSYCHUP,PYROBALL,REST,REVERSAL,ROAR,ROCKSLIDE,ROCKTOMB,SCARYFACE,SCORCHINGSANDS,SHADOWCLAW,SLEEPTALK,SMACKDOWN,SOLARBEAM,STEALTHROCK,STONEEDGE,SUBSTITUTE,SUNNYDAY,SWIFT,SWORDSDANCE,TAKEDOWN,TAUNT,TEMPERFLARE,THIEF,THROATCHOP,THUNDERPUNCH,UPPERHAND,UPROAR,UTURN,VACUUMWAVE,WILLOWISP,ZENHEADBUTT
+EggGroups = Field,Humanlike
+HatchSteps = 5120
+Height = 1.2
+Weight = 55.0
+Color = Brown
+Shape = BipedalTail
+Habitat = Forest
+Category = Flame
+Pokedex = It uses a special kind of martial arts involving all its limbs. Its fire never goes out.
+Generation = 4
+Flags = InheritFormWithEverStone
+#-------------------------------
+[INFERNAPE,2]
 FormName = Mega Panferno
-MegaStone = INFERNAPENITE
+MegaStone = INFERNAPENITEX
+Types = FIRE,POISON
+BaseStats = 80,85,105,100,155,109
+BaseExp = 315
+Abilities = TOXICCHAIN
+HiddenAbilities = TOXICCHAIN
+Height = 1.4
+Weight = 68.0
+Color = Purple
+Category = Toxic Flame
+Pokedex = Die Mega-Entwicklung lässt das Gift in seiner Mähne auflodern. Jeder Treffer legt dem Gegner eine Kette aus Toxinen an, die ihn langsam auszehrt.
+UnmegaForm = 0
+Generation = 9
+#-------------------------------
+[INFERNAPE,3]
+FormName = Mega Panferno
+MegaStone = INFERNAPENITEY
 Types = FIRE,FIGHTING
 BaseStats = 86,134,81,132,133,81
 BaseExp = 240
@@ -4372,7 +4456,10 @@ Abilities = IRONFIST
 HiddenAbilities = DEFIANT
 Height = 1.8
 Weight = 62.0
+Color = Brown
+Category = Flame
 Pokedex = A legendary warrior said to descend from the heavens. It overwhelms foes with blazing speed and its enchanted staff.
+UnmegaForm = 1
 Generation = 9
 #-------------------------------
 [TRAPINCH,1]

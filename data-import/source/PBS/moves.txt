@@ -7836,7 +7836,7 @@ Flags = CanProtect,CanMirrorMove
 Description = Die Attacke schadet dem Gegner ohne zusätzliche Effekte.
 #-------------------------------
 [ROCKSLIDE]
-Name = Rock Slide
+Name = Steinhagel
 Type = ROCK
 Category = Physical
 Power = 75
@@ -7862,7 +7862,7 @@ EffectChance = 10
 Description = Fügt Schaden zu und erhöht mit 10% Chance alle Statuswerte des Anwenders.
 #-------------------------------
 [ROCKTOMB]
-Name = Rock Tomb
+Name = Felsgrab
 Type = ROCK
 Category = Physical
 Power = 60

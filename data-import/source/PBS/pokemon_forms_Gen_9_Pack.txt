@@ -187,16 +187,15 @@ Generation = 2
 Flags = InheritFormWithEverStone
 RaidRanks = 3,4,5
 #-------------------------------
-[TYPHLOSION,2]
+[TYPHLOSION,3]
 FormName = Mega Tornupto
-MegaStone = TORNUPTONITX
+MegaStone = TORNUPTONITY
 Types = FIRE
 BaseStats = 78,110,80,95,175,110
 Abilities = BLAZE
 HiddenAbilities = FLASHFIRE
 Category = Volcano
 Color = Yellow
-UnmegaForm = 1
 BaseExp = 350
 Pokedex = Mega Tornupto bündelt extreme Hitze in seinem Körper und entfesselt zerstörerische Flammenausbrüche, die ganze Felder in Brand setzen.
 UnmegaForm = 1
@@ -283,9 +282,9 @@ Pokedex = It opens its huge mouth to intimidate enemies. In battle, it runs usin
 Generation = 2
 Flags = InheritFormWithEverStone
 #-------------------------------
-[FERALIGATR,2]
+[FERALIGATR,3]
 FormName = Mega Impergator
-MegaStone = FERALIGITEX
+MegaStone = FERALIGITEY
 Types = WATER,DRAGON
 BaseStats = 85,160,125,78,89,93
 BaseExp = 315
@@ -297,9 +296,9 @@ Pokedex = With its arms and hoodlike fin, this Pokémon forms a gigantic set of 
 UnmegaForm = 1
 Generation = 9
 #-------------------------------
-[FERALIGATR,3]
+[FERALIGATR,2]
 FormName = Mega Impergator
-MegaStone = FERALIGITEY
+MegaStone = FERALIGITEX
 Types = ICE,DRAGON
 BaseStats = 85,160,89,78,125,93
 Abilities = SLUSHRUSH
@@ -1796,9 +1795,9 @@ Pokedex = Die Mega-Entwicklung lässt seinen Drachenzorn überkochen. Sein Atem 
 Generation = 6
 UnmegaForm = 1
 #-------------------------------
-[TYPHLOSION,3]
+[TYPHLOSION,2]
 FormName = Mega Tornupto
-MegaStone = TORNUPTONITY
+MegaStone = TORNUPTONITX
 Types = FIRE,GHOST
 BaseStats = 80,80,98,105,160,110
 BaseExp = 350

@@ -35991,7 +35991,7 @@ Event Name: EV049
 
 Page #1
 Conditions
-None
+Variable 0001: Temp Pokemon Choice is 0 or above
 
 Graphic: TALONFLAME
 
@@ -36006,8 +36006,83 @@ Trigger: Action Button
 List of Event Commands:
 @>Script: $bag.add(:RARECANDY,999)
 @>Script: $bag.add(:MASTERBALL,999)
+@>Script: $bag.add(:POTION, 10)
+:       : $bag.add(:SUPERPOTION, 10)
+:       : $bag.add(:HYPERPOTION, 10)
+:       : $bag.add(:OLDROD)
+:       : $bag.add(:GOODROD)
+:       : $bag.add(:SUPERROD)
+:       : $bag.add(:CUTITEM)
+:       : $bag.add(:STRENGTHITEM)
+:       : $bag.add(:FLASHITEM)
+:       : $bag.add(:ROCKSMASHITEM)
+@>Script: $bag.add(:HEADBUTTITEM)
+@>Script: $bag.add(:EXPLORERKIT)
+@>Script: $bag.add(:CABLECARTICKET)
+@>Script: $bag.add(:BLUESTONE)
+@>Script: $bag.add(:MEDALBOX)
+@>Script: $bag.add(:EGGINCUBATOR)
+@>Control Switches: [0004: Defeated Gym 1] = ON
+@>Control Switches: [0005: Defeated Gym 2] = ON
+@>Control Switches: [0006: Defeated Gym 3] = ON
+@>Script: $player.badges[0] = true
+:       : $player.badges[1] = true
+:       : $player.badges[2] = true
+@>Control Variables: [0198] = 42
+@>Script: pkmn = Pokemon.new(:DIPPLIN, 42)
+:       : pkmn.learn_move(:DRAGONBREATH)
+:       : pkmn.learn_move(:ENERGYBALL)
+:       : pkmn.learn_move(:RECOVER)
+:       : pkmn.learn_move(:DRAGONPULSE)
+:       : pkmn.item = :QUICKCLAW
+:       : pbAddPokemonSilent(pkmn)
+@>Script: $player.remove_pokemon_at_index(0)
+@>Script: pkmn = Pokemon.new(:CROBAT, 42)
+:       : pkmn.name = "Kleebat"
+:       : pkmn.form = 1
+:       : pkmn.learn_move(:POISONFANG)
+:       : pkmn.learn_move(:BITE)
+:       : pkmn.learn_move(:AIRCUTTER)
+:       : pkmn.learn_move(:CROSSPOISON)
+:       : pkmn.item = :BLACKSLUDGE
+:       : pbAddPokemonSilent(pkmn)
+@>Script: pkmn = Pokemon.new(:TYPHLOSION, 42)
+:       : pkmn.name = "Ghost"
+:       : pkmn.learn_move(:FLAMEWHEEL)
+:       : pkmn.learn_move(:FLAMECHARGE)
+:       : pkmn.learn_move(:QUICKATTACK)
+:       : pkmn.learn_move(:INFERNALPARADE)
+:       : pkmn.item = :METRONOME
+:       : pbAddPokemonSilent(pkmn)
+@>Script: pkmn = Pokemon.new(:GYARADOS, 42)
+:       : pkmn.name = "Helos"
+:       : pkmn.form = 1
+:       : pkmn.learn_move(:JAWLOCK)
+:       : pkmn.learn_move(:RAINDANCE)
+:       : pkmn.learn_move(:DRAGONDANCE)
+:       : pkmn.learn_move(:WATERFALL)
+:       : pkmn.item = :MYSTICWATER
+:       : pbAddPokemonSilent(pkmn)
+@>Script: pkmn = Pokemon.new(:RAICHU, 42)
+:       : pkmn.name = "Potzglücks!"
+:       : pkmn.form = 1
+:       : pkmn.learn_move(:THUNDERBOLT)
+:       : pkmn.learn_move(:THUNDERPUNCH)
+:       : pkmn.learn_move(:NUZZLE)
+:       : pkmn.learn_move(:NASTYPLOT)
+:       : pkmn.item = :LIGHTBALL
+:       : pbAddPokemonSilent(pkmn)
+@>Script: pkmn = Pokemon.new(:CORVIKNIGHT, 42)
+:       : pkmn.name = "Crow"
+:       : pkmn.learn_move(:DRILLPECK)
+:       : pkmn.learn_move(:STEELWINGS)
+:       : pkmn.learn_move(:POWERTRIP)
+:       : pkmn.learn_move(:HONECLAWS)
+:       : pkmn.item = :ROCKYHELMET
+:       : pbAddPokemonSilent(pkmn)
 @>Text: Okay, let's go!
 @>Control Self Switch: A =ON
+@>Transfer Player:[273: Ephiron], (035,009), Down
 @>
 
 Page #2
@@ -133055,7 +133130,7 @@ List of Event Commands:
 
 #------------------------------------------------------------------------------
 Event ID: 003
-Event Name: Exit size(2,1)
+Event Name: Exit
 (X,Y): (036,018)
 
 Page #1
@@ -133081,7 +133156,7 @@ List of Event Commands:
 
 #------------------------------------------------------------------------------
 Event ID: 004
-Event Name: Exit size(2,1)
+Event Name: Exit
 (X,Y): (005,020)
 
 Page #1
@@ -150563,7 +150638,7 @@ List of Event Commands:
 :       :   :hp_level=> 6,
 :       :   :immunities => 
 :       : [:ALLSTATUS, :STATDROPS, :OHKO],
-:       :   :moves => [[:SHOCKWAVE, :HYPNOSIS, 
+:       :   :moves => [:SHOCKWAVE, :HYPNOSIS, 
 :       : :ENERGYBALL, :THUNDERBOLT]
 :       : })
 :       : WildBattle.start(:XURKITREE, 40)
@@ -150735,11 +150810,11 @@ List of Event Commands:
 #------------------------------------------------------------------------------
 Event ID: 009
 Event Name: Voltriant
-(X,Y): (026,004)
+(X,Y): (024,017)
 
 Page #1
 Conditions
-None
+Switch 0115: VOLTRIANT1 erscheint is ON
 
 Graphic: XURKITREE
 
@@ -171728,6 +171803,7 @@ List of Event Commands:
 @>Wait: 8 frame(s)
 @>Set Move Route: This event
                   (Ignore If Can't Move)
+ :              : $>SE: 'Door slide', 80, 85
  :              : $>Wait: 2 frame(s)
  :              : $>Turn Right
  :              : $>Wait: 2 frame(s)
@@ -171783,13 +171859,13 @@ List of Event Commands:
  @>Script: Followers.put_followers_on_player
  @>Set Move Route: This event
                    (Ignore If Can't Move)
-  :              : $>SE: 'Door slide', 100, 80
-  :              : $>Wait: 2 frame(s)
-  :              : $>Turn Left
+  :              : $>SE: 'Door slide', 80, 85
   :              : $>Wait: 2 frame(s)
   :              : $>Turn Right
   :              : $>Wait: 2 frame(s)
-  :              : $>Turn Up
+  :              : $>Turn Left
+  :              : $>Wait: 2 frame(s)
+  :              : $>Turn Down
   :              : $>Wait: 2 frame(s)
  @>Wait: 8 frame(s)
  @>
@@ -171834,6 +171910,7 @@ List of Event Commands:
 @>Wait: 8 frame(s)
 @>Set Move Route: This event
                   (Ignore If Can't Move)
+ :              : $>SE: 'Door slide', 80, 85
  :              : $>Wait: 2 frame(s)
  :              : $>Turn Right
  :              : $>Wait: 2 frame(s)
@@ -171890,13 +171967,13 @@ List of Event Commands:
  @>Script: Followers.put_followers_on_player
  @>Set Move Route: This event
                    (Ignore If Can't Move)
-  :              : $>SE: 'Door slide', 100, 80
-  :              : $>Wait: 2 frame(s)
-  :              : $>Turn Left
+  :              : $>SE: 'Door slide', 80, 85
   :              : $>Wait: 2 frame(s)
   :              : $>Turn Right
   :              : $>Wait: 2 frame(s)
-  :              : $>Turn Up
+  :              : $>Turn Left
+  :              : $>Wait: 2 frame(s)
+  :              : $>Turn Down
   :              : $>Wait: 2 frame(s)
  @>Wait: 8 frame(s)
  @>
@@ -171946,6 +172023,7 @@ List of Event Commands:
 @>Wait: 8 frame(s)
 @>Set Move Route: This event
                   (Ignore If Can't Move)
+ :              : $>SE: 'Door slide', 80, 85
  :              : $>Wait: 2 frame(s)
  :              : $>Turn Right
  :              : $>Wait: 2 frame(s)
@@ -172001,13 +172079,13 @@ List of Event Commands:
  @>Script: Followers.put_followers_on_player
  @>Set Move Route: This event
                    (Ignore If Can't Move)
-  :              : $>SE: 'Door slide', 100, 80
-  :              : $>Wait: 2 frame(s)
-  :              : $>Turn Left
+  :              : $>SE: 'Door slide', 80, 85
   :              : $>Wait: 2 frame(s)
   :              : $>Turn Right
   :              : $>Wait: 2 frame(s)
-  :              : $>Turn Up
+  :              : $>Turn Left
+  :              : $>Wait: 2 frame(s)
+  :              : $>Turn Down
   :              : $>Wait: 2 frame(s)
  @>Wait: 8 frame(s)
  @>
@@ -172052,6 +172130,7 @@ List of Event Commands:
 @>Wait: 8 frame(s)
 @>Set Move Route: This event
                   (Ignore If Can't Move)
+ :              : $>SE: 'Door slide', 80, 85
  :              : $>Wait: 2 frame(s)
  :              : $>Turn Right
  :              : $>Wait: 2 frame(s)
@@ -172108,13 +172187,13 @@ List of Event Commands:
  @>Script: Followers.put_followers_on_player
  @>Set Move Route: This event
                    (Ignore If Can't Move)
-  :              : $>SE: 'Door slide', 100, 80
-  :              : $>Wait: 2 frame(s)
-  :              : $>Turn Left
+  :              : $>SE: 'Door slide', 80, 85
   :              : $>Wait: 2 frame(s)
   :              : $>Turn Right
   :              : $>Wait: 2 frame(s)
-  :              : $>Turn Up
+  :              : $>Turn Left
+  :              : $>Wait: 2 frame(s)
+  :              : $>Turn Down
   :              : $>Wait: 2 frame(s)
  @>Wait: 8 frame(s)
  @>
@@ -191730,7 +191809,7 @@ List of Event Commands:
  :              : $>Move Right
  :              : $>Move Up
 @>Wait for Move's Completion
-@>Set Move Route: [Hotel 1 Tür rechts]
+@>Set Move Route: [Hotel 1 Tür links.noshadow]
                   (Ignore If Can't Move)
  :              : $>SE: 'Door slide', 80, 100
  :              : $>Wait: 2 frame(s)
@@ -191748,7 +191827,7 @@ List of Event Commands:
  :              : $>Through OFF
 @>Wait for Move's Completion
 @>Set Event Location: This event,(063,001)
-@>Set Move Route: [Hotel 1 Tür rechts]
+@>Set Move Route: [Hotel 1 Tür links.noshadow]
                   (Ignore If Can't Move)
  :              : $>Wait: 2 frame(s)
  :              : $>Turn Right
@@ -192399,7 +192478,7 @@ List of Event Commands:
  :              : $>Move Right
  :              : $>Move Up
 @>Wait for Move's Completion
-@>Set Move Route: [Hotel 1 Tür rechts]
+@>Set Move Route: [Hotel 1 Tür links.noshadow]
                   (Ignore If Can't Move)
  :              : $>SE: 'Door slide', 80, 100
  :              : $>Wait: 2 frame(s)
@@ -192417,7 +192496,7 @@ List of Event Commands:
  :              : $>Through OFF
 @>Wait for Move's Completion
 @>Set Event Location: [Elisa],(063,001)
-@>Set Move Route: [Hotel 1 Tür rechts]
+@>Set Move Route: [Hotel 1 Tür links.noshadow]
                   (Ignore If Can't Move)
  :              : $>Wait: 2 frame(s)
  :              : $>Turn Right
@@ -192481,7 +192560,7 @@ List of Event Commands:
  :              : $>Move Right
  :              : $>Move Up
 @>Wait for Move's Completion
-@>Set Move Route: [Hotel 1 Tür rechts]
+@>Set Move Route: [Hotel 1 Tür links.noshadow]
                   (Ignore If Can't Move)
  :              : $>SE: 'Door slide', 80, 100
  :              : $>Wait: 2 frame(s)
@@ -192499,7 +192578,7 @@ List of Event Commands:
  :              : $>Through OFF
 @>Wait for Move's Completion
 @>Set Event Location: [Elisa],(063,001)
-@>Set Move Route: [Hotel 1 Tür rechts]
+@>Set Move Route: [Hotel 1 Tür links.noshadow]
                   (Ignore If Can't Move)
  :              : $>Wait: 2 frame(s)
  :              : $>Turn Right
@@ -194184,87 +194263,6 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>
-
-#------------------------------------------------------------------------------
-Event ID: 026
-Event Name: Stair
-(X,Y): (023,041)
-
-Page #1
-Conditions
-None
-
-Autonomous Movement
-Type: Fixed
-Speed: 3: Slow
-Freq: 3: Low
-Options Enabled
-Move Animation
-Trigger: Player Touch
-
-List of Event Commands:
-@>Conditional Branch: Player is facing Right
- @>Set Move Route: Player
-  :              : $>Through ON
-  :              : $>Move Upper Right
-  :              : $>Through OFF
- @>
-: Branch End
-@>
-
-#------------------------------------------------------------------------------
-Event ID: 027
-Event Name: Stair
-(X,Y): (017,030)
-
-Page #1
-Conditions
-None
-
-Autonomous Movement
-Type: Fixed
-Speed: 3: Slow
-Freq: 3: Low
-Options Enabled
-Move Animation
-Trigger: Player Touch
-
-List of Event Commands:
-@>Conditional Branch: Player is facing Right
- @>Set Move Route: Player
-  :              : $>Through ON
-  :              : $>Move Upper Right
-  :              : $>Through OFF
- @>
-: Branch End
-@>
-
-#------------------------------------------------------------------------------
-Event ID: 028
-Event Name: Stair
-(X,Y): (009,025)
-
-Page #1
-Conditions
-None
-
-Autonomous Movement
-Type: Fixed
-Speed: 3: Slow
-Freq: 3: Low
-Options Enabled
-Move Animation
-Trigger: Player Touch
-
-List of Event Commands:
-@>Conditional Branch: Player is facing Left
- @>Set Move Route: Player
-  :              : $>Through ON
-  :              : $>Move Upper Left
-  :              : $>Through OFF
- @>
-: Branch End
 @>
 
 #------------------------------------------------------------------------------
@@ -197189,7 +197187,8 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Ich glaube dem Typ neben mir interessiert es nicht.
+@>Text: Ich glaube den Typen neben mir interessiert das alles 
+ :    : nicht.
 @>Set Move Route: [Professor_4]
  :              : $>Turn Up
 @>
@@ -202022,7 +202021,7 @@ Speed: 3: Slow
 Freq: 3: Low
 Options Enabled
 Move Animation
-Trigger: Event Touch
+Trigger: Player Touch
 
 List of Event Commands:
 @>Show Animation: [Ingbert], [Exclaim bubble]
@@ -202039,7 +202038,7 @@ List of Event Commands:
  :              : $>Turn Down
 @>Set Move Route: Player
  :              : $>Move Down
-@>Wait: 6 frame(s)
+@>Wait: 12 frame(s)
 @>
 
 Page #2
@@ -203106,7 +203105,7 @@ Auto-Change BGM: B2W2 231 The Frozen City
 #------------------------------------------------------------------------------
 Event ID: 001
 Event Name: size(2,1)
-(X,Y): (005,015)
+(X,Y): (005,016)
 
 Page #1
 Conditions
@@ -203124,6 +203123,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
+@>Change Transparent Flag: Transparency
 @>Transfer Player:[251: Celestia], (013,020), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
@@ -204020,7 +204020,7 @@ List of Event Commands:
 #------------------------------------------------------------------------------
 Event ID: 002
 Event Name: size(2,1)
-(X,Y): (005,015)
+(X,Y): (005,016)
 
 Page #1
 Conditions
@@ -204038,6 +204038,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
+@>Change Transparent Flag: Transparency
 @>Transfer Player:[251: Celestia], (027,023), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
@@ -207574,7 +207575,7 @@ Auto-Change BGM: B2W2 231 The Frozen City
 #------------------------------------------------------------------------------
 Event ID: 001
 Event Name: size(2,1)
-(X,Y): (005,015)
+(X,Y): (005,016)
 
 Page #1
 Conditions
@@ -207592,6 +207593,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
+@>Change Transparent Flag: Transparency
 @>Transfer Player:[251: Celestia], (014,012), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
@@ -214565,6 +214567,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
+@>Change Transparent Flag: Transparency
 @>Transfer Player:[251: Celestia], (031,012), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
@@ -215306,6 +215309,95 @@ List of Event Commands:
 :       : specific_medals_check
 @>Script: receive_all_NPC
 @>Restore BGM/BGS
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 015
+Event Name: Getränkeautomat size(2,1)
+(X,Y): (007,011)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: \GEin Getränkeautomat.
+@>Show Choices: Tafelwasser (200$), Soda Pop (300$), Limonade (350$), Abbrechen
+(When Cancel: Choice 4)
+: When [Tafelwasser (200$)]
+ @>Play SE: 'Mart buy item', 100, 100
+ @>Change Gold: - 200
+ @>Text: \GEin Tafelwasser kommt heraus.
+ @>Script: pbReceiveItem(:FRESHWATER)
+ @>Conditional Branch: Gold 200 or more
+  @>Conditional Branch: Script: $bag.can_add?(:FRESHWATER)
+   @>Change Gold: - 200
+   @>Text: \GHere you go!
+   @>Script: pbReceiveItem(:FRESHWATER)
+   @>
+  : Else
+   @>Text: \GYou have no room left in the Bag.
+   @>
+  : Branch End
+  @>
+ : Else
+  @>Text: \GYou don't have enough money.
+  @>
+ : Branch End
+ @>
+: When [Soda Pop (300$)]
+ @>Play SE: 'Mart buy item', 100, 100
+ @>Change Gold: - 300
+ @>Text: \GEin Soda Pop kommt heraus.
+ @>Script: pbReceiveItem(:SODAPOP)
+ @>Conditional Branch: Gold 300 or more
+  @>Conditional Branch: Script: $bag.can_add?(:SODAPOP)
+   @>Change Gold: - 300
+   @>Text: \GHere you go!
+   @>Script: pbReceiveItem(:SODAPOP)
+   @>
+  : Else
+   @>Text: \GYou have no room left in the Bag.
+   @>
+  : Branch End
+  @>
+ : Else
+  @>Text: \GYou don't have enough money.
+  @>
+ : Branch End
+ @>
+: When [Limonade (350$)]
+ @>Play SE: 'Mart buy item', 100, 100
+ @>Change Gold: - 350
+ @>Text: \GEine Limonade kommt heraus.
+ @>Script: pbReceiveItem(:LEMONADE)
+ @>Conditional Branch: Gold 350 or more
+  @>Conditional Branch: Script: $bag.can_add?(:LEMONADE)
+   @>Change Gold: - 350
+   @>Text: \GHere you go!
+   @>Script: pbReceiveItem(:LEMONADE)
+   @>
+  : Else
+   @>Text: \GYou have no room left in the Bag.
+   @>
+  : Branch End
+  @>
+ : Else
+  @>Text: \GYou don't have enough money.
+  @>
+ : Branch End
+ @>
+: When [Abbrechen]
+ @>
+: Branch End
 @>
 
 #------------------------------------------------------------------------------
@@ -219660,22 +219752,12 @@ List of Event Commands:
 @>Wait: 4 frame(s)
 @>Change Transparent Flag: Transparency
 @>Script: Followers.follow_into_door
-@>Wait for Move's Completion
-@>Set Move Route: This event
-                  (Ignore If Can't Move)
- :              : $>Wait: 2 frame(s)
- :              : $>Turn Right
- :              : $>Wait: 2 frame(s)
- :              : $>Turn Left
- :              : $>Wait: 2 frame(s)
- :              : $>Turn Down
- :              : $>Wait: 2 frame(s)
-@>Wait for Move's Completion
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
 @>Change Transparent Flag: Normal
 @>Transfer Player:[178: Arena 4], (019,025), Up, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
+@>Wait: 8 frame(s)
 @>
 
 Page #2
@@ -245092,6 +245174,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
+@>Change Transparent Flag: Transparency
 @>Transfer Player:[273: Ephiron], (045,018), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
@@ -245510,6 +245593,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
+@>Change Transparent Flag: Transparency
 @>Transfer Player:[273: Ephiron], (035,016), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
@@ -245941,6 +246025,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
+@>Change Transparent Flag: Transparency
 @>Transfer Player:[273: Ephiron], (025,027), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
@@ -246379,6 +246464,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
+@>Change Transparent Flag: Transparency
 @>Transfer Player:[273: Ephiron], (021,027), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
@@ -246784,6 +246870,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
+@>Change Transparent Flag: Transparency
 @>Transfer Player:[273: Ephiron], (048,048), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
@@ -247262,6 +247349,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
+@>Change Transparent Flag: Transparency
 @>Transfer Player:[273: Ephiron], (044,062), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
@@ -247667,6 +247755,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
+@>Change Transparent Flag: Transparency
 @>Transfer Player:[273: Ephiron], (035,058), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
@@ -248295,6 +248384,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
+@>Change Transparent Flag: Transparency
 @>Transfer Player:[273: Ephiron], (026,041), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
@@ -248712,6 +248802,32 @@ Width: 26, Height: 15
 Auto-Change BGM: DPPT 027 Poke Mart
 
 #------------------------------------------------------------------------------
+Event ID: 001
+Event Name: EV001
+(X,Y): (011,006)
+
+Page #1
+Conditions
+None
+
+Graphic: NPC_113_Mart_M
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Script: pbPokemonMart([
+:       :   :TM05, : TM34, :TM43, :TM51, :TM61, 
+:       :   :TM82
+:       : ])
+@>
+
+#------------------------------------------------------------------------------
 Event ID: 002
 Event Name: Item
 (X,Y): (018,005)
@@ -248851,6 +248967,32 @@ List of Event Commands:
  @>
 : Branch End
 @>Script: setTempSwitchOn("A")
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 004
+Event Name: EV004
+(X,Y): (013,006)
+
+Page #1
+Conditions
+None
+
+Graphic: NPC_114_Mart_F
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Script: pbPokemonMart([
+:       :   :TM39, : TM40, :TM45, :TM47, :TM63, 
+:       :   :TM93, :TM96, :TM97
+:       : ])
 @>
 
 #------------------------------------------------------------------------------
@@ -249656,6 +249798,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
+@>Change Transparent Flag: Transparency
 @>Conditional Branch: Variable [0010: Elevator current floor] == 3
  @>Transfer Player:[328: Ephiron Markt], (007,004), No Fade
  @>
@@ -251970,8 +252113,9 @@ Trigger: Action Button
 List of Event Commands:
 @>Script: pbPokemonMart([
 :       :   :CHARIZARDITEX, :CHARIZARDITEY,     
-:       :   :CHARIZARDITEZ, :BLAZIKENITE,
-:       :   :EMBOARITE, :DELPHOXITE
+:       :   :CHARIZARDITEZ, :BLAZIKENITEX,
+:       :   :EMBOARITE, :DELPHOXITE,     
+:       :   :BLAZIKENITEY
 :       : ])
 @>
 
@@ -304115,7 +304259,6 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
-@>Change Transparent Flag: Transparency
 @>Transfer Player:[208: Solhaven], (012,076), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
@@ -304142,7 +304285,6 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
-@>Change Transparent Flag: Transparency
 @>Transfer Player:[208: Solhaven], (012,076), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
@@ -304360,6 +304502,7 @@ List of Event Commands:
   @>Change Screen Color Tone: (-255,-255,-255,0), @30
   @>Wait: 30 frame(s)
   @>Wait for Move's Completion
+  @>Change Transparent Flag: Normal
   @>Transfer Player:[386: Cable-Car], (020,013), Down
   @>Set Event Location: This event,(018,012)
   @>Control Switches: [0210: Cable-Car] = ON
@@ -304432,7 +304575,7 @@ Page #1
 Conditions
 None
 
-Graphic: POKEFAN_M4
+Graphic: POKEFAN_M4 - Kopie
 
 Autonomous Movement
 Type: Fixed
@@ -307375,90 +307518,6 @@ List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
-Event ID: 046
-Event Name: EV046
-(X,Y): (017,037)
-
-Page #1
-Conditions
-None
-
-Autonomous Movement
-Type: Fixed
-Speed: 3: Slow
-Freq: 3: Low
-Options Enabled
-Move Animation
-Trigger: Event Touch
-
-List of Event Commands:
-@>Set Move Route: Player
- :              : $>Turn Up
-@>Text: Möchtest du Kämpfen?
-@>Show Choices: Ja, Nein
-(When Cancel: Choice 2)
-: When [Ja]
- @>Play SE: 'CELESTEELA', 100, 100
- @>Script: $game_temp.vs_transition_bg
- @>Script: $game_temp.vs_transition_bg = 
- :       : "Kaguron"
- @>Script: setBattleRule("databoxStyle", 
- :       : [:Long])
- :       : setBattleRule("neverCapture")
- :       : setBattleRule("cannotRun")
- :       : setBattleRule("editWildPokemon", {
- :       :   :hp_level=> 6,
- :       :   :immunities => 
- :       : [:ALLSTATUS, :STATDROPS, :OHKO]
- :       : })
- :       : WildBattle.start(:CELESTEELA, 35)
- @>Play SE: 'CELESTEELA', 100, 100
- @>Set Move Route: [Kaguron.sl]
-  :              : $>Through ON
-  :              : $>Move Up
-  :              : $>Move Up
-  :              : $>Move Up
-  :              : $>Move Up
-  :              : $>Move Up
-  :              : $>Move Up
-  :              : $>Move Up
-  :              : $>Move Up
- @>Screen Flash: (0,187,0,200), @10
- @>Play SE: 'PRSFX- Thunderbolt2', 80, 85
- @>Wait: 20 frame(s)
- @>Screen Flash: (0,187,0,200), @10
- @>Play SE: 'PRSFX- Thunderbolt1', 80, 100
- @>Set Event Location: [Kaguron.sl],(003,001)
- @>Script: pbSetSelfSwitch(16,"A",true)
- @>Script: pbSetSelfSwitch(18,"A",true)
- @>Control Switches: [0215: Kaguron besiegt] = ON
- @>Control Switches: [0217: Kaguron entdeckt] = OFF
- @>Control Self Switch: A =ON
- @>
-: When [Nein]
- @>Set Move Route: Player
-  :              : $>Move Down
- @>Wait: 6 frame(s)
- @>
-: Branch End
-@>
-
-Page #2
-Conditions
-Self Switch A is ON
-
-Autonomous Movement
-Type: Fixed
-Speed: 3: Slow
-Freq: 3: Low
-Options Enabled
-Move Animation
-Trigger: Action Button
-
-List of Event Commands:
-@>
-
-#------------------------------------------------------------------------------
 Event ID: 047
 Event Name: CutTree
 (X,Y): (044,045)
@@ -308199,6 +308258,7 @@ List of Event Commands:
   @>Change Screen Color Tone: (-255,-255,-255,0), @30
   @>Wait: 30 frame(s)
   @>Wait for Move's Completion
+  @>Change Transparent Flag: Normal
   @>Transfer Player:[384: Cable-Car], (009,013), Down
   @>Set Event Location: This event,(009,013)
   @>Control Switches: [0210: Cable-Car] = ON
@@ -311871,6 +311931,7 @@ List of Event Commands:
   : Else
    @>Text: Du hast keinen Platz im Team! Bitte mache einen Platz 
     :    : frei.
+   @>Script: pbPokeCenterPC
    @>
   : Branch End
   @>
@@ -313083,6 +313144,7 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
+@>Text: Nichts relevantes.
 @>
 
 #------------------------------------------------------------------------------
@@ -325431,6 +325493,7 @@ List of Event Commands:
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Script: pbSetSelfSwitch(3,"A",false)
 @>Wait: 8 frame(s)
+@>Change Transparent Flag: Transparency
 @>Transfer Player:[273: Ephiron], (035,008), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
@@ -391412,37 +391475,80 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: \xn[Vogelfängerin Miku]Ich schmücke mich und meine 
- :    : Pokémon gerne.
-@>Text: \xn[Vogelfängerin Miku]Aber immer das gleiche zu 
- :    : tragen ist halt auch langweilig.
-@>Text: \xn[Vogelfängerin Miku]Deswegen suche ich immer 
- :    : neue Schmuckstücke.
-@>Text: \xn[Vogelfängerin Miku]Ich habe gestern erst meinem 
- :    : Flaminkno mit einer wunderbaren Feder geschmückt.
-@>Text: \xn[Vogelfängerin Miku]Leider hat es diese beim 
- :    : Fliegen durch einen Sandstrum verloren.
-@>Text: \xn[Vogelfängerin Miku]Sie müsste irgendwo auf 
- :    : Route 11 zu finden sein.
-@>Text: \xn[Vogelfängerin Miku]Würdest du diese für mich 
- :    : suchen?
-@>Show Choices: Ja, Nein
-(When Cancel: Choice 2)
-: When [Ja]
- @>Script: activateQuest(:Quest64)
- @>Script: pbSetSelfSwitch(11,"A",true)
- @>Text: \xn[Vogelfängerin Miku]Supi, das ist ganz lieb von dir.
- @>Show Animation: This event, [Heart Emote]
- @>Wait: 20 frame(s)
- @>Set Move Route: This event
-  :              : $>Turn Right
- @>Control Self Switch: A =ON
+@>Text: \xn[Vogelfängerin Miku]Oh, hallo.
+@>Text: \xn[Vogelfängerin Miku]Darf ich dir mein Plaudagei 
+ :    : vorstellen.
+@>Set Move Route: This event
+ :              : $>Turn Down
+@>Text: \xn[Vogelfängerin Miku]Das ist Melodie.
+@>Set Move Route: [Plaudagei]
+ :              : $>Jump: +0,+0
+@>Wait: 6 frame(s)
+@>Set Move Route: This event
+ :              : $>Turn toward Player
+@>Text: \xn[Vogelfängerin Miku]Plaudagei sind dafür bekannt 
+ :    : alles nach zu plappern.
+@>Text: \xn[Vogelfängerin Miku]Aber Melodie hier,...
+@>Set Move Route: [Plaudagei]
+ :              : $>Jump: +0,+0
+@>Text: \xn[Vogelfängerin Miku]hat noch nie einen einzigen 
+ :    : Ton von sich gegeben.
+@>Text: \xn[Vogelfängerin Miku]Ich habe alles versucht!
+@>Wait: 20 frame(s)
+@>Text: \xn[Vogelfängerin Miku]Ich habe ihr Worte 
+ :    : vorgesprochen,...
+@>Text: \xn[Vogelfängerin Miku]Lieder vorgesungen,....
+@>Text: \xn[Vogelfängerin Miku]sogar Musik vorgespielt.
+@>Text: \xn[Vogelfängerin Miku]Aber Melodie...
+@>Set Move Route: [Plaudagei]
+ :              : $>Jump: +0,+0
+@>Text: \xn[Vogelfängerin Miku]hüft nur herum,...
+@>Text: \xn[Vogelfängerin Miku]als würde etwas fehlen.
+@>Text: \xn[Vogelfängerin Miku]Ein Freund aus dem Club hat 
+ :    : mir erzählt,...
+@>Text: \xn[Vogelfängerin Miku]Plaudagei lernen am besten 
+ :    : mir ihresgleichen.
+@>Text: \xn[Vogelfängerin Miku]Könntest du mir ein Plaudagei 
+ :    : geben?
+@>Text: \xn[Vogelfängerin Miku]Du bekommst es auch zurück, 
+ :    : wenn es nicht funktioniert.
+@>Script: activateQuest(:Quest64)
+@>Script: pbSetSelfSwitch(11,"A",true)
+@>Conditional Branch: Script: $player.has_species?(:CHATOT)
+ @>Text: \xn[Vogelfängerin Miku]Ist das etwa ein Plaudagei, 
+  :    : welches ich in deinem Team sehe?
+ @>Text: \xn[Vogelfängerin Miku]würdest du es mir 
+  :    : überlassen?
+ @>Show Choices: Ja, Nein
+ (When Cancel: Choice 2)
+ : When [Ja]
+  @>Script: for i in 0...$player.party.length
+  :       :  if $player.party[i] && 
+  :       : $player.party[i].species == :CHATOT
+  :       :    $player.party.delete_at(i)
+  :       :    break
+  :       :  end
+  :       : end
+  @>Set Event Location: [Plaudagei2],(008,017), Up
+  @>Show Animation: [Plaudagei2], [Pokemon Ball Out]
+  @>Wait: 12 frame(s)
+  @>Set Move Route: [Plaudagei2]
+   :              : $>Graphic: "CHATOT', 0, 8, 0
+  @>Wait: 6 frame(s)
+  @>Script: completeQuest(:Quest64)
+  @>Script: pbSetSelfSwitch(11,"B",true)
+  @>Control Self Switch: B =ON
+  @>Text: \xn[Vogelfängerin Miku]Würdest du es mir 
+   :    : überlassen?
+  @>
+ : When [Nein]
+  @>Text: \xn[Vogelfängerin Miku]Bitte überlege es dir nochmal.
+  @>Control Self Switch: A =ON
+  @>
+ : Branch End
  @>
-: When [Nein]
- @>Show Animation: This event, [Sad bubble]
- @>Wait: 20 frame(s)
- @>Set Move Route: This event
-  :              : $>Turn Right
+: Else
+ @>Control Self Switch: A =ON
  @>
 : Branch End
 @>
@@ -391522,6 +391628,8 @@ List of Event Commands:
 @>Wait: 8 frame(s)
 @>Set Move Route: This event
  :              : $>Turn Right
+@>Set Move Route: [Plaudagei]
+ :              : $>Jump: +0,+0
 @>
 
 #------------------------------------------------------------------------------
@@ -391588,99 +391696,48 @@ List of Event Commands:
 
 #------------------------------------------------------------------------------
 Event ID: 012
-Event Name: EV012
-(X,Y): (008,017)
+Event Name: Plaudagei
+(X,Y): (008,016)
 
 Page #1
 Conditions
-None
+Switch 0393: Vogelfänger Aufnahme is ON
 
-Graphic: FLAMIGO
+Graphic: CHATOT
 
 Autonomous Movement
-Type: Custom
-Custom Move Route:
-(Repeat Action)
-$>Move Right
-$>Move Right
-$>Move Right
-$>Move Right
-$>Move Right
-$>Move Right
-$>Move Right
-$>Move Right
-$>Move Right
-$>Wait: 4 frame(s)
-$>Turn Down
-$>Wait: 4 frame(s)
-$>Turn Left
-$>Wait: 4 frame(s)
-$>Turn Up
-$>Wait: 4 frame(s)
-$>Move Up
-$>Move Up
-$>Move Up
-$>Move Up
-$>Move Up
-$>Move Up
-$>Move Up
-$>Move Up
-$>Wait: 4 frame(s)
-$>Turn Right
-$>Wait: 4 frame(s)
-$>Turn Down
-$>Wait: 4 frame(s)
-$>Turn Left
-$>Wait: 4 frame(s)
-$>Move Left
-$>Move Left
-$>Wait: 4 frame(s)
-$>Turn Up
-$>Wait: 4 frame(s)
-$>Turn Right
-$>Wait: 4 frame(s)
-$>Turn Down
-$>Wait: 4 frame(s)
-$>Move Down
-$>Move Down
-$>Move Down
-$>Move Down
-$>Move Down
-$>Move Down
-$>Move Down
-$>Move Down
-$>Wait: 4 frame(s)
-$>Turn Right
-$>Wait: 4 frame(s)
-$>Turn Up
-$>Wait: 4 frame(s)
-$>Turn Left
-$>Wait: 4 frame(s)
-$>Move Left
-$>Move Left
-$>Move Left
-$>Move Left
-$>Move Left
-$>Move Left
-$>Move Left
-$>Wait: 4 frame(s)
-$>Turn Up
-$>Wait: 40 frame(s)
-$>Turn Left
-$>Wait: 4 frame(s)
-$>Turn Down
-$>Wait: 4 frame(s)
-$>Turn Right
-$>Wait: 4 frame(s)
-
+Type: Fixed
 Speed: 3: Slow
 Freq: 6: Highest
 Options Enabled
 Move Animation
+Stop Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Play SE: 'FLAMIGO', 100, 100
+@>Play SE: 'CHATOT', 100, 100
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: CHATOT
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 6: Highest
+Options Enabled
+Move Animation
+Stop Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Play SE: 'CHATOT', 100, 100
+@>Wait: 10 frame(s)
+@>Set Move Route: This event
+ :              : $>Turn Down
 @>
 
 #------------------------------------------------------------------------------
@@ -392573,6 +392630,50 @@ List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
+Event ID: 015
+Event Name: Plaudagei2
+(X,Y): (008,017)
+
+Page #1
+Conditions
+Switch 0393: Vogelfänger Aufnahme is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 6: Highest
+Options Enabled
+Move Animation
+Stop Animation
+Through
+Trigger: Action Button
+
+List of Event Commands:
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: CHATOT
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 6: Highest
+Options Enabled
+Move Animation
+Stop Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Play SE: 'CHATOT', 100, 100
+@>Wait: 10 frame(s)
+@>Set Move Route: This event
+ :              : $>Turn Up
+@>
+
+#------------------------------------------------------------------------------
 
 #==============================================================================
 Map ID: 460
@@ -393124,17 +393225,17 @@ List of Event Commands:
  @>Play SE: 'STAKATAKA', 100, 100
  @>Wait: 20 frame(s)
  @>Show Animation: [Registeel], [Pokemon Ball Out]
- @>Set Event Location: [Registeel],(022,017), Left
- @>Wait: 6 frame(s)
- @>Set Move Route: Player
-  :              : $>Turn Right
- @>Play SE: 'REGISTEEL', 100, 100
- @>Wait: 20 frame(s)
- @>Show Animation: [Regiice], [Pokemon Ball Out]
- @>Set Event Location: [Regiice],(016,017), Right
+ @>Set Event Location: [Registeel],(016,017), Left
  @>Wait: 6 frame(s)
  @>Set Move Route: Player
   :              : $>Turn Left
+ @>Play SE: 'REGISTEEL', 100, 100
+ @>Wait: 20 frame(s)
+ @>Show Animation: [Regiice], [Pokemon Ball Out]
+ @>Set Event Location: [Regiice],(022,017), Right
+ @>Wait: 6 frame(s)
+ @>Set Move Route: Player
+  :              : $>Turn Right
  @>Play SE: 'REGICE', 100, 100
  @>Wait: 20 frame(s)
  @>Set Move Route: [EV004]
@@ -401111,7 +401212,7 @@ List of Event Commands:
 
 #------------------------------------------------------------------------------
 Event ID: 059
-Event Name: Exit size(2,1)
+Event Name: Exit
 (X,Y): (002,016)
 
 Page #1
@@ -401964,6 +402065,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
+@>Change Transparent Flag: Transparency
 @>Transfer Player:[178: Arena 4], (027,011), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
@@ -402340,7 +402442,7 @@ List of Event Commands:
 
 #------------------------------------------------------------------------------
 Event ID: 003
-Event Name: Exit size(2,1)
+Event Name: Exit
 (X,Y): (024,016)
 
 Page #1
@@ -402366,7 +402468,7 @@ List of Event Commands:
 
 #------------------------------------------------------------------------------
 Event ID: 004
-Event Name: Exit size(2,1)
+Event Name: Exit
 (X,Y): (005,016)
 
 Page #1
@@ -402392,7 +402494,7 @@ List of Event Commands:
 
 #------------------------------------------------------------------------------
 Event ID: 005
-Event Name: Exit size(2,1)
+Event Name: Exit
 (X,Y): (005,032)
 
 Page #1
@@ -406302,7 +406404,7 @@ List of Event Commands:
 
 #------------------------------------------------------------------------------
 Event ID: 057
-Event Name: Exit size(2,1)
+Event Name: Exit
 (X,Y): (018,013)
 
 Page #1
@@ -406379,7 +406481,7 @@ Auto-Change BGM: BW 203 Cold Storage
 
 #------------------------------------------------------------------------------
 Event ID: 001
-Event Name: Exit size(2,1)
+Event Name: Exit
 (X,Y): (015,009)
 
 Page #1
@@ -406506,7 +406608,7 @@ Auto-Change BGM: BW 203 Cold Storage
 
 #------------------------------------------------------------------------------
 Event ID: 001
-Event Name: Exit size(2,1)
+Event Name: Exit
 (X,Y): (004,013)
 
 Page #1
@@ -406741,7 +406843,7 @@ List of Event Commands:
 
 #------------------------------------------------------------------------------
 Event ID: 002
-Event Name: Exit size(2,1)
+Event Name: Exit
 (X,Y): (035,010)
 
 Page #1
@@ -406767,7 +406869,7 @@ List of Event Commands:
 
 #------------------------------------------------------------------------------
 Event ID: 003
-Event Name: Exit size(2,1)
+Event Name: Exit
 (X,Y): (035,029)
 
 Page #1
@@ -406793,7 +406895,7 @@ List of Event Commands:
 
 #------------------------------------------------------------------------------
 Event ID: 004
-Event Name: Exit size(2,1)
+Event Name: Exit
 (X,Y): (004,010)
 
 Page #1
@@ -409890,7 +409992,7 @@ List of Event Commands:
 
 #------------------------------------------------------------------------------
 Event ID: 045
-Event Name: Exit size(2,1)
+Event Name: Exit
 (X,Y): (003,010)
 
 Page #1
@@ -409925,7 +410027,7 @@ Auto-Change BGM: BW 203 Cold Storage
 
 #------------------------------------------------------------------------------
 Event ID: 001
-Event Name: Exit size(2,1)
+Event Name: Exit
 (X,Y): (015,009)
 
 Page #1
@@ -410051,7 +410153,7 @@ Auto-Change BGM: BW 203 Cold Storage
 
 #------------------------------------------------------------------------------
 Event ID: 001
-Event Name: Exit size(2,1)
+Event Name: Exit
 (X,Y): (005,013)
 
 Page #1
@@ -410772,6 +410874,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
+@>Change Transparent Flag: Transparency
 @>Transfer Player:[481: Arena 4], (029,006), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
@@ -411587,7 +411690,7 @@ Trigger: Action Button
 
 List of Event Commands:
 @>Label: Start
-@>Conditional Branch: Variable [0152: Stufen] == 0
+@>Conditional Branch: Script: !$game_self_switches[[490, 16, "A"]]
  @>Text: \xn[Rocco]Weißt du, was die meisten Trainer nie 
   :    : begreifen?
  @>Text: \xn[Rocco]Kraft ist oft nicht mehr als nur Lärm.
@@ -411602,7 +411705,6 @@ List of Event Commands:
   :    : einig sind.
  @>Script: activateQuest(:Quest93)
  @>Script: pbSetSelfSwitch(16,"A",true)
- @>Control Variables: [0152: Stufen] = 1
  @>Jump to Label: Start
  @>
 : Else
@@ -411611,7 +411713,9 @@ List of Event Commands:
  @>Show Choices: Ja, Nein
  (When Cancel: Choice 2)
  : When [Ja]
-  @>Script: setBattleRule("outcome", 48)
+  @>Script: setBattleRule("noMoney")
+  :       : setBattleRule("canLose")
+  :       : setBattleRule("outcome", 48)
   :       : setBattleRule("midbattleScript", 
   :       : :ROCCO_CRIT_TRACKER_1)
   :       : TrainerBattle.start(:GAMBLER, 
@@ -411682,7 +411786,9 @@ List of Event Commands:
 @>Show Choices: Kämpfen, Nein
 (When Cancel: Choice 2)
 : When [Kämpfen]
- @>Script: setBattleRule("outcome", 48)
+ @>Script: setBattleRule("noMoney")
+ :       : setBattleRule("canLose")
+ :       : setBattleRule("outcome", 48)
  :       : setBattleRule("midbattleScript", 
  :       : :ROCCO_CRIT_TRACKER_2)
  :       : TrainerBattle.start(:GAMBLER, 
@@ -411756,7 +411862,9 @@ List of Event Commands:
 @>Show Choices: Kämpfen, Nein
 (When Cancel: Choice 2)
 : When [Kämpfen]
- @>Script: setBattleRule("outcome", 48)
+ @>Script: setBattleRule("noMoney")
+ :       : setBattleRule("canLose")
+ :       : setBattleRule("outcome", 48)
  :       : setBattleRule("midbattleScript", 
  :       : :ROCCO_CRIT_TRACKER_3)
  :       : TrainerBattle.start(:GAMBLER, 
@@ -411821,7 +411929,9 @@ List of Event Commands:
 @>Show Choices: Kämpfen, Nein
 (When Cancel: Choice 2)
 : When [Kämpfen]
- @>Script: setBattleRule("outcome", 48)
+ @>Script: setBattleRule("noMoney")
+ :       : setBattleRule("canLose")
+ :       : setBattleRule("outcome", 48)
  :       : setBattleRule("midbattleScript", 
  :       : :ROCCO_CRIT_TRACKER_4)
  :       : TrainerBattle.start(:GAMBLER, 
@@ -411850,7 +411960,6 @@ List of Event Commands:
    @>Script: pbSetSelfSwitch(16,"B",true)
    @>Text: \xn[Rocco]Ab jetzt kannst du bei mir jederzeit deine 
     :    : Vorräte an X-Volltreffer auffüllen.
-   @>Control Variables: [0152: Stufen] = 0
    @>Set Move Route: This event
     :              : $>Turn Right
    @>Script: pbSet(151, 4)
@@ -411983,7 +412092,7 @@ Trigger: Action Button
 
 List of Event Commands:
 @>Label: Start
-@>Conditional Branch: Variable [0152: Stufen] == 0
+@>Conditional Branch: Script: !$game_self_switches[[490, 20, "A"]]
  @>Text: \xn[Rose]Ich habe mal einem Trainer zugesehen, der 
   :    : seine ganze Strategie auf einen einzigen perfekten 
   :    : Moment aufgebaut hat.
@@ -411994,7 +412103,6 @@ List of Event Commands:
   :    : zehnten Mal noch funktioniert.
  @>Script: activateQuest(:Quest88)
  @>Script: pbSetSelfSwitch(20,"A",true)
- @>Control Variables: [0152: Stufen] = 1
  @>Jump to Label: Start
  @>
 : Else
@@ -412005,7 +412113,9 @@ List of Event Commands:
  @>Show Choices: Ja, Nein
  (When Cancel: Choice 2)
  : When [Ja]
-  @>Script: setBattleRule("outcome", 48)
+  @>Script: setBattleRule("noMoney")
+  :       : setBattleRule("canLose")
+  :       : setBattleRule("outcome", 48)
   :       : setBattleRule("midbattleScript", 
   :       : :ROSE_ENDURANCE_TRACKER_1)
   :       : TrainerBattle.start(:BATTLEGIRL, 
@@ -412067,7 +412177,9 @@ List of Event Commands:
 @>Show Choices: Kämpfen, Warte
 (When Cancel: Choice 2)
 : When [Kämpfen]
- @>Script: setBattleRule("outcome", 48)
+ @>Script: setBattleRule("noMoney")
+ :       : setBattleRule("canLose")
+ :       : setBattleRule("outcome", 48)
  :       : setBattleRule("midbattleScript", 
  :       : :ROSE_ENDURANCE_TRACKER_2)
  :       : TrainerBattle.start(:BATTLEGIRL, 
@@ -412129,7 +412241,9 @@ List of Event Commands:
 @>Show Choices: Kämpfen, Nein
 (When Cancel: Choice 2)
 : When [Kämpfen]
- @>Script: setBattleRule("outcome", 48)
+ @>Script: setBattleRule("noMoney")
+ :       : setBattleRule("canLose")
+ :       : setBattleRule("outcome", 48)
  :       : setBattleRule("midbattleScript", 
  :       : :ROSE_ENDURANCE_TRACKER_3)
  :       : TrainerBattle.start(:BATTLEGIRL, 
@@ -412200,7 +412314,9 @@ List of Event Commands:
   @>Text: \xn[Rose]Kein Problem.
   @>
  : Else
-  @>Script: setBattleRule("tempParty", 
+  @>Script: setBattleRule("noMoney")
+  :       : setBattleRule("canLose")
+  :       : setBattleRule("tempParty", 
   :       : [$player.party[$game_variables
   :       : [157]]])
   :       : setBattleRule("outcome", 48)
@@ -412222,7 +412338,6 @@ List of Event Commands:
     @>Script: pbSetSelfSwitch(20,"B",true)
     @>Text: \xn[Rose]Ab jetzt kannst du bei mir jederzeit deine 
      :    : Vorräte an X-Verteidigung auffüllen.
-    @>Control Variables: [0152: Stufen] = 0
     @>Set Move Route: This event
      :              : $>Turn Right
     @>Script: pbSet(156, 4)
@@ -412295,7 +412410,7 @@ Trigger: Action Button
 
 List of Event Commands:
 @>Label: Start
-@>Conditional Branch: Variable [0152: Stufen] == 0
+@>Conditional Branch: Script: !$game_self_switches[[490, 19, "A"]]
  @>Text: \xn[Björn]Weißt du, was ich an den meisten 
   :    : Kämpfen hier nicht ausstehen kann?
  @>Text: \xn[Björn]Dieses ewige Herumtänzeln.
@@ -412306,7 +412421,6 @@ List of Event Commands:
   :    : sein, als zehn Runden taktisches Geplänkel.
  @>Script: activateQuest(:Quest87)
  @>Script: pbSetSelfSwitch(19,"A",true)
- @>Control Variables: [0152: Stufen] = 1
  @>Jump to Label: Start
  @>
 : Else
@@ -412317,7 +412431,9 @@ List of Event Commands:
  @>Show Choices: Ja, Nein
  (When Cancel: Choice 2)
  : When [Ja]
-  @>Script: setBattleRule("outcome", 48)
+  @>Script: setBattleRule("noMoney")
+  :       : setBattleRule("canLose")
+  :       : setBattleRule("outcome", 48)
   :       : setBattleRule("midbattleScript", 
   :       : :BJORN_POWER_TRACKER_1)
   :       : TrainerBattle.start(:BLACKBELT, 
@@ -412383,7 +412499,9 @@ List of Event Commands:
 @>Show Choices: Kämpfen, Warte
 (When Cancel: Choice 2)
 : When [Kämpfen]
- @>Script: setBattleRule("outcome", 48)
+ @>Script: setBattleRule("noMoney")
+ :       : setBattleRule("canLose")
+ :       : setBattleRule("outcome", 48)
  :       : setBattleRule("midbattleScript", 
  :       : :BJORN_POWER_TRACKER_2)
  :       : TrainerBattle.start(:BLACKBELT, 
@@ -412445,7 +412563,9 @@ List of Event Commands:
 @>Show Choices: Kämpfen, Nein
 (When Cancel: Choice 2)
 : When [Kämpfen]
- @>Script: setBattleRule("outcome", 48)
+ @>Script: setBattleRule("noMoney")
+ :       : setBattleRule("canLose")
+ :       : setBattleRule("outcome", 48)
  :       : setBattleRule("midbattleScript", 
  :       : :BJORN_POWER_TRACKER_3)
  :       : TrainerBattle.start(:BLACKBELT, 
@@ -412509,7 +412629,9 @@ List of Event Commands:
 @>Show Choices: Kämpfen, Nein
 (When Cancel: Choice 2)
 : When [Kämpfen]
- @>Script: setBattleRule("outcome", 48)
+ @>Script: setBattleRule("noMoney")
+ :       : setBattleRule("canLose")
+ :       : setBattleRule("outcome", 48)
  :       : setBattleRule("midbattleScript", 
  :       : :BJORN_POWER_TRACKER_4)
  :       : TrainerBattle.start(:BLACKBELT, 
@@ -412532,7 +412654,6 @@ List of Event Commands:
    @>Script: pbSetSelfSwitch(19,"B",true)
    @>Text: \xn[Björn]Ab jetzt kannst du bei mir jederzeit deine 
     :    : Vorräte an X-Angriff auffüllen.
-   @>Control Variables: [0152: Stufen] = 0
    @>Set Move Route: This event
     :              : $>Turn Left
    @>Script: pbSet(154, 4)
@@ -412727,7 +412848,7 @@ Trigger: Action Button
 
 List of Event Commands:
 @>Label: Start
-@>Conditional Branch: Variable [0152: Stufen] == 0
+@>Conditional Branch: Script: !$game_self_switches[[490, 22, "A"]]
  @>Text: \xn[Finn]Keine langen Vorreden, ja?
  @>Text: \xn[Finn]Ich werde schon unruhig, wenn ich zu lange 
   :    : stillstehe.
@@ -412738,7 +412859,6 @@ List of Event Commands:
   :    : sondern auch schnell genug, das auszunutzen.
  @>Script: activateQuest(:Quest89)
  @>Script: pbSetSelfSwitch(22,"A",true)
- @>Control Variables: [0152: Stufen] = 1
  @>Jump to Label: Start
  @>
 : Else
@@ -412747,7 +412867,9 @@ List of Event Commands:
  @>Show Choices: Ja, Nein
  (When Cancel: Choice 2)
  : When [Ja]
-  @>Script: setBattleRule("outcome", 48)
+  @>Script: setBattleRule("noMoney")
+  :       : setBattleRule("canLose")
+  :       : setBattleRule("outcome", 48)
   :       : setBattleRule("midbattleScript", 
   :       : :FINN_INITIATIVE_TRACKER_1)
   :       : TrainerBattle.start(:JOGGER, 
@@ -412814,7 +412936,9 @@ List of Event Commands:
 @>Show Choices: Kämpfen, Jetzt nicht
 (When Cancel: Choice 2)
 : When [Kämpfen]
- @>Script: setBattleRule("outcome", 48)
+ @>Script: setBattleRule("noMoney")
+ :       : setBattleRule("canLose")
+ :       : setBattleRule("outcome", 48)
  :       : setBattleRule("midbattleScript", 
  :       : :FINN_INITIATIVE_TRACKER_2)
  :       : TrainerBattle.start(:JOGGER, 
@@ -412874,7 +412998,9 @@ List of Event Commands:
 @>Show Choices: Kämpfen, Nein
 (When Cancel: Choice 2)
 : When [Kämpfen]
- @>Script: setBattleRule("outcome", 48)
+ @>Script: setBattleRule("noMoney")
+ :       : setBattleRule("canLose")
+ :       : setBattleRule("outcome", 48)
  :       : setBattleRule("midbattleScript", 
  :       : :FINN_INITIATIVE_TRACKER_3)
  :       : TrainerBattle.start(:JOGGER, 
@@ -412937,7 +413063,9 @@ List of Event Commands:
 @>Show Choices: Kämpfen, Nein
 (When Cancel: Choice 2)
 : When [Kämpfen]
- @>Script: setBattleRule("outcome", 48)
+ @>Script: setBattleRule("noMoney")
+ :       : setBattleRule("canLose")
+ :       : setBattleRule("outcome", 48)
  :       : setBattleRule("midbattleScript", 
  :       : :FINN_INITIATIVE_TRACKER_4)
  :       : TrainerBattle.start(:JOGGER, 
@@ -412955,7 +413083,6 @@ List of Event Commands:
    @>Script: pbSetSelfSwitch(22,"B",true)
    @>Text: \xn[Finn]Ab jetzt kannst du bei mir jederzeit deine 
     :    : Vorräte an X-Initiative auffüllen.
-   @>Control Variables: [0152: Stufen] = 0
    @>Set Move Route: This event
     :              : $>Turn Down
    @>Script: pbSet(160, 4)
@@ -413087,7 +413214,7 @@ Trigger: Action Button
 
 List of Event Commands:
 @>Label: Start
-@>Conditional Branch: Variable [0152: Stufen] == 0
+@>Conditional Branch: Script: !$game_self_switches[[490, 24, "A"]]
  @>Text: \xn[Mira]Die meisten Kämpfe sind beendet, bevor sie 
   :    : überhaupt begonnen haben.
  @>Text: \xn[Mira]Die meisten Trainer verlassen sich blind auf 
@@ -413097,7 +413224,6 @@ List of Event Commands:
   :    : eigentlich keine Chance haben sollte.
  @>Script: activateQuest(:Quest90)
  @>Script: pbSetSelfSwitch(24,"A",true)
- @>Control Variables: [0152: Stufen] = 1
  @>Jump to Label: Start
  @>
 : Else
@@ -413108,7 +413234,9 @@ List of Event Commands:
  @>Show Choices: Ja, Nein
  (When Cancel: Choice 2)
  : When [Ja]
-  @>Script: setBattleRule("outcome", 48)
+  @>Script: setBattleRule("noMoney")
+  :       : setBattleRule("canLose")
+  :       : setBattleRule("outcome", 48)
   :       : setBattleRule("midbattleScript", 
   :       : :MIRA_RESISTANCE_TRACKER_1)
   :       : TrainerBattle.start(:PSYCHIC_F, 
@@ -413172,7 +413300,9 @@ List of Event Commands:
 @>Show Choices: Klar, Jetzt nicht
 (When Cancel: Choice 2)
 : When [Klar]
- @>Script: setBattleRule("outcome", 48)
+ @>Script: setBattleRule("noMoney")
+ :       : setBattleRule("canLose")
+ :       : setBattleRule("outcome", 48)
  :       : setBattleRule("midbattleScript", 
  :       : :MIRA_RESISTANCE_TRACKER_2)
  :       : TrainerBattle.start(:PSYCHIC_F, 
@@ -413236,7 +413366,9 @@ List of Event Commands:
 @>Show Choices: Ja, Nein
 (When Cancel: Choice 2)
 : When [Ja]
- @>Script: setBattleRule("outcome", 48)
+ @>Script: setBattleRule("noMoney")
+ :       : setBattleRule("canLose")
+ :       : setBattleRule("outcome", 48)
  :       : setBattleRule("midbattleScript", 
  :       : :MIRA_RESISTANCE_TRACKER_3)
  :       : TrainerBattle.start(:PSYCHIC_F, 
@@ -413296,7 +413428,9 @@ List of Event Commands:
 @>Show Choices: Kämpfen, Nein
 (When Cancel: Choice 2)
 : When [Kämpfen]
- @>Script: setBattleRule("outcome", 48)
+ @>Script: setBattleRule("noMoney")
+ :       : setBattleRule("canLose")
+ :       : setBattleRule("outcome", 48)
  :       : setBattleRule("midbattleScript", 
  :       : :MIRA_RESISTANCE_TRACKER_4)
  :       : TrainerBattle.start(:PSYCHIC_F, 
@@ -413313,7 +413447,6 @@ List of Event Commands:
    @>Script: pbSetSelfSwitch(24,"B",true)
    @>Text: \xn[Mira]Ab jetzt kannst du bei mir jederzeit deine 
     :    : Vorräte an X-Sp.-Angr. auffüllen.
-   @>Control Variables: [0152: Stufen] = 0
    @>Set Move Route: This event
     :              : $>Turn Down
    @>Script: pbSet(162, 4)
@@ -413445,7 +413578,7 @@ Trigger: Action Button
 
 List of Event Commands:
 @>Label: Start
-@>Conditional Branch: Variable [0152: Stufen] == 0
+@>Conditional Branch: Script: !$game_self_switches[[490, 26, "A"]]
  @>Text: \xn[Falk]Wissen Sie, was die meisten Trainer 
   :    : unterschätzen?
  @>Text: \xn[Falk]Nicht die Kraft des eigenen Angriffs.
@@ -413457,7 +413590,6 @@ List of Event Commands:
   :    : Ihr Team ist.
  @>Script: activateQuest(:Quest91)
  @>Script: pbSetSelfSwitch(26,"A",true)
- @>Control Variables: [0152: Stufen] = 1
  @>Jump to Label: Start
  @>
 : Else
@@ -413467,7 +413599,9 @@ List of Event Commands:
  @>Show Choices: Ja, Nein
  (When Cancel: Choice 2)
  : When [Ja]
-  @>Script: setBattleRule("outcome", 48)
+  @>Script: setBattleRule("noMoney")
+  :       : setBattleRule("canLose")
+  :       : setBattleRule("outcome", 48)
   :       : setBattleRule("midbattleScript", 
   :       : :FALK_RESILIENCE_TRACKER_1)
   :       : TrainerBattle.start(:GENTLEMAN, 
@@ -413530,7 +413664,9 @@ List of Event Commands:
 @>Show Choices: Klar, Später
 (When Cancel: Choice 2)
 : When [Klar]
- @>Script: setBattleRule("outcome", 48)
+ @>Script: setBattleRule("noMoney")
+ :       : setBattleRule("canLose")
+ :       : setBattleRule("outcome", 48)
  :       : setBattleRule("midbattleScript", 
  :       : :FALK_RESILIENCE_TRACKER_2)
  :       : TrainerBattle.start(:GENTLEMAN, 
@@ -413593,7 +413729,9 @@ List of Event Commands:
 @>Show Choices: Kämpfen, Nein
 (When Cancel: Choice 2)
 : When [Kämpfen]
- @>Script: setBattleRule("outcome", 48)
+ @>Script: setBattleRule("noMoney")
+ :       : setBattleRule("canLose")
+ :       : setBattleRule("outcome", 48)
  :       : setBattleRule("midbattleScript", 
  :       : :FALK_RESILIENCE_TRACKER_3)
  :       : TrainerBattle.start(:GENTLEMAN, 
@@ -413664,7 +413802,9 @@ List of Event Commands:
   @>Text: \xn[Falk]Kein Problem, ich warte hier.
   @>
  : Else
-  @>Script: setBattleRule("tempParty", 
+  @>Script: setBattleRule("noMoney")
+  :       : setBattleRule("canLose")
+  :       : setBattleRule("tempParty", 
   :       : [$player.party[$game_variables
   :       : [157]]])
   :       : setBattleRule("outcome", 48)
@@ -413686,7 +413826,6 @@ List of Event Commands:
     @>Text: \xn[Falk]Ab jetzt biete ich jederzeit alle X-
      :    : Sp.Vert.-Items an.
     @>Text: \xn[Falk]Kommen Sie gerne vorbei.
-    @>Control Variables: [0152: Stufen] = 0
     @>Set Move Route: This event
      :              : $>Turn Down
     @>Script: pbSet(164, 4)
@@ -413820,7 +413959,7 @@ Trigger: Action Button
 
 List of Event Commands:
 @>Label: Start
-@>Conditional Branch: Variable [0152: Stufen] == 0
+@>Conditional Branch: Script: !$game_self_switches[[490, 28, "A"]]
  @>Text: \xn[Nadja]Kraft ist ohne Zielsicherheit völlig wertlos.
  @>Text: \xn[Nadja]Ich habe Trainer gesehen, deren Pokémon 
   :    : gewaltige Attacken beherrschen.
@@ -413828,7 +413967,6 @@ List of Event Commands:
   :    : sie einfach nicht getroffen haben.
  @>Script: activateQuest(:Quest92)
  @>Script: pbSetSelfSwitch(28,"A",true)
- @>Control Variables: [0152: Stufen] = 1
  @>Jump to Label: Start
  @>
 : Else
@@ -413840,7 +413978,9 @@ List of Event Commands:
  @>Show Choices: Ja, Nein
  (When Cancel: Choice 2)
  : When [Ja]
-  @>Script: setBattleRule("outcome", 48)
+  @>Script: setBattleRule("noMoney")
+  :       : setBattleRule("canLose")
+  :       : setBattleRule("outcome", 48)
   :       : setBattleRule("midbattleScript", 
   :       : :NADJA_ACCURACY_TRACKER_1)
   :       : TrainerBattle.start(:POKEMONRANGER_F, 
@@ -413904,7 +414044,9 @@ List of Event Commands:
 @>Show Choices: Kämpfen, Später
 (When Cancel: Choice 2)
 : When [Kämpfen]
- @>Script: setBattleRule("outcome", 48)
+ @>Script: setBattleRule("noMoney")
+ :       : setBattleRule("canLose")
+ :       : setBattleRule("outcome", 48)
  :       : setBattleRule("midbattleScript", 
  :       : :NADJA_ACCURACY_TRACKER_2)
  :       : TrainerBattle.start(:POKEMONRANGER_F, 
@@ -413965,7 +414107,9 @@ List of Event Commands:
 @>Show Choices: Kämpfen, Nein
 (When Cancel: Choice 2)
 : When [Kämpfen]
- @>Script: setBattleRule("outcome", 48)
+ @>Script: setBattleRule("noMoney")
+ :       : setBattleRule("canLose")
+ :       : setBattleRule("outcome", 48)
  :       : setBattleRule("midbattleScript", 
  :       : :NADJA_ACCURACY_TRACKER_3)
  :       : TrainerBattle.start(:POKEMONRANGER_F, 
@@ -414027,7 +414171,9 @@ List of Event Commands:
 @>Show Choices: Kämpfen, Nein
 (When Cancel: Choice 2)
 : When [Kämpfen]
- @>Script: setBattleRule("outcome", 48)
+ @>Script: setBattleRule("noMoney")
+ :       : setBattleRule("canLose")
+ :       : setBattleRule("outcome", 48)
  :       : setBattleRule("midbattleScript", 
  :       : :NADJA_ACCURACY_TRACKER_4)
  :       : TrainerBattle.start(:POKEMONRANGER_F, 
@@ -414049,7 +414195,6 @@ List of Event Commands:
    @>Script: pbSetSelfSwitch(28,"B",true)
    @>Text: \xn[Nadja]Ab jetzt kannst du bei mir jederzeit deine 
     :    : Vorräte an X-Genauigkeit auffüllen.
-   @>Control Variables: [0152: Stufen] = 0
    @>Set Move Route: This event
     :              : $>Turn Right
    @>Script: pbSet(166, 4)

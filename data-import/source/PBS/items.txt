@@ -5245,15 +5245,6 @@ BPPrice = 50
 Flags = MegaStone,Fling_80
 Description = Dieser Stein ermöglicht Glurak eine Mega-Entwicklung.
 #-------------------------------Einzigartig
-[CHARIZARDITEZ]
-Name = Gluraknit Z
-NamePlural = Gluraknite Z
-Pocket = 6
-Price = 10000
-BPPrice = 50
-Flags = MegaStone,Fling_80
-Description = Dieser Stein ermöglicht Glurak eine Mega-Entwicklung.
-#-------------------------------Einzigartig
 [BLASTOISINITEX]
 Name = Turtoknit X
 NamePlural = Turtoknite X
@@ -5767,9 +5758,18 @@ BPPrice = 50
 Flags = MegaStone,Fling_80
 Description = Dieser Stein ermöglicht Diancie eine Mega-Entwicklung.
 #-------------------------------Einzigartig
-[INFERNAPENITE]
-Name = Panfernonit
-NamePlural = Panfernonite
+[INFERNAPENITEX]
+Name = Panfernonit X
+NamePlural = Panfernonite X
+Pocket = 6
+Price = 10000
+BPPrice = 50
+Flags = MegaStone,Fling_80
+Description = Dieser Stein ermöglicht Panferno eine Mega-Entwicklung.
+#-------------------------------Einzigartig
+[INFERNAPENITEY]
+Name = Panfernonit Y
+NamePlural = Panfernonite Y
 Pocket = 6
 Price = 10000
 BPPrice = 50
@@ -5874,15 +5874,6 @@ Price = 10000
 BPPrice = 50
 Flags = MegaStone,Fling_80
 Description = Dieser Stein ermöglicht Flambirex eine Mega-Entwicklung.
-#-------------------------------Einzigartig
-[EXCADRITE]
-Name = Stalobornit
-NamePlural = Stalobornite
-Pocket = 6
-Price = 10000
-BPPrice = 50
-Flags = MegaStone,Fling_80
-Description = Dieser Stein ermöglicht Stalobor eine Mega-Entwicklung.
 #-------------------------------Einzigartig
 [SCOLIPITE]
 Name = Cerapendranit
@@ -6209,8 +6200,8 @@ Flags = MegaStone,Fling_80
 Description = Dieser Stein ermöglicht Lumiflora eine Mega-Entwicklung.
 #-------------------------------Einzigartig
 [URSHIFUITEX]
-Name = Wulaosunit Y
-NamePlural = Wulaosunite Y
+Name = Wulaosunit X
+NamePlural = Wulaosunite X
 Pocket = 6
 Price = 10000
 BPPrice = 50
@@ -6218,8 +6209,8 @@ Flags = MegaStone,Fling_80
 Description = Dieser Stein ermöglicht Wulaosu eine Mega-Entwicklung.
 #-------------------------------Einzigartig
 [URSHIFUITEY]
-Name = Wulaosunit X
-NamePlural = Wulaosunite X
+Name = Wulaosunit Y
+NamePlural = Wulaosunite Y
 Pocket = 6
 Price = 10000
 BPPrice = 50
