@@ -112,6 +112,8 @@ async function main() {
   for (const rule of parseSharedMegas()) {
     const megas = pokemonById.get(rule.species)?.forms.filter((f) => f.megaStone && f.unmegaForm === rule.partnerForm) ?? [];
     if (megas.length === 0) console.warn(`[Geteilte Megas] ${rule.species}: kein Mega für Form ${rule.partnerForm} gefunden`);
+    // Maskagato: Form 1 is only planned so far (see the plugin), nothing to link to yet
+    if (rule.form > 0 && !pokemonById.get(rule.species)?.forms.some((f) => f.formNumber === rule.form)) continue;
     for (const mega of megas) mega.megaBaseForms.push(rule.form);
   }
 

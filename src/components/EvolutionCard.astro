@@ -36,7 +36,11 @@ const typeName = (id: string) => typeNameById.get(id);
     {evos.map((evo, i) => (
       <div class="meta-note">
         {i > 0 && "oder "}
-        {evo.method === "HasInParty" ? (
+        {evo.method === "MegaStone" ? (
+          <>mit Mega-Stein: <a href={href(`/items/${slugify(evo.param)}/`)}>{itemName(evo.param) ?? evo.param}</a></>
+        ) : evo.method === "MegaMove" ? (
+          <>kennt Attacke: <a href={href(`/attacken/${slugify(evo.param)}/`)}>{moveName(evo.param)}</a></>
+        ) : evo.method === "HasInParty" ? (
           <>{evolutionMethodLabel(evo.method)}: <a href={href(`/pokemon/${slugify(evo.param)}/`)}>{speciesName(evo.param)}</a></>
         ) : isItemEvolutionMethod(evo.method) && evo.param ? (
           <>{evolutionMethodLabel(evo.method)}: <a href={href(`/items/${slugify(evo.param)}/`)}>{itemName(evo.param) ?? evo.param}</a></>

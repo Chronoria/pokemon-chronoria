@@ -8,10 +8,9 @@ import SectionNav from "../../../components/SectionNav.astro";
 import TypeMatchups from "../../../components/TypeMatchups.astro";
 import EvolutionTree from "../../../components/EvolutionTree.astro";
 import StatBar from "../../../components/StatBar.astro";
-import EvolutionCard from "../../../components/EvolutionCard.astro";
 import { pokemon, pokemonById, moveById, itemById, slugify, pokemonDexNumber } from "../../../lib/data";
 import { encounterMethodLabel, formatEncounterChance } from "../../../lib/encounterMethods";
-import { evolutionLine } from "../../../lib/evolutionLine";
+import { evolutionLine, stageCount } from "../../../lib/evolutionLine";
 import { wildItemRows } from "../../../lib/wildItems";
 import { href } from "../../../lib/url";
 import { accuracyLabel } from "../../../lib/moveAccuracy";
@@ -32,41 +31,11 @@ const { p, f } = Astro.props;
 function moveName(id: string) {
   return moveById.get(id)?.name ?? id;
 }
-function speciesName(id: string) {
-  return pokemonById.get(id)?.name ?? id;
-}
 function itemName(id: string) {
   return itemById.get(id)?.name;
 }
-/** Link to a species page, or to one specific form of it if formNumber > 0 and that form exists
- *  (a Mega form's UnmegaForm may point at a non-base form to revert to). */
-function pokemonFormLink(speciesId: string, formNumber: number) {
-  if (formNumber > 0) {
-    const targetForm = pokemonById.get(speciesId)?.forms.find((tf: any) => tf.formNumber === formNumber);
-    if (targetForm) {
-      return {
-        url: href(`/pokemon/${slugify(speciesId)}/${formNumber}/`),
-        label: `${speciesName(speciesId)} (${targetForm.formName?.text || `Form ${formNumber}`})`,
-        sprite: targetForm.sprite,
-      };
-    }
-  }
-  return { url: href(`/pokemon/${slugify(speciesId)}/`), label: speciesName(speciesId), sprite: pokemonById.get(speciesId)?.sprite };
-}
-
-/** The form(s) this Mega belongs to, each with its picture: a plain "Riffex" link would not say
- *  whether the Chrono or the original form is meant. Usually one, two if forms share the Mega. */
-const megaBases = f.megaBaseForms.map((n: number) => {
-  if (n > 0) return pokemonFormLink(p.id, n);
-  const hasOtherForms = p.forms.some((o: any) => o.megaBaseForms.length === 0 && !o.isFemaleForm);
-  const name = p.baseFormName?.text ?? (hasOtherForms ? "Grundform" : null);
-  return { url: href(`/pokemon/${slugify(p.id)}/`), label: name ? `${p.name} (${name})` : p.name, sprite: p.sprite };
-});
-/** Forms of this same species that Mega Evolve FROM this form (UnmegaForm points back at it) -
- *  the reverse of megaBases above, shown as a forward "can Mega Evolve into" relationship. */
-const megaFormsFromHere = p.forms.filter((mf: any) => mf.megaBaseForms.includes(f.formNumber));
-/** A Mega Evolution isn't a stage of the family, it only inherits the base species' data. */
-const evolution = megaBases.length > 0 ? null : evolutionLine(p.id, f.formNumber);
+/** A Mega form's page shows the family of the form it belongs to, with the Mega as last stage. */
+const evolution = evolutionLine(p.id, f.megaBaseForms[0] ?? f.formNumber, f.formNumber);
 const wildItems = wildItemRows(f.wildItemCommon, f.wildItemUncommon, f.wildItemRare);
 
 const formLabel = f.formName?.text || `Form ${f.formNumber}`;
@@ -153,26 +122,9 @@ const locationsByPlace = Object.groupBy
   <TypeMatchups types={f.types} abilities={[...f.abilities, ...f.hiddenAbilities]} />
 
   <h2 id="entwicklung">Entwicklung</h2>
-  {megaBases.length > 0 && (
-    <>
-      <p>Dies ist die Mega-Form von:</p>
-      <div class="evo-list">
-        {megaBases.map((b: any) => <EvolutionCard {...b} />)}
-      </div>
-    </>
-  )}
-  {evolution && evolution.children.length > 0 && <div class="evo-tree"><EvolutionTree node={evolution} /></div>}
-  {megaFormsFromHere.length > 0 && (
-    <>
-      <p>Kann mega-entwickeln zu:</p>
-      <div class="evo-list">
-        {megaFormsFromHere.map((mf: any) => (
-          <EvolutionCard url={href(`/pokemon/${slugify(p.id)}/${mf.formNumber}/`)} label={mf.formName?.text || `Form ${mf.formNumber}`} sprite={mf.sprite} />
-        ))}
-      </div>
-    </>
-  )}
-  {evolution?.children.length === 0 && megaFormsFromHere.length === 0 && (
+  {evolution.children.length > 0 ? (
+    <div class:list={["evo-tree", { "evo-tree--long": stageCount(evolution) > 3 }]}><EvolutionTree node={evolution} /></div>
+  ) : (
     <p class="section-empty">Entwickelt sich nicht weiter.</p>
   )}
 

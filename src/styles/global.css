@@ -736,6 +736,16 @@ h2[id] {
     width: 17.5rem;
     flex-shrink: 0;
   }
+  /* four stages (Bisasam ... Mega Bisaflor) side by side: smaller cards */
+  .evo-tree--long .evo-stage > .evo-card {
+    width: min(13.6rem, 19vw);
+    gap: 0.5rem;
+    padding: 0.6rem;
+  }
+  .evo-tree--long .evo-card img {
+    width: 72px;
+    height: 72px;
+  }
   .evo-next {
     margin: 0 0 0 0.6rem;
   }

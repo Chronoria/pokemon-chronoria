@@ -8,10 +8,9 @@ import TypeMatchups from "../../../components/TypeMatchups.astro";
 import EvolutionTree from "../../../components/EvolutionTree.astro";
 import TypeBadge from "../../../components/TypeBadge.astro";
 import StatBar from "../../../components/StatBar.astro";
-import EvolutionCard from "../../../components/EvolutionCard.astro";
 import { pokemon, moveById, itemById, slugify, pokemonDexNumber } from "../../../lib/data";
 import { encounterMethodLabel, formatEncounterChance } from "../../../lib/encounterMethods";
-import { evolutionLine } from "../../../lib/evolutionLine";
+import { evolutionLine, stageCount } from "../../../lib/evolutionLine";
 import { wildItemRows } from "../../../lib/wildItems";
 import { href } from "../../../lib/url";
 import { accuracyLabel } from "../../../lib/moveAccuracy";
@@ -31,7 +30,6 @@ function itemName(id: string) {
   return itemById.get(id)?.name;
 }
 const evolution = evolutionLine(p.id);
-const megaFormsFromHere = p.forms.filter((mf: any) => mf.megaBaseForms.includes(0));
 // Some "forms" only exist to carry the species' female stats/moveset/abilities (PBS convention:
 // FormName="Female", e.g. Indeedee/Meowstic/Basculegion/Oinkologne) - these aren't a separate
 // form a player picks, every individual just is male or female, so they're shown as a toggle on
@@ -166,18 +164,9 @@ const nextPokemon = pokemon[(dexIndex + 1) % pokemon.length];
     ))}
 
     <h2 id="entwicklung">Entwicklung</h2>
-    {evolution.children.length > 0 && <div class="evo-tree"><EvolutionTree node={evolution} /></div>}
-    {megaFormsFromHere.length > 0 && (
-      <>
-        <p>Kann mega-entwickeln zu:</p>
-        <div class="evo-list">
-          {megaFormsFromHere.map((mf: any) => (
-            <EvolutionCard url={href(`/pokemon/${slugify(p.id)}/${mf.formNumber}/`)} label={mf.formName?.text || `Form ${mf.formNumber}`} sprite={mf.sprite} />
-          ))}
-        </div>
-      </>
-    )}
-    {evolution.children.length === 0 && megaFormsFromHere.length === 0 && (
+    {evolution.children.length > 0 ? (
+      <div class:list={["evo-tree", { "evo-tree--long": stageCount(evolution) > 3 }]}><EvolutionTree node={evolution} /></div>
+    ) : (
       <p class="section-empty">Entwickelt sich nicht weiter.</p>
     )}
 

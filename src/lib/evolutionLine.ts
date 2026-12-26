@@ -3,6 +3,7 @@
 // Rule for forms: a Pokémon keeps its form number when evolving if the evolution has that form
 // (Onix "Kristall" -> Stahlos "Kristall"), otherwise it becomes the base form. Evolutions with a
 // targetForm lead to exactly that form (held-item evolutions, Toxel).
+// Mega Evolutions follow as the last stage behind the form they belong to.
 import { pokemonById, slugify } from "./data";
 import { href } from "./url";
 
@@ -53,7 +54,29 @@ function parentOf(species: string, form: number) {
   return { species: parent, form: sameForm, listed: false };
 }
 
-export function evolutionLine(species: string, form = 0): EvoNode {
+/** Mega Evolutions of one form, as further branches behind its evolutions. */
+function megasOf(species: string, form: number, currentForm: number | null): EvoNode[] {
+  const p = pokemonById.get(species)!;
+  return p.forms.filter((m: any) => m.megaBaseForms.includes(form)).map((m: any) => {
+    const name = m.formName?.text || `Form ${m.formNumber}`;
+    return {
+      species,
+      form: m.formNumber,
+      url: href(`/pokemon/${slugify(species)}/${m.formNumber}/`),
+      label: name,
+      sprite: m.sprite,
+      evos: [m.megaStone ? { method: "MegaStone", param: m.megaStone } : { method: "MegaMove", param: m.megaMove }],
+      current: m.formNumber === currentForm,
+      children: [],
+    };
+  });
+}
+
+/** Number of stages from this node to the last one. */
+export const stageCount = (node: EvoNode): number => 1 + Math.max(0, ...node.children.map(stageCount));
+
+/** `currentForm`: the form whose page is open, if it isn't `form` itself (a Mega of `form`). */
+export function evolutionLine(species: string, form = 0, currentForm = form): EvoNode {
   // Steps that only exist from the later stage's point of view (e.g. Pokusan's flavours, whose
   // pre-evolution only lists the base form): they replace the listed step to the same species.
   const unlisted = new Map<string, Step>();
@@ -80,8 +103,11 @@ export function evolutionLine(species: string, form = 0): EvoNode {
       label: formName ? `${p.name} (${formName})` : p.name,
       sprite: f ? f.sprite : p.sprite,
       evos: step.evos,
-      current: step.species === species && step.form === form,
-      children: next.map((s) => build(s, [...path, step.species], next.filter((o) => o.species === s.species).length > 1)),
+      current: step.species === species && step.form === currentForm,
+      children: [
+        ...next.map((s) => build(s, [...path, step.species], next.filter((o) => o.species === s.species).length > 1)),
+        ...megasOf(step.species, step.form, step.species === species ? currentForm : null),
+      ],
     };
   };
   return build({ ...root, evos: [] }, [], false);

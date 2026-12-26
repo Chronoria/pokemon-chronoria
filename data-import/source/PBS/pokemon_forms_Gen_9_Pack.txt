@@ -1047,7 +1047,7 @@ Pokedex = It now generates 10 times the electricity it did before Mega Evolving.
 Generation = 9
 #-------------------------------
 [CHANDELURE,1]
-FormName = Mega Skelebra
+FormName = Mega Skelabra
 MegaStone = CHANDELURITE
 BaseStats = 60,75,110,90,175,110
 BaseExp = 310
@@ -1313,7 +1313,7 @@ Pokedex = Its movements have become more humanlike. Whether it's simply trying t
 Generation = 9
 #-------------------------------
 [VICTREEBEL,1]
-FormName = Mega Ultrigaria
+FormName = Mega Sarzenia
 MegaStone = VICTREEBELITE
 BaseStats = 80,125,85,70,135,95
 BaseExp = 295
@@ -1379,7 +1379,7 @@ Pokedex = It uses four of its arms to fiercely assail its foes. Once they've bee
 Generation = 9
 #-------------------------------
 [VENOMOTH,1]
-FormName = Mega OMOT
+FormName = Mega Omot
 MegaStone = VENOMOTHITE
 Types = BUG,PSYCHIC
 BaseStats = 60,15,85,105,130,100 

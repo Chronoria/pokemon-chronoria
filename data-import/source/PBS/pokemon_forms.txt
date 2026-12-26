@@ -2342,7 +2342,7 @@ Pokedex = Its two sets of jaws thrash about violently as if they each had a will
 Generation = 6
 #-------------------------------
 [AGGRON,1]
-FormName = Mega Stollos
+FormName = Mega Stolloss
 MegaStone = AGGRONITE
 Types = STEEL
 BaseStats = 70,140,230,50,60,80

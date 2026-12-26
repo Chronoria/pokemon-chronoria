@@ -5963,7 +5963,7 @@ Pocket = 6
 Price = 10000
 BPPrice = 50
 Flags = MegaStone,Fling_80
-Description = Dieser Stein ermöglicht Skelebra eine Mega-Entwicklung.
+Description = Dieser Stein ermöglicht Skelabra eine Mega-Entwicklung.
 #-------------------------------Einzigartig
 [CHESNAUGHTITE]
 Name = Brigaronit
