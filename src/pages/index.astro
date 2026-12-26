@@ -4,6 +4,7 @@ import Card from "../components/Card.astro";
 import TypeChart from "../components/TypeChart.astro";
 import { meta, pokemon, medals } from "../lib/data";
 import { href } from "../lib/url";
+import { searchFields, searchRanking } from "../lib/searchRanking";
 import { wildLocations, isUnnamedLocation } from "../lib/locations";
 
 const formsCount = pokemon.reduce((sum, p) => sum + p.forms.filter((f) => !f.isFemaleForm).length, 0);
@@ -25,8 +26,31 @@ const categories = [
 // Built here (instead of via define:vars) because is:inline + define:vars makes Astro rebuild
 // the <script> tag during compilation, which silently drops the data-astro-rerun attribute added
 // below - define:vars needs this re-run too (see the script tag's own comment for why).
-const pagefindInitScript = `if (typeof PagefindUI !== "undefined") {
-  new PagefindUI({ element: "#search", bundlePath: ${JSON.stringify(href("/pagefind/"))}, showSubResults: true, resetStyles: false });
+//
+// The script loads pagefind-ui.js itself and builds the search box once it has arrived. A separate
+// <script src> doesn't work: when the homepage is reached via a ClientRouter navigation, Astro
+// re-inserts all scripts at once without waiting for external ones, so the init ran before
+// PagefindUI existed and the search box stayed empty.
+const pagefindInitScript = `{
+  const build = () => {
+    const box = document.getElementById("search");
+    if (!box || box.childElementCount > 0) return; // navigated away meanwhile, or already built
+    new PagefindUI({ element: "#search", bundlePath: ${JSON.stringify(href("/pagefind/"))}, showSubResults: true, resetStyles: false,
+      ranking: ${JSON.stringify(searchRanking)},
+      // the search-only fields would otherwise be listed as tags below each result
+      processResult: (result) => {
+        for (const field of ${JSON.stringify(searchFields)}) delete result.meta[field];
+        return result;
+      },
+    });
+  };
+  if (typeof PagefindUI !== "undefined") build();
+  else {
+    const lib = document.createElement("script");
+    lib.src = ${JSON.stringify(href("/pagefind/pagefind-ui.js"))};
+    lib.onload = build;
+    document.head.append(lib);
+  }
 }`;
 ---
 
@@ -58,7 +82,6 @@ const pagefindInitScript = `if (typeof PagefindUI !== "undefined") {
 </Layout>
 
 <link rel="stylesheet" href={href("/pagefind/pagefind-ui.css")} />
-<script is:inline src={href("/pagefind/pagefind-ui.js")}></script>
 {/* data-astro-rerun so this re-runs every time the homepage is reached via a ClientRouter
     navigation, not just the very first load - without it the #search box built by PagefindUI
     stayed empty after navigating back to "/" (DOMContentLoaded, which the old version waited

@@ -92,7 +92,8 @@ const locationsByPlace = Object.groupBy
 ---
 
 <Layout title={`${p.name} (${formLabel})`}>
-  <div class="detail-hero">
+  {/* data-pagefind-meta: search-only field for the order of the results, see lib/searchRanking.ts */}
+  <div class="detail-hero" data-pagefind-meta="formseite[data-suchname]" data-suchname={p.name}>
     <p class="meta-note"><a href={href(`/pokemon/${slugify(p.id)}/`)}>← {p.name}</a></p>
     <h1><span class="dex-number">#{String(pokemonDexNumber.get(p.id)).padStart(3, "0")}</span> {p.name} <span class="meta-note">— {formLabel}</span></h1>
     {(f.sprite || f.femaleSprite) && (

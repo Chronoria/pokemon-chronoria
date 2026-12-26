@@ -98,7 +98,8 @@ const nextPokemon = pokemon[(dexIndex + 1) % pokemon.length];
 ---
 
 <Layout title={p.name}>
-  <div class="detail-hero">
+  {/* data-pagefind-meta: search-only field for the order of the results, see lib/searchRanking.ts */}
+  <div class="detail-hero" data-pagefind-meta="hauptseite[data-suchname]" data-suchname={p.name}>
     <PageHeader backHref={href("/pokemon/")} backLabel="← Alle Pokémon" title={p.name}>
       <Fragment slot="before">
         <div class="dex-nav">

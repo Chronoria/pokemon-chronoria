@@ -16,7 +16,8 @@ const withAbility = [...new Set(a.pokemonWithAbility)]
 
 <Layout title={a.name}>
   <p class="meta-note"><a href={href("/faehigkeiten/")}>← Alle Fähigkeiten</a></p>
-  <h1>{a.name}</h1>
+  {/* data-pagefind-meta: search-only field for the order of the results, see lib/searchRanking.ts */}
+  <h1 data-pagefind-meta="title, hauptseite[data-suchname]" data-suchname={a.name}>{a.name}</h1>
   <p>{a.description || "–"}</p>
 
   <h2>Pokémon mit dieser Fähigkeit ({withAbility.length})</h2>

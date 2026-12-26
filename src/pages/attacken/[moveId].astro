@@ -24,7 +24,8 @@ const learnedByAll = [...new Set([...m.learnedByLevelUp, ...m.learnedByTutorOrEg
 
 <Layout title={m.name}>
   <p class="meta-note"><a href={href("/attacken/")}>← Alle Attacken</a></p>
-  <h1>{m.name}</h1>
+  {/* data-pagefind-meta: search-only field for the order of the results, see lib/searchRanking.ts */}
+  <h1 data-pagefind-meta="title, hauptseite[data-suchname]" data-suchname={m.name}>{m.name}</h1>
   <div class="pill-list">
     <TypeBadge type={m.type} link />
     <span class="badge" style="background:#888">{CATEGORY_LABEL[m.category] ?? m.category}</span>
