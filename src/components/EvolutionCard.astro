@@ -12,10 +12,12 @@ interface Props {
   label: string;
   /** filename in public/sprites/ */
   sprite?: string | null;
-  /** evolution whose condition is shown */
-  evo?: any;
+  /** evolutions whose conditions are shown (several = alternative ways) */
+  evos?: any[];
+  /** this is the Pokémon whose page is open */
+  current?: boolean;
 }
-const { url, label, sprite, evo } = Astro.props;
+const { url, label, sprite, evos = [], current = false } = Astro.props;
 
 const moveName = (id: string) => moveById.get(id)?.name ?? id;
 const speciesName = (id: string) => pokemonById.get(id)?.name ?? id;
@@ -23,16 +25,17 @@ const itemName = (id: string) => itemById.get(id)?.name;
 const typeName = (id: string) => typeNameById.get(id);
 ---
 
-<div class="card evo-card">
+<div class:list={["card evo-card", { "is-current": current }]}>
   {sprite && (
     <a href={url} tabindex="-1" aria-hidden="true">
       <img class="form-sprite" src={href(`/sprites/${sprite}`)} alt="" width="96" height="96" loading="lazy" />
     </a>
   )}
   <div>
-    <a class="evo-name" href={url}>{label}</a>
-    {evo && (
+    <a class="evo-name" href={url} aria-current={current ? "page" : undefined}>{label}</a>
+    {evos.map((evo, i) => (
       <div class="meta-note">
+        {i > 0 && "oder "}
         {evo.method === "HasInParty" ? (
           <>{evolutionMethodLabel(evo.method)}: <a href={href(`/pokemon/${slugify(evo.param)}/`)}>{speciesName(evo.param)}</a></>
         ) : isItemEvolutionMethod(evo.method) && evo.param ? (
@@ -45,6 +48,6 @@ const typeName = (id: string) => typeNameById.get(id);
           <>, trägt dabei <a href={href(`/items/${slugify(evo.heldItem)}/`)}>{itemName(evo.heldItem) ?? evo.heldItem}</a> (wird nicht verbraucht)</>
         )}
       </div>
-    )}
+    ))}
   </div>
 </div>

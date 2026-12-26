@@ -1,0 +1,12 @@
+---
+/** Jump links to the sections of a long page. */
+interface Props {
+  /** falsy entries are skipped, so callers can write `condition && [id, label]` */
+  sections: ([id: string, label: string] | false | null | undefined)[];
+}
+const sections = Astro.props.sections.filter((s) => !!s) as [string, string][];
+---
+
+<nav class="section-nav" aria-label="Abschnitte dieser Seite" data-pagefind-ignore>
+  {sections.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+</nav>

@@ -1,6 +1,8 @@
 ---
+import { searchName } from "../../lib/searchRanking";
 import Layout from "../../layouts/Layout.astro";
-import { abilities, pokemonById, slugify } from "../../lib/data";
+import PokemonList from "../../components/PokemonList.astro";
+import { abilities, slugify } from "../../lib/data";
 import { href } from "../../lib/url";
 
 export function getStaticPaths() {
@@ -9,21 +11,17 @@ export function getStaticPaths() {
 
 const { a } = Astro.props;
 
-const withAbility = [...new Set(a.pokemonWithAbility)]
-  .map((id: string) => ({ id, name: pokemonById.get(id)?.name ?? id }))
-  .sort((x, y) => x.name.localeCompare(y.name, "de"));
+const withAbility = [...new Set(a.pokemonWithAbility)];
 ---
 
 <Layout title={a.name}>
-  <p class="meta-note"><a href={href("/faehigkeiten/")}>← Alle Fähigkeiten</a></p>
+  <p class="meta-note" data-pagefind-ignore><a href={href("/faehigkeiten/")}>← Alle Fähigkeiten</a></p>
   {/* data-pagefind-meta: search-only field for the order of the results, see lib/searchRanking.ts */}
-  <h1 data-pagefind-meta="title, hauptseite[data-suchname]" data-suchname={a.name}>{a.name}</h1>
+  <h1 data-pagefind-meta="title, hauptseite[data-suchname]" data-suchname={searchName(a.name)}>{a.name}</h1>
   <p>{a.description || "–"}</p>
 
   <h2>Pokémon mit dieser Fähigkeit ({withAbility.length})</h2>
   {withAbility.length > 0 ? (
-    <div class="pill-list">
-      {withAbility.map((p) => <a class="card" href={href(`/pokemon/${slugify(p.id)}/`)}>{p.name}</a>)}
-    </div>
+    <PokemonList ids={withAbility} />
   ) : <p class="section-empty">Kein bekanntes Pokémon mit dieser Fähigkeit.</p>}
 </Layout>

@@ -21,7 +21,7 @@ const formLabel = f.formName?.text || `Form ${f.formNumber}`;
 
 <Layout title={`${p.name} (${formLabel}, Shiny)`}>
   <div class="detail-hero">
-    <p class="meta-note"><a href={href(`/shiny/${slugify(p.id)}/`)}>← {p.name} (Shiny)</a></p>
+    <p class="meta-note" data-pagefind-ignore>{/* no shiny page without a shiny sprite of the base form */}<a href={href(p.shinySprite ? `/shiny/${slugify(p.id)}/` : "/shiny/")}>← {p.shinySprite ? `${p.name} (Shiny)` : "Alle Shiny"}</a></p>
     <h1><span class="dex-number">#{String(pokemonDexNumber.get(p.id)).padStart(3, "0")}</span> {p.name} <span class="meta-note">— {formLabel} · ✨ Shiny</span></h1>
     <div class="sprite-pair">
       <figure>
@@ -42,7 +42,7 @@ const formLabel = f.formName?.text || `Form ${f.formNumber}`;
     <div class="pill-list">
       {f.types.map((t: string) => <TypeBadge type={t} link />)}
     </div>
-    <p class="meta-note">
+    <p class="meta-note" data-pagefind-ignore>
       <a href={href(`/pokemon/${slugify(p.id)}/${f.formNumber}/`)}>→ Normale Ansicht (Basiswerte, Attacken, Entwicklung …)</a>
     </p>
   </div>

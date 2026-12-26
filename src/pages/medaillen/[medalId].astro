@@ -12,7 +12,7 @@ const { m } = Astro.props;
 ---
 
 <Layout title={m.name}>
-  <p class="meta-note"><a href={href("/medaillen/")}>← Alle Medaillen</a></p>
+  <p class="meta-note" data-pagefind-ignore><a href={href("/medaillen/")}>← Alle Medaillen</a></p>
   <h1>{m.name}</h1>
   {m.icon && <img class="species-sprite medal-sprite" src={href(`/medals/${m.icon}`)} alt="" width="128" height="128" />}
   <p>{m.description || "–"}</p>

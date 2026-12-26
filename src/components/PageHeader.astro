@@ -12,6 +12,6 @@ const { backHref, backLabel, title } = Astro.props;
 ---
 
 <slot name="before" />
-<p class="meta-note"><a href={backHref}>{backLabel}</a></p>
+<p class="meta-note" data-pagefind-ignore><a href={backHref}>{backLabel}</a></p>
 <h1><slot name="title-prefix" />{title}</h1>
 <slot />

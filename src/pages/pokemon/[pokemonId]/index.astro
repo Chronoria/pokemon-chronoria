@@ -1,13 +1,17 @@
 ---
+import { searchName } from "../../../lib/searchRanking";
 import Layout from "../../../layouts/Layout.astro";
 import SortHead from "../../../components/SortHead.astro";
-import PageHeader from "../../../components/PageHeader.astro";
+import Steckbrief from "../../../components/Steckbrief.astro";
+import SectionNav from "../../../components/SectionNav.astro";
+import TypeMatchups from "../../../components/TypeMatchups.astro";
+import EvolutionTree from "../../../components/EvolutionTree.astro";
 import TypeBadge from "../../../components/TypeBadge.astro";
 import StatBar from "../../../components/StatBar.astro";
 import EvolutionCard from "../../../components/EvolutionCard.astro";
-import { pokemon, pokemonById, moveById, abilityById, itemById, slugify, pokemonDexNumber } from "../../../lib/data";
+import { pokemon, moveById, itemById, slugify, pokemonDexNumber } from "../../../lib/data";
 import { encounterMethodLabel, formatEncounterChance } from "../../../lib/encounterMethods";
-import { eggGroupLabel } from "../../../lib/eggGroups";
+import { evolutionLine } from "../../../lib/evolutionLine";
 import { wildItemRows } from "../../../lib/wildItems";
 import { href } from "../../../lib/url";
 import { accuracyLabel } from "../../../lib/moveAccuracy";
@@ -23,33 +27,10 @@ const { p } = Astro.props;
 function moveName(id: string) {
   return moveById.get(id)?.name ?? id;
 }
-function abilityName(id: string) {
-  return abilityById.get(id)?.name ?? id;
-}
-function speciesName(id: string) {
-  return pokemonById.get(id)?.name ?? id;
-}
 function itemName(id: string) {
   return itemById.get(id)?.name;
 }
-/** Where an evolution leads: the regional form's page for held-item evolutions (targetForm),
- *  otherwise the species page. */
-function evolutionTargetLink(evo: any) {
-  if (evo.targetForm !== undefined) {
-    const targetForm = pokemonById.get(evo.target)?.forms.find((tf: any) => tf.formNumber === evo.targetForm);
-    if (targetForm) {
-      return {
-        url: href(`/pokemon/${slugify(evo.target)}/${evo.targetForm}/`),
-        label: `${speciesName(evo.target)} (${targetForm.formName?.text || `Form ${evo.targetForm}`})`,
-        sprite: targetForm.sprite,
-      };
-    }
-  }
-  // If the evolution also leads to other forms (Riffex), say which one this is
-  const baseName = evo.natures ? pokemonById.get(evo.target)?.baseFormName?.text : undefined;
-  return { url: href(`/pokemon/${slugify(evo.target)}/`), label: speciesName(evo.target) + (baseName ? ` (${baseName})` : ""), sprite: pokemonById.get(evo.target)?.sprite };
-}
-
+const evolution = evolutionLine(p.id);
 const megaFormsFromHere = p.forms.filter((mf: any) => mf.megaBaseForms.includes(0));
 // Some "forms" only exist to carry the species' female stats/moveset/abilities (PBS convention:
 // FormName="Female", e.g. Indeedee/Meowstic/Basculegion/Oinkologne) - these aren't a separate
@@ -98,17 +79,25 @@ const nextPokemon = pokemon[(dexIndex + 1) % pokemon.length];
 ---
 
 <Layout title={p.name}>
-  {/* data-pagefind-meta: search-only field for the order of the results, see lib/searchRanking.ts */}
-  <div class="detail-hero" data-pagefind-meta="hauptseite[data-suchname]" data-suchname={p.name}>
-    <PageHeader backHref={href("/pokemon/")} backLabel="← Alle Pokémon" title={p.name}>
-      <Fragment slot="before">
-        <div class="dex-nav">
-          <a href={href(`/pokemon/${slugify(prevPokemon.id)}/`)}>← #{String(pokemonDexNumber.get(prevPokemon.id)).padStart(3, "0")} {prevPokemon.name}</a>
-          <a href={href(`/pokemon/${slugify(nextPokemon.id)}/`)}>#{String(pokemonDexNumber.get(nextPokemon.id)).padStart(3, "0")} {nextPokemon.name} →</a>
-        </div>
-      </Fragment>
-      <Fragment slot="title-prefix"><span class="dex-number">#{String(pokemonDexNumber.get(p.id)).padStart(3, "0")}</span> </Fragment>
-      {(p.sprite || p.femaleSprite) && (
+  <div class="dex-nav" data-pagefind-ignore>
+    <a href={href(`/pokemon/${slugify(prevPokemon.id)}/`)}>← #{String(pokemonDexNumber.get(prevPokemon.id)).padStart(3, "0")} {prevPokemon.name}</a>
+    <a href={href("/pokemon/")}>Alle Pokémon</a>
+    <a href={href(`/pokemon/${slugify(nextPokemon.id)}/`)}>#{String(pokemonDexNumber.get(nextPokemon.id)).padStart(3, "0")} {nextPokemon.name} →</a>
+  </div>
+  <h1 class="species-title"><span class="dex-number">#{String(pokemonDexNumber.get(p.id)).padStart(3, "0")}</span> {p.name}</h1>
+
+  {femaleForm && (
+    <div class="filter-bar species-gender" id="gender-toggle">
+      {genderViews.map((v, i) => (
+        <a href="#" data-gender={v.key} aria-current={i === 0 ? "true" : undefined}>{v.label}</a>
+      ))}
+    </div>
+  )}
+
+  <div id="gender-content" data-active-gender="male">
+    {/* data-pagefind-meta: search-only field for the order of the results, see lib/searchRanking.ts */}
+    <div class="species-top" data-pagefind-meta="hauptseite[data-suchname]" data-suchname={searchName(p.name)}>
+      <div class="species-picture">
         <div class="sprite-pair">
           {p.sprite && (
             <figure>
@@ -127,26 +116,32 @@ const nextPokemon = pokemon[(dexIndex + 1) % pokemon.length];
             </figure>
           )}
         </div>
-      )}
-      <div class="pill-list">
-        {p.types.map((t: string) => <TypeBadge type={t} link />)}
+        {p.shinySprite && (
+          <p class="meta-note" data-pagefind-ignore><a href={href(`/shiny/${slugify(p.id)}/`)}>✨ Shiny-Version ansehen</a></p>
+        )}
       </div>
-      {p.shinySprite && (
-        <p class="meta-note"><a href={href(`/shiny/${slugify(p.id)}/`)}>✨ Shiny-Version ansehen</a></p>
-      )}
-    </PageHeader>
-  </div>
-
-  {femaleForm && (
-    <div class="filter-bar" id="gender-toggle">
-      {genderViews.map((v, i) => (
-        <a href="#" data-gender={v.key} aria-current={i === 0 ? "true" : undefined}>{v.label}</a>
-      ))}
+      <Steckbrief data={p} category={p.category.text} abilityViews={genderViews.map((v) => ({ key: genderViews.length > 1 ? v.key : undefined, abilities: v.data.abilities, hiddenAbilities: v.data.hiddenAbilities }))} />
     </div>
-  )}
 
-  <div id="gender-content" data-active-gender="male">
-    <h2>Basiswerte</h2>
+    <SectionNav sections={[
+      ["pokedex", "Pokédex"],
+      ["basiswerte", "Basiswerte"],
+      ["schwaechen", "Schwächen"],
+      ["entwicklung", "Entwicklung"],
+      displayForms.length > 0 && ["formen", "Formen"],
+      ["attacken", "Attacken"],
+      hasTutorMoves && ["tutor-attacken", "Tutor-Attacken"],
+      hasEggMoves && ["ei-attacken", "Ei-Attacken"],
+      hasWildItems && ["item-funde", "Item-Funde"],
+      ["fundorte", "Fundorte"],
+    ]} />
+
+    <h2 id="pokedex">Pokédex</h2>
+    <p>
+      {p.pokedex.text || "–"}
+    </p>
+
+    <h2 id="basiswerte">Basiswerte</h2>
     {genderViews.map((v) => (
       <div data-gender={v.key}>
         <StatBar label="LP" value={v.data.baseStats.hp} />
@@ -163,67 +158,15 @@ const nextPokemon = pokemon[(dexIndex + 1) % pokemon.length];
       </div>
     ))}
 
-    <h2>Pokédex</h2>
-    <p>
-      {p.pokedex.text || "–"}
-    </p>
-    <div class="table-scroll"><table>
-      <tr><th>Größe</th><td>{p.height} m</td></tr>
-      <tr><th>Gewicht</th><td>{p.weight} kg</td></tr>
-      <tr>
-        <th>
-          Fangrate
-          <details class="th-help">
-            <summary aria-label="Erklärung anzeigen"><span class="th-help-icon">i</span></summary>
-            <p>Je höher der Wert, desto leichter lässt sich das Pokémon fangen (0–255).</p>
-          </details>
-        </th>
-        <td>{p.catchRate}</td>
-      </tr>
-      <tr><th>Ei-Gruppen</th><td>{p.eggGroups.map(eggGroupLabel).join(", ") || "–"}</td></tr>
-      <tr><th>Schlüpfschritte</th><td>{p.hatchSteps}</td></tr>
-      {p.raidRanks.length > 0 && (
-        <tr><th>Raid-Rang</th><td>{Math.min(...p.raidRanks)}{p.raidRanks.length > 1 ? `–${Math.max(...p.raidRanks)}` : ""} ⭐</td></tr>
-      )}
-      {p.cryptoMeter !== null && (
-        <tr>
-          <th>
-            Crypto-Meter
-            <details class="th-help">
-              <summary aria-label="Erklärung anzeigen"><span class="th-help-icon">i</span></summary>
-              <p>Als Shadow-Pokémon gefangen, muss die Reinheitsanzeige um diesen Wert geleert werden, um es zu läutern.</p>
-            </details>
-          </th>
-          <td>{p.cryptoMeter}</td>
-        </tr>
-      )}
-    </table></div>
-
-    <h2>Fähigkeiten</h2>
+    <h2 id="schwaechen">Schwächen und Resistenzen</h2>
     {genderViews.map((v) => (
-      <div class="pill-list" data-gender={v.key}>
-        {v.data.abilities.map((a: string) => <a class="card" href={href(`/faehigkeiten/${slugify(a)}/`)}>{abilityName(a)}</a>)}
-        {v.data.hiddenAbilities.map((a: string) => <a class="card" href={href(`/faehigkeiten/${slugify(a)}/`)}>{abilityName(a)} (versteckt)</a>)}
+      <div data-gender={genderViews.length > 1 ? v.key : undefined}>
+        <TypeMatchups types={v.data.types} abilities={[...v.data.abilities, ...v.data.hiddenAbilities]} />
       </div>
     ))}
 
-    <h2>Entwicklung</h2>
-    {p.evolvesFrom && (
-      <>
-        <p>Entwickelt sich aus:</p>
-        <div class="evo-list">
-          <EvolutionCard url={href(`/pokemon/${slugify(p.evolvesFrom)}/`)} label={speciesName(p.evolvesFrom)} sprite={pokemonById.get(p.evolvesFrom)?.sprite} />
-        </div>
-      </>
-    )}
-    {p.evolutions.length > 0 && (
-      <>
-        <p>Entwickelt sich zu:</p>
-        <div class="evo-list">
-          {p.evolutions.map((evo: any) => <EvolutionCard {...evolutionTargetLink(evo)} evo={evo} />)}
-        </div>
-      </>
-    )}
+    <h2 id="entwicklung">Entwicklung</h2>
+    {evolution.children.length > 0 && <div class="evo-tree"><EvolutionTree node={evolution} /></div>}
     {megaFormsFromHere.length > 0 && (
       <>
         <p>Kann mega-entwickeln zu:</p>
@@ -234,13 +177,13 @@ const nextPokemon = pokemon[(dexIndex + 1) % pokemon.length];
         </div>
       </>
     )}
-    {p.evolutions.length === 0 && megaFormsFromHere.length === 0 && !p.evolvesFrom && (
+    {evolution.children.length === 0 && megaFormsFromHere.length === 0 && (
       <p class="section-empty">Entwickelt sich nicht weiter.</p>
     )}
 
     {displayForms.length > 0 && (
       <>
-        <h2>Formen</h2>
+        <h2 id="formen">Formen</h2>
         <div class="table-scroll"><table>
           <SortHead cols={["", "Form", "Typ(en)", "Basiswerte"]} />
           {displayForms.map((f: any) => (
@@ -264,7 +207,7 @@ const nextPokemon = pokemon[(dexIndex + 1) % pokemon.length];
       </>
     )}
 
-    <h2>Attacken (durch Levelaufstieg)</h2>
+    <h2 id="attacken">Attacken (durch Levelaufstieg)</h2>
     {genderViews.map((v) => (
       <div data-gender={v.key}>
         {v.sortedLevelMoves.length > 0 ? (
@@ -290,7 +233,7 @@ const nextPokemon = pokemon[(dexIndex + 1) % pokemon.length];
 
     {hasTutorMoves && (
       <>
-        <h2>Tutor-Attacken</h2>
+        <h2 id="tutor-attacken">Tutor-Attacken</h2>
         {genderViews.map((v) => (
           <div class="pill-list" data-gender={v.key}>
             {v.sortedTutorMoves.length > 0
@@ -303,7 +246,7 @@ const nextPokemon = pokemon[(dexIndex + 1) % pokemon.length];
 
     {hasEggMoves && (
       <>
-        <h2>Ei-Attacken</h2>
+        <h2 id="ei-attacken">Ei-Attacken</h2>
         {genderViews.map((v) => (
           <div class="pill-list" data-gender={v.key}>
             {v.sortedEggMoves.length > 0
@@ -316,7 +259,7 @@ const nextPokemon = pokemon[(dexIndex + 1) % pokemon.length];
 
     {hasWildItems && (
       <>
-        <h2>Mögliche Item-Funde (wild)</h2>
+        <h2 id="item-funde">Mögliche Item-Funde (wild)</h2>
         {genderViews.map((v) => (
           <div data-gender={v.key}>
             {v.wildItems.length > 0 ? (
@@ -339,7 +282,7 @@ const nextPokemon = pokemon[(dexIndex + 1) % pokemon.length];
       </>
     )}
 
-    <h2>Fundorte (wild)</h2>
+    <h2 id="fundorte">Fundorte (wild)</h2>
     {genderViews.map((v) => (
       <div data-gender={v.key}>
         {Object.keys(v.locationsByPlace).length > 0 ? (
@@ -363,7 +306,8 @@ const nextPokemon = pokemon[(dexIndex + 1) % pokemon.length];
   <FundortDialog current={p.id} />
 </Layout>
 
-<style>
+<style is:global>
+  /* global: the gender-specific parts also sit inside child components (Steckbrief) */
   #gender-content[data-active-gender="male"] [data-gender="female"] {
     display: none;
   }

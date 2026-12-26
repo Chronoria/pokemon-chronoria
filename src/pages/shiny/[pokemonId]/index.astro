@@ -1,4 +1,5 @@
 ---
+import { searchName } from "../../../lib/searchRanking";
 import Layout from "../../../layouts/Layout.astro";
 import TypeBadge from "../../../components/TypeBadge.astro";
 import { pokemon, slugify, pokemonDexNumber } from "../../../lib/data";
@@ -16,8 +17,8 @@ const shinyForms = p.forms.filter((f: any) => f.shinySprite && !f.isFemaleForm);
 
 <Layout title={`${p.name} (Shiny)`}>
   {/* data-pagefind-meta: search-only field for the order of the results, see lib/searchRanking.ts */}
-  <div class="detail-hero" data-pagefind-meta="shinyseite[data-suchname]" data-suchname={`${p.name} Shiny`}>
-    <p class="meta-note"><a href={href("/shiny/")}>← Alle Shiny</a></p>
+  <div class="detail-hero" data-pagefind-meta="shinyseite[data-suchname]" data-suchname={searchName(`${p.name} Shiny`)}>
+    <p class="meta-note" data-pagefind-ignore><a href={href("/shiny/")}>← Alle Shiny</a></p>
     <h1><span class="dex-number">#{String(pokemonDexNumber.get(p.id)).padStart(3, "0")}</span> {p.name} <span class="meta-note">✨ Shiny</span></h1>
     <div class="sprite-pair">
       <figure>
@@ -38,7 +39,7 @@ const shinyForms = p.forms.filter((f: any) => f.shinySprite && !f.isFemaleForm);
     <div class="pill-list">
       {p.types.map((t: string) => <TypeBadge type={t} link />)}
     </div>
-    <p class="meta-note">
+    <p class="meta-note" data-pagefind-ignore>
       <a href={href(`/pokemon/${slugify(p.id)}/`)}>→ Normale Ansicht (Basiswerte, Attacken, Entwicklung …)</a>
     </p>
   </div>

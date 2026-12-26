@@ -1,4 +1,5 @@
 ---
+import { searchName } from "../lib/searchRanking";
 import "../styles/global.css";
 import { href } from "../lib/url";
 import { ClientRouter } from "astro:transitions";
@@ -20,7 +21,8 @@ const nav = [
   { href: href("/medaillen/"), label: "Medaillen" },
   { href: href("/rechner/"), label: "Rechner" },
 ];
-const currentPath = Astro.url.pathname;
+/** Shown directly in the header on wide screens, the others stay in the dropdown. */
+const primary = new Set(["Pokémon", "Attacken", "Fähigkeiten", "Items", "Fundorte", "Trainer", "Rechner"]);
 ---
 
 <html lang="de">
@@ -36,6 +38,7 @@ const currentPath = Astro.url.pathname;
       href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href={href("/pagefind/pagefind-ui.css")} />
     <ClientRouter />
   </head>
   <body>
@@ -49,22 +52,35 @@ const currentPath = Astro.url.pathname;
     <header class="site-header" transition:persist="site-header">
       <div class="page">
         <a class="site-title" href={href("/")}>Chronoria-Wiki</a>
-        <div class="nav-menu">
-          <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-dropdown">
-            Menü
-            <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <nav class="site-nav main-nav" aria-label="Hauptnavigation">
+          {nav.filter((item) => primary.has(item.label)).map((item) => <a href={item.href}>{item.label}</a>)}
+        </nav>
+        <div class="header-tools">
+          <button type="button" class="nav-toggle" id="search-open" aria-haspopup="dialog" aria-label="Suche" title="Suche öffnen (Taste /)">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span class="search-label">Suche</span>
           </button>
-          <nav class="site-nav nav-dropdown" id="nav-dropdown" aria-label="Hauptnavigation" hidden>
-            {nav.map((item) => (
-              <a href={item.href} aria-current={(currentPath.startsWith(item.href) && item.href !== href("/")) || currentPath === item.href ? "page" : undefined}>
-                {item.label}
-              </a>
-            ))}
-          </nav>
+          <div class="nav-menu">
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-dropdown">
+              <span class="nav-label-all">Menü</span><span class="nav-label-more">Mehr</span>
+              <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <nav class="site-nav nav-dropdown" id="nav-dropdown" aria-label="Weitere Bereiche" hidden>
+              {nav.map((item) => <a href={item.href} class:list={[{ "in-main-nav": primary.has(item.label) }]}>{item.label}</a>)}
+            </nav>
+          </div>
         </div>
+        <dialog id="site-search-dialog" class="site-search-dialog" aria-label="Wiki durchsuchen">
+          <div class="site-search-head">
+            <strong>Wiki durchsuchen</strong>
+            <button type="button" class="fundort-dialog-close" id="search-close" aria-label="Schließen">×</button>
+          </div>
+          <div id="site-search"></div>
+        </dialog>
       </div>
     </header>
-    <main class="page">
+    {/* data-pagefind-body: only the content is searchable, not the menu */}
+    <main class="page" data-pagefind-body data-pagefind-meta="suchtitel[data-suchtitel]" data-suchtitel={searchName(title)}>
       <slot />
     </main>
 
@@ -113,6 +129,63 @@ const currentPath = Astro.url.pathname;
         setTimeout(() => targets.forEach(reveal), 1500);
       }
       }
+    </script>
+
+    <script>
+      // The header persists across ClientRouter navigations, so the link of the current section has
+      // to be marked here instead of at build time.
+      function markCurrentSection() {
+        const path = location.pathname;
+        const links = [...document.querySelectorAll<HTMLAnchorElement>(".site-nav a")];
+        const home = document.querySelector<HTMLAnchorElement>(".site-title")!.pathname;
+        for (const a of links) {
+          const active = a.pathname === path || (a.pathname !== home && path.startsWith(a.pathname));
+          if (active) a.setAttribute("aria-current", "page");
+          else a.removeAttribute("aria-current");
+        }
+      }
+      document.addEventListener("astro:page-load", markCurrentSection);
+    </script>
+
+    <script>
+      // Search: dialog in the header (button, "/" or Ctrl+K) and the box on the homepage.
+      import { mountSearch } from "../lib/siteSearch";
+
+      const dialog = document.getElementById("site-search-dialog") as HTMLDialogElement;
+      const box = document.getElementById("site-search")!;
+
+      async function openSearch() {
+        if (!dialog.open) dialog.showModal();
+        try {
+          await mountSearch(box);
+          const input = box.querySelector<HTMLInputElement>("input");
+          input?.focus();
+          input?.select();
+        } catch {
+          box.textContent = "";
+          box.insertAdjacentHTML("beforeend", '<p class="section-empty">Die Suche konnte nicht geladen werden.</p>');
+        }
+      }
+
+      document.getElementById("search-open")!.addEventListener("click", openSearch);
+      document.getElementById("search-close")!.addEventListener("click", () => dialog.close());
+      dialog.addEventListener("click", (e) => {
+        // the backdrop belongs to the <dialog> element itself; a result link navigates away
+        if (e.target === dialog || (e.target as Element).closest("a")) dialog.close();
+      });
+      document.addEventListener("keydown", (e) => {
+        const typing = (e.target as Element | null)?.closest?.("input, textarea, select, [contenteditable]");
+        const slash = e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey;
+        if (slash || (e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey))) {
+          e.preventDefault();
+          openSearch();
+        }
+      });
+
+      document.addEventListener("astro:page-load", () => {
+        const homeBox = document.getElementById("search");
+        if (homeBox) mountSearch(homeBox).catch(() => {});
+      });
     </script>
 
     <script>

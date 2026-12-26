@@ -1,12 +1,17 @@
 ---
+import { searchName } from "../../../lib/searchRanking";
 import Layout from "../../../layouts/Layout.astro";
 import SortHead from "../../../components/SortHead.astro";
 import TypeBadge from "../../../components/TypeBadge.astro";
+import Steckbrief from "../../../components/Steckbrief.astro";
+import SectionNav from "../../../components/SectionNav.astro";
+import TypeMatchups from "../../../components/TypeMatchups.astro";
+import EvolutionTree from "../../../components/EvolutionTree.astro";
 import StatBar from "../../../components/StatBar.astro";
 import EvolutionCard from "../../../components/EvolutionCard.astro";
-import { pokemon, pokemonById, moveById, abilityById, itemById, slugify, pokemonDexNumber } from "../../../lib/data";
+import { pokemon, pokemonById, moveById, itemById, slugify, pokemonDexNumber } from "../../../lib/data";
 import { encounterMethodLabel, formatEncounterChance } from "../../../lib/encounterMethods";
-import { eggGroupLabel } from "../../../lib/eggGroups";
+import { evolutionLine } from "../../../lib/evolutionLine";
 import { wildItemRows } from "../../../lib/wildItems";
 import { href } from "../../../lib/url";
 import { accuracyLabel } from "../../../lib/moveAccuracy";
@@ -27,18 +32,14 @@ const { p, f } = Astro.props;
 function moveName(id: string) {
   return moveById.get(id)?.name ?? id;
 }
-function abilityName(id: string) {
-  return abilityById.get(id)?.name ?? id;
-}
 function speciesName(id: string) {
   return pokemonById.get(id)?.name ?? id;
 }
 function itemName(id: string) {
   return itemById.get(id)?.name;
 }
-/** Link to a species page, or to one specific form of it if formNumber > 0 and that form
- *  exists (e.g. Onix "Kristall" form 1 evolves into Steelix "Kristall" form 1, not Steelix's
- *  base form; a Mega form's UnmegaForm may likewise point at a non-base form to revert to). */
+/** Link to a species page, or to one specific form of it if formNumber > 0 and that form exists
+ *  (a Mega form's UnmegaForm may point at a non-base form to revert to). */
 function pokemonFormLink(speciesId: string, formNumber: number) {
   if (formNumber > 0) {
     const targetForm = pokemonById.get(speciesId)?.forms.find((tf: any) => tf.formNumber === formNumber);
@@ -53,14 +54,6 @@ function pokemonFormLink(speciesId: string, formNumber: number) {
   return { url: href(`/pokemon/${slugify(speciesId)}/`), label: speciesName(speciesId), sprite: pokemonById.get(speciesId)?.sprite };
 }
 
-const evolvesFromLink = p.evolvesFrom ? pokemonFormLink(p.evolvesFrom, f.formNumber) : null;
-/** Held-item regional evolution that produces this form (Chronoria Regional Evolutions plugin):
- *  the pre-evolution has no matching form of its own, it just holds an item while evolving. */
-const heldItemOrigin = p.evolvesFrom
-  ? pokemonById.get(p.evolvesFrom)?.evolutions.find(
-      (evo: any) => evo.target === p.id && evo.targetForm === f.formNumber && evo.heldItem
-    ) ?? null
-  : null;
 /** The form(s) this Mega belongs to, each with its picture: a plain "Riffex" link would not say
  *  whether the Chrono or the original form is meant. Usually one, two if forms share the Mega. */
 const megaBases = f.megaBaseForms.map((n: number) => {
@@ -72,8 +65,8 @@ const megaBases = f.megaBaseForms.map((n: number) => {
 /** Forms of this same species that Mega Evolve FROM this form (UnmegaForm points back at it) -
  *  the reverse of megaBases above, shown as a forward "can Mega Evolve into" relationship. */
 const megaFormsFromHere = p.forms.filter((mf: any) => mf.megaBaseForms.includes(f.formNumber));
-/** A Mega Evolution can't evolve further, it only inherits the base species' evolution data. */
-const evolutions = megaBases.length > 0 ? [] : f.evolutions;
+/** A Mega Evolution isn't a stage of the family, it only inherits the base species' data. */
+const evolution = megaBases.length > 0 ? null : evolutionLine(p.id, f.formNumber);
 const wildItems = wildItemRows(f.wildItemCommon, f.wildItemUncommon, f.wildItemRare);
 
 const formLabel = f.formName?.text || `Form ${f.formNumber}`;
@@ -92,11 +85,15 @@ const locationsByPlace = Object.groupBy
 ---
 
 <Layout title={`${p.name} (${formLabel})`}>
+  <div class="dex-nav" data-pagefind-ignore>
+    <a href={href(`/pokemon/${slugify(p.id)}/`)}>← {p.name}</a>
+    <a href={href("/formen/")}>Alle Formen</a>
+  </div>
+  <h1 class="species-title"><span class="dex-number">#{String(pokemonDexNumber.get(p.id)).padStart(3, "0")}</span> {p.name} <span class="meta-note">— {formLabel}</span></h1>
+
   {/* data-pagefind-meta: search-only field for the order of the results, see lib/searchRanking.ts */}
-  <div class="detail-hero" data-pagefind-meta="formseite[data-suchname]" data-suchname={p.name}>
-    <p class="meta-note"><a href={href(`/pokemon/${slugify(p.id)}/`)}>← {p.name}</a></p>
-    <h1><span class="dex-number">#{String(pokemonDexNumber.get(p.id)).padStart(3, "0")}</span> {p.name} <span class="meta-note">— {formLabel}</span></h1>
-    {(f.sprite || f.femaleSprite) && (
+  <div class="species-top" data-pagefind-meta="formseite[data-suchname]" data-suchname={searchName(p.name)}>
+    <div class="species-picture">
       <div class="sprite-pair">
         {f.sprite && (
           <figure>
@@ -115,16 +112,31 @@ const locationsByPlace = Object.groupBy
           </figure>
         )}
       </div>
-    )}
-    <div class="pill-list">
-      {f.types.map((t: string) => <TypeBadge type={t} link />)}
+      {f.shinySprite && (
+        <p class="meta-note" data-pagefind-ignore><a href={href(`/shiny/${slugify(p.id)}/${f.formNumber}/`)}>✨ Shiny-Version ansehen</a></p>
+      )}
     </div>
-    {f.shinySprite && (
-      <p class="meta-note"><a href={href(`/shiny/${slugify(p.id)}/${f.formNumber}/`)}>✨ Shiny-Version ansehen</a></p>
-    )}
+    <Steckbrief data={f} abilityViews={[f]} />
   </div>
 
-  <h2>Basiswerte</h2>
+  <SectionNav sections={[
+    ["pokedex", "Pokédex"],
+    ["basiswerte", "Basiswerte"],
+    ["schwaechen", "Schwächen"],
+    ["entwicklung", "Entwicklung"],
+    ["attacken", "Attacken"],
+    f.tutorMoves.length > 0 && ["tutor-attacken", "Tutor-Attacken"],
+    f.eggMoves.length > 0 && ["ei-attacken", "Ei-Attacken"],
+    wildItems.length > 0 && ["item-funde", "Item-Funde"],
+    ["fundorte", "Fundorte"],
+  ]} />
+
+  <h2 id="pokedex">Pokédex</h2>
+  <p>
+    {f.pokedex.text || "–"}
+  </p>
+
+  <h2 id="basiswerte">Basiswerte</h2>
   <StatBar label="LP" value={f.baseStats.hp} />
   <StatBar label="Angriff" value={f.baseStats.attack} />
   <StatBar label="Verteidigung" value={f.baseStats.defense} />
@@ -137,62 +149,19 @@ const locationsByPlace = Object.groupBy
     <span class="stat-value">{statTotal}</span>
   </div>
 
-  <h2>Pokédex</h2>
-  <p>
-    {f.pokedex.text || "–"}
-  </p>
-  <div class="table-scroll"><table>
-    <tr><th>Größe</th><td>{f.height} m</td></tr>
-    <tr><th>Gewicht</th><td>{f.weight} kg</td></tr>
-    <tr>
-      <th>
-        Fangrate
-        <details class="th-help">
-          <summary aria-label="Erklärung anzeigen"><span class="th-help-icon">i</span></summary>
-          <p>Je höher der Wert, desto leichter lässt sich das Pokémon fangen (0–255).</p>
-        </details>
-      </th>
-      <td>{f.catchRate}</td>
-    </tr>
-    <tr><th>Ei-Gruppen</th><td>{f.eggGroups.map(eggGroupLabel).join(", ") || "–"}</td></tr>
-    <tr><th>Schlüpfschritte</th><td>{f.hatchSteps}</td></tr>
-    {f.raidRanks.length > 0 && (
-      <tr><th>Raid-Rang</th><td>{Math.min(...f.raidRanks)}{f.raidRanks.length > 1 ? `–${Math.max(...f.raidRanks)}` : ""} ⭐</td></tr>
-    )}
-  </table></div>
+  <h2 id="schwaechen">Schwächen und Resistenzen</h2>
+  <TypeMatchups types={f.types} abilities={[...f.abilities, ...f.hiddenAbilities]} />
 
-  <h2>Fähigkeiten</h2>
-  <div class="pill-list">
-    {f.abilities.map((a: string) => <a class="card" href={href(`/faehigkeiten/${slugify(a)}/`)}>{abilityName(a)}</a>)}
-    {f.hiddenAbilities.map((a: string) => <a class="card" href={href(`/faehigkeiten/${slugify(a)}/`)}>{abilityName(a)} (versteckt)</a>)}
-  </div>
-
-  <h2>Entwicklung</h2>
-  {megaBases.length > 0 ? (
+  <h2 id="entwicklung">Entwicklung</h2>
+  {megaBases.length > 0 && (
     <>
       <p>Dies ist die Mega-Form von:</p>
       <div class="evo-list">
         {megaBases.map((b: any) => <EvolutionCard {...b} />)}
       </div>
     </>
-  ) : (
-    evolvesFromLink && (
-      <>
-        <p>Entwickelt sich aus:</p>
-        <div class="evo-list">
-          <EvolutionCard {...evolvesFromLink} evo={heldItemOrigin} />
-        </div>
-      </>
-    )
   )}
-  {evolutions.length > 0 && (
-    <>
-      <p>Entwickelt sich zu:</p>
-      <div class="evo-list">
-        {evolutions.map((evo: any) => <EvolutionCard {...pokemonFormLink(evo.target, f.formNumber)} evo={evo} />)}
-      </div>
-    </>
-  )}
+  {evolution && evolution.children.length > 0 && <div class="evo-tree"><EvolutionTree node={evolution} /></div>}
   {megaFormsFromHere.length > 0 && (
     <>
       <p>Kann mega-entwickeln zu:</p>
@@ -203,11 +172,11 @@ const locationsByPlace = Object.groupBy
       </div>
     </>
   )}
-  {evolutions.length === 0 && megaFormsFromHere.length === 0 && !evolvesFromLink && megaBases.length === 0 && (
+  {evolution?.children.length === 0 && megaFormsFromHere.length === 0 && (
     <p class="section-empty">Entwickelt sich nicht weiter.</p>
   )}
 
-  <h2>Attacken (durch Levelaufstieg)</h2>
+  <h2 id="attacken">Attacken (durch Levelaufstieg)</h2>
   {sortedLevelMoves.length > 0 ? (
     <div class="table-scroll"><table>
       <SortHead cols={["Level", "Attacke", "Typ", "AP", "Stärke", "Genauigkeit"]} sorted="Level" />
@@ -229,7 +198,7 @@ const locationsByPlace = Object.groupBy
 
   {f.tutorMoves.length > 0 && (
     <>
-      <h2>Tutor-Attacken</h2>
+      <h2 id="tutor-attacken">Tutor-Attacken</h2>
       <div class="pill-list">
         {sortedTutorMoves.map((m: string) => <a class="card" href={href(`/attacken/${slugify(m)}/`)}>{moveName(m)}</a>)}
       </div>
@@ -238,7 +207,7 @@ const locationsByPlace = Object.groupBy
 
   {f.eggMoves.length > 0 && (
     <>
-      <h2>Ei-Attacken</h2>
+      <h2 id="ei-attacken">Ei-Attacken</h2>
       <div class="pill-list">
         {sortedEggMoves.map((m: string) => <a class="card" href={href(`/attacken/${slugify(m)}/`)}>{moveName(m)}</a>)}
       </div>
@@ -247,7 +216,7 @@ const locationsByPlace = Object.groupBy
 
   {wildItems.length > 0 && (
     <>
-      <h2>Mögliche Item-Funde (wild)</h2>
+      <h2 id="item-funde">Mögliche Item-Funde (wild)</h2>
       <ul>
         {wildItems.map((row) => (
           <li>
@@ -264,7 +233,7 @@ const locationsByPlace = Object.groupBy
     </>
   )}
 
-  <h2>Fundorte (wild)</h2>
+  <h2 id="fundorte">Fundorte (wild)</h2>
   {Object.keys(locationsByPlace).length > 0 ? (
     <div class="table-scroll"><table>
       <SortHead cols={["Ort", "Methode", "Level", "Häufigkeit"]} />

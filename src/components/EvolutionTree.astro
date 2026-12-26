@@ -1,0 +1,19 @@
+---
+/** One stage of the evolution family with everything that evolves from it (recursive). */
+import EvolutionCard from "./EvolutionCard.astro";
+import type { EvoNode } from "../lib/evolutionLine";
+
+interface Props {
+  node: EvoNode;
+}
+const { node } = Astro.props;
+---
+
+<div class="evo-stage">
+  <EvolutionCard url={node.url} label={node.label} sprite={node.sprite} evos={node.evos} current={node.current} />
+  {node.children.length > 0 && (
+    <div class:list={["evo-next", { "evo-next--many": node.children.length > 4 }]}>
+      {node.children.map((child) => <Astro.self node={child} />)}
+    </div>
+  )}
+</div>

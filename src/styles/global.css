@@ -199,6 +199,74 @@ input:focus-visible {
 .nav-menu {
   position: relative;
 }
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Phones: only the magnifier, otherwise the header is wider than the screen */
+@media (max-width: 480px) {
+  .search-label {
+    display: none;
+  }
+  #search-open {
+    padding: 0.62rem 0.75rem;
+  }
+  .site-header .page {
+    gap: 0.5rem;
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+  }
+}
+
+/* Wide screens: main sections side by side, only the rest behind "Mehr" */
+.main-nav,
+.nav-label-more {
+  display: none;
+}
+@media (min-width: 1100px) {
+  .main-nav {
+    display: flex;
+    gap: 0.1rem;
+    margin-right: auto;
+  }
+  .site-nav.main-nav a {
+    padding: 0.4rem 0.7rem;
+  }
+  .nav-label-more {
+    display: inline;
+  }
+  .nav-label-all,
+  .nav-dropdown .in-main-nav {
+    display: none;
+  }
+}
+
+/* Search dialog (Layout.astro) */
+.site-search-dialog {
+  width: min(46rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 4rem);
+  margin: 2rem auto auto;
+  padding: 1.1rem 1.25rem 1.25rem;
+  overflow-y: auto;
+  scrollbar-color: var(--border) transparent;
+  color: var(--text);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lift);
+}
+.site-search-dialog::backdrop {
+  background: rgba(3, 7, 18, 0.65);
+}
+.site-search-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+  font-family: var(--font-display);
+}
 
 .nav-toggle {
   display: flex;
@@ -242,9 +310,8 @@ input:focus-visible {
   gap: 0.15rem;
   min-width: 12rem;
   padding: 0.5rem;
-  background: var(--bg-glass-strong);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  /* opaque: inside the blurred header its own blur has no effect, the page would shine through */
+  background: var(--bg-elevated);
   border: 1px solid var(--border-glass);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-soft);
@@ -316,11 +383,157 @@ h2 {
   font-weight: 600;
   margin-bottom: 0.5rem;
 }
+.dex-nav a:not(:first-child):not(:last-child) {
+  text-align: center;
+}
+.dex-nav a:last-child {
+  text-align: right;
+}
 .dex-nav a {
   color: var(--text-muted);
 }
 .dex-nav a:hover {
   color: var(--text);
+}
+
+/* Pokémon and form pages: picture and key facts (components/Steckbrief.astro) side by side */
+.species-title {
+  text-align: center;
+}
+.species-gender {
+  justify-content: center;
+}
+.species-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem 2rem;
+}
+.species-picture {
+  text-align: center;
+}
+/* two pictures (male/female) share the column at the sprites' natural size */
+.species-picture .sprite-pair:has(figure + figure) .species-sprite-frame {
+  width: 210px;
+  height: 210px;
+  background: radial-gradient(circle 100px at center, #ffffff 0%, #ffffff 40%, rgba(255, 255, 255, 0.7) 60%, rgba(255, 255, 255, 0.25) 82%, rgba(255, 255, 255, 0) 100%);
+}
+.species-picture .sprite-pair:has(figure + figure) .species-sprite {
+  width: 192px;
+  height: 192px;
+}
+@media (max-width: 480px) {
+  .species-picture .sprite-pair {
+    gap: 0.3rem;
+  }
+  .species-picture .sprite-pair:has(figure + figure) .species-sprite-frame {
+    width: 144px;
+    height: 160px;
+    background: radial-gradient(circle 72px at center, #ffffff 0%, #ffffff 40%, rgba(255, 255, 255, 0.7) 60%, rgba(255, 255, 255, 0.25) 82%, rgba(255, 255, 255, 0) 100%);
+  }
+  .species-picture .sprite-pair:has(figure + figure) .species-sprite {
+    width: 144px;
+    height: 144px;
+  }
+}
+.steckbrief th {
+  width: 38%;
+  vertical-align: top;
+}
+@media (min-width: 820px) {
+  .species-top {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+/* Jump links (components/SectionNav.astro) */
+.section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1.5rem 0 0;
+}
+.section-nav a {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--border-glass);
+  border-radius: 999px;
+  background: var(--bg-glass);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.section-nav a:hover {
+  border-color: var(--accent-light);
+}
+h2[id] {
+  /* keep the heading clear of the sticky header after a jump */
+  scroll-margin-top: 5rem;
+}
+
+/* Weaknesses and resistances (components/TypeMatchups.astro) */
+.matchup-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.4rem 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border-glass);
+}
+.matchup-label {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.matchup-label strong {
+  display: inline-block;
+  min-width: 2.2rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+}
+.matchup-label .is-weak {
+  color: #f87171;
+}
+.matchup-label .is-resistant {
+  color: #34d399;
+}
+.matchup-note {
+  margin: 0.7rem 0 0;
+}
+@media (min-width: 640px) {
+  .matchup-row {
+    grid-template-columns: 13rem minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+/* Pokémon with small pictures (components/PokemonList.astro) */
+.mon-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(10.5rem, calc(50% - 0.3rem)), 1fr));
+  gap: 0.6rem;
+}
+/* .card.mon-chip: has to beat .card further down */
+.card.mon-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.7rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.mon-chip img {
+  flex-shrink: 0;
+  image-rendering: pixelated;
+}
+@media (max-width: 480px) {
+  .card.mon-chip {
+    gap: 0.3rem;
+    padding: 0.35rem 0.4rem;
+    font-size: 0.84rem;
+  }
+}
+.mon-chip span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .sprite-pair {
@@ -472,6 +685,90 @@ h2 {
 }
 .evo-card img {
   max-width: none;
+}
+.evo-card > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 480px) {
+  .evo-card {
+    gap: 0.6rem;
+    padding: 0.6rem 0.7rem;
+  }
+  .evo-card img {
+    width: 64px;
+    height: 64px;
+  }
+}
+.evo-card.is-current {
+  border-color: var(--accent-light);
+  box-shadow: var(--glow-blue);
+}
+/* Whole evolution family (components/EvolutionTree.astro): stages from left to right, on narrow
+   screens below each other and indented */
+.evo-tree {
+  margin-bottom: 1.2rem;
+}
+.evo-next {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.7rem;
+  margin: 0.7rem 0 0 0.4rem;
+}
+.evo-next > .evo-stage {
+  position: relative;
+  padding-left: 1.6rem;
+}
+.evo-next > .evo-stage::before {
+  content: "↳";
+  position: absolute;
+  left: 0;
+  top: 1.7rem;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+}
+@media (min-width: 1000px) {
+  .evo-stage {
+    display: flex;
+    align-items: center;
+  }
+  .evo-stage > .evo-card {
+    width: 17.5rem;
+    flex-shrink: 0;
+  }
+  .evo-next {
+    margin: 0 0 0 0.6rem;
+  }
+  .evo-next > .evo-stage {
+    padding-left: 2rem;
+  }
+  .evo-next > .evo-stage::before {
+    content: "→";
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  /* Many evolutions (Evoli) in two columns: one arrow for all of them, an arrow per card would
+     look like a chain from the first to the second column */
+  .evo-next--many {
+    position: relative;
+    grid-template-columns: repeat(2, auto);
+    padding-left: 2rem;
+  }
+  .evo-next--many > .evo-stage {
+    padding-left: 0;
+  }
+  .evo-next--many > .evo-stage::before {
+    content: none;
+  }
+  .evo-next--many::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 1.2rem;
+  }
 }
 .evo-name {
   font-family: var(--font-display);
@@ -1350,6 +1647,10 @@ tr:hover td {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+.pill-list + .table-scroll {
+  margin-top: 1rem;
 }
 
 .form-stat-grid {

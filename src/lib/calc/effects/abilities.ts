@@ -8,6 +8,7 @@
 // Not every ability needs an entry - only those that change damage. Anything without one is
 // reported as "not modelled" by the coverage check rather than silently ignored (see registry.ts).
 import { AbilityEffects } from "../registry.ts";
+import { TYPE_IMMUNITIES } from "./typeImmunities.ts";
 import { calcAllStats } from "../stats.ts";
 import { typeById } from "../data.ts";
 import { singleTypeMod } from "../typechart.ts";
@@ -239,19 +240,6 @@ AbilityEffects.DamageCalcFromUser.add("SNIPER", (ctx) => {
 // ---------------------------------------------------------------------------------------------
 // These matter more than any damage multiplier: without them the calculator reports a full hit
 // where the real answer is a flat zero (a Levitate holder "taking" an Earthquake, say).
-const TYPE_IMMUNITIES: [string, string][] = [
-  ["LEVITATE", "GROUND"],
-  ["EARTHEATER", "GROUND"],
-  ["VOLTABSORB", "ELECTRIC"],
-  ["LIGHTNINGROD", "ELECTRIC"],
-  ["MOTORDRIVE", "ELECTRIC"],
-  ["WATERABSORB", "WATER"],
-  ["STORMDRAIN", "WATER"],
-  ["DRYSKIN", "WATER"],
-  ["FLASHFIRE", "FIRE"],
-  ["WELLBAKEDBODY", "FIRE"],
-  ["SAPSIPPER", "GRASS"],
-];
 for (const [ability, type] of TYPE_IMMUNITIES) {
   AbilityEffects.MoveImmunity.add(ability, (ctx) => ctx.type === type);
 }

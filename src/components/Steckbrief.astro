@@ -1,0 +1,62 @@
+---
+/** Key facts next to the picture on the Pokémon and form pages. */
+import TypeBadge from "./TypeBadge.astro";
+import { abilityById, slugify } from "../lib/data";
+import { eggGroupLabel } from "../lib/eggGroups";
+import { href } from "../lib/url";
+
+interface Props {
+  /** Pokemon or PokemonForm */
+  data: any;
+  category?: string;
+  /** abilities per gender if they differ, see genderViews in pokemon/[pokemonId]/index.astro */
+  abilityViews: { key?: string; abilities: string[]; hiddenAbilities: string[] }[];
+}
+const { data, category, abilityViews } = Astro.props;
+const abilityName = (id: string) => abilityById.get(id)?.name ?? id;
+---
+
+<div class="table-scroll steckbrief"><table>
+  <tr><th>Typ</th><td><div class="pill-list">{data.types.map((t: string) => <><TypeBadge type={t} link />{" "}</>)}</div></td></tr>
+  <tr>
+    <th>Fähigkeiten</th>
+    <td>
+      {abilityViews.map((v) => (
+        <div data-gender={v.key}>
+          {v.abilities.map((a) => <div><a href={href(`/faehigkeiten/${slugify(a)}/`)}>{abilityName(a)}</a></div>)}
+          {v.hiddenAbilities.map((a) => <div><a href={href(`/faehigkeiten/${slugify(a)}/`)}>{abilityName(a)}</a> <span class="meta-note">(versteckt)</span></div>)}
+        </div>
+      ))}
+    </td>
+  </tr>
+  {category && <tr><th>Kategorie</th><td>{category}</td></tr>}
+  <tr><th>Größe</th><td>{String(data.height).replace(".", ",")} m</td></tr>
+  <tr><th>Gewicht</th><td>{String(data.weight).replace(".", ",")} kg</td></tr>
+  <tr>
+    <th>
+      Fangrate
+      <details class="th-help" data-pagefind-ignore>
+        <summary aria-label="Erklärung anzeigen"><span class="th-help-icon">i</span></summary>
+        <p>Je höher der Wert, desto leichter lässt sich das Pokémon fangen (0–255).</p>
+      </details>
+    </th>
+    <td>{data.catchRate}</td>
+  </tr>
+  <tr><th>Ei-Gruppen</th><td>{data.eggGroups.map(eggGroupLabel).join(", ") || "–"}</td></tr>
+  <tr><th>Schlüpfschritte</th><td>{data.hatchSteps}</td></tr>
+  {data.raidRanks.length > 0 && (
+    <tr><th>Raid-Rang</th><td>{Math.min(...data.raidRanks)}{data.raidRanks.length > 1 ? `–${Math.max(...data.raidRanks)}` : ""} ⭐</td></tr>
+  )}
+  {data.cryptoMeter != null && (
+    <tr>
+      <th>
+        Crypto-Meter
+        <details class="th-help" data-pagefind-ignore>
+          <summary aria-label="Erklärung anzeigen"><span class="th-help-icon">i</span></summary>
+          <p>Als Shadow-Pokémon gefangen, muss die Reinheitsanzeige um diesen Wert geleert werden, um es zu läutern.</p>
+        </details>
+      </th>
+      <td>{data.cryptoMeter}</td>
+    </tr>
+  )}
+</table></div>

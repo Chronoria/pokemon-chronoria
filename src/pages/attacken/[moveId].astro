@@ -1,7 +1,9 @@
 ---
+import { searchName } from "../../lib/searchRanking";
 import Layout from "../../layouts/Layout.astro";
 import TypeBadge from "../../components/TypeBadge.astro";
-import { moves, pokemonById, slugify } from "../../lib/data";
+import PokemonList from "../../components/PokemonList.astro";
+import { moves, slugify } from "../../lib/data";
 import { targetLabel } from "../../lib/moveTargets";
 import { href } from "../../lib/url";
 import { accuracyLabel } from "../../lib/moveAccuracy";
@@ -13,19 +15,13 @@ export function getStaticPaths() {
 const { m } = Astro.props;
 const CATEGORY_LABEL: Record<string, string> = { Physical: "Physisch", Special: "Speziell", Status: "Status" };
 
-function speciesName(id: string) {
-  return pokemonById.get(id)?.name ?? id;
-}
-
-const learnedByAll = [...new Set([...m.learnedByLevelUp, ...m.learnedByTutorOrEgg])]
-  .map((id) => ({ id, name: speciesName(id) }))
-  .sort((a, b) => a.name.localeCompare(b.name, "de"));
+const learnedBy = [...new Set([...m.learnedByLevelUp, ...m.learnedByTutorOrEgg])];
 ---
 
 <Layout title={m.name}>
-  <p class="meta-note"><a href={href("/attacken/")}>← Alle Attacken</a></p>
+  <p class="meta-note" data-pagefind-ignore><a href={href("/attacken/")}>← Alle Attacken</a></p>
   {/* data-pagefind-meta: search-only field for the order of the results, see lib/searchRanking.ts */}
-  <h1 data-pagefind-meta="title, hauptseite[data-suchname]" data-suchname={m.name}>{m.name}</h1>
+  <h1 data-pagefind-meta="title, hauptseite[data-suchname]" data-suchname={searchName(m.name)}>{m.name}</h1>
   <div class="pill-list">
     <TypeBadge type={m.type} link />
     <span class="badge" style="background:#888">{CATEGORY_LABEL[m.category] ?? m.category}</span>
@@ -42,10 +38,8 @@ const learnedByAll = [...new Set([...m.learnedByLevelUp, ...m.learnedByTutorOrEg
   <h2>Beschreibung</h2>
   <p>{m.description.text || "–"}</p>
 
-  <h2>Erlernt von ({learnedByAll.length})</h2>
-  {learnedByAll.length > 0 ? (
-    <div class="pill-list">
-      {learnedByAll.map((s) => <a class="card" href={href(`/pokemon/${slugify(s.id)}/`)}>{s.name}</a>)}
-    </div>
+  <h2>Erlernt von ({learnedBy.length})</h2>
+  {learnedBy.length > 0 ? (
+    <PokemonList ids={learnedBy} />
   ) : <p class="section-empty">Wird von keinem bekannten Pokémon erlernt.</p>}
 </Layout>

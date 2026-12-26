@@ -1,0 +1,30 @@
+---
+import TypeBadge from "./TypeBadge.astro";
+import { matchupGroups, abilityNotes } from "../lib/typeMatchups";
+import { slugify } from "../lib/data";
+import { href } from "../lib/url";
+
+interface Props {
+  types: string[];
+  /** all abilities the Pokémon can have, including hidden ones */
+  abilities: string[];
+}
+const { types, abilities } = Astro.props;
+const groups = matchupGroups(types);
+const notes = abilityNotes(types, abilities);
+---
+
+{/* Not in the search index: otherwise "Feuer" would find every Pokémon that has to do with fire
+    attacks, i.e. nearly all of them. */}
+<div class="matchups" data-pagefind-ignore>
+  {groups.length === 0 && <p class="section-empty">Keine Schwächen oder Resistenzen.</p>}
+  {groups.map((g) => (
+    <div class="matchup-row">
+      <span class="matchup-label"><strong class={g.mod > 1 ? "is-weak" : "is-resistant"}>{g.factor}</strong> {g.label}</span>
+      <div class="pill-list">{g.types.map((t) => <TypeBadge type={t} link />)}</div>
+    </div>
+  ))}
+  {notes.map((n) => (
+    <p class="meta-note matchup-note">Mit <a href={href(`/faehigkeiten/${slugify(n.id)}/`)}>{n.name}</a>: {n.text}.</p>
+  ))}
+</div>

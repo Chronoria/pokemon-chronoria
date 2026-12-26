@@ -33,7 +33,7 @@ function resolveAbility(species: string, formNumber: number, abilityIndex: numbe
 ---
 
 <Layout title={`${t.name} (${t.trainerTypeName.text})`}>
-  <p class="meta-note"><a href={href("/trainer/")}>← Alle Trainer</a></p>
+  <p class="meta-note" data-pagefind-ignore><a href={href("/trainer/")}>← Alle Trainer</a></p>
   <h1>{t.name}</h1>
   {t.sprite && <img class="species-sprite" src={href(`/trainers/${t.sprite}`)} alt={t.name} width="96" height="96" />}
   <p class="meta-note">{t.trainerTypeName.text}</p>

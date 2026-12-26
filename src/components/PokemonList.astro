@@ -1,0 +1,21 @@
+---
+/** List of Pokémon with their pictures, e.g. who learns a move. */
+import { pokemonById, slugify } from "../lib/data";
+import { href } from "../lib/url";
+
+interface Props {
+  ids: string[];
+}
+const list = [...new Set(Astro.props.ids)]
+  .map((id) => ({ id, name: pokemonById.get(id)?.name ?? id, sprite: pokemonById.get(id)?.sprite }))
+  .sort((a, b) => a.name.localeCompare(b.name, "de"));
+---
+
+<div class="mon-list">
+  {list.map((p) => (
+    <a class="card mon-chip" href={href(`/pokemon/${slugify(p.id)}/`)}>
+      {p.sprite && <img src={href(`/sprites/${p.sprite}`)} alt="" width="48" height="48" loading="lazy" />}
+      <span>{p.name}</span>
+    </a>
+  ))}
+</div>
