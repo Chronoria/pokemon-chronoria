@@ -41,6 +41,37 @@ export interface CalcMove {
   fn: string;
 }
 
+/** A trainer's team member, resolved to what it really has in battle (see exportCalcData.ts). */
+export interface CalcTrainerPokemon {
+  /** Species key, see CalcSpecies.k */
+  k: string;
+  l: number;
+  /** Indices into the moves array. */
+  m: number[];
+  a: string | null;
+  i: string | null;
+  /** Nature */
+  w: string | null;
+  /** IVs/EVs in STAT_KEYS order, or one number when all six are equal. */
+  iv: number | number[];
+  ev: number | number[];
+  /** Species key of the Mega form it turns into during the battle. */
+  mg?: string;
+  /** 1 = Shadow Pokémon */
+  cr?: number;
+}
+
+export interface CalcTrainer {
+  i: string;
+  n: string;
+  /** Trainer class name */
+  c: string;
+  s: string | null;
+  /** Places, comma-separated; empty when not on a map. */
+  o: string;
+  p: CalcTrainerPokemon[];
+}
+
 export interface CalcType {
   i: string;
   n: string;

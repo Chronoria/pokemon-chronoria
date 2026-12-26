@@ -18,7 +18,7 @@ import { hasEncounterShare } from "../src/lib/encounterMethods.ts";
 import { parseTypes } from "./parseTypes.ts";
 import { parseMedals } from "./parseMedals.ts";
 import { parseMapLocations } from "./parseMapLocations.ts";
-import { parseShadowPokemon } from "./parseShadowPokemon.ts";
+import { parseShadowMoves, parseShadowPokemon } from "./parseShadowPokemon.ts";
 import { parseRegionalEvolutions } from "./parseRegionalEvolutions.ts";
 import { parseSharedMegas } from "./parseSharedMegas.ts";
 import { NATURES } from "../src/lib/calc/natures.ts";
@@ -259,7 +259,7 @@ async function main() {
   writeJson("medals", medals);
   // Slim client-side payload for the damage calculator - see exportCalcData.ts for why it's a
   // separate projection rather than a reuse of the files above.
-  const calcData = buildCalcData(pokemon, moves, abilities, items, types);
+  const calcData = buildCalcData(pokemon, moves, abilities, items, types, trainers, parseShadowMoves());
   writeJson("calc", calcData);
   console.log(
     `calc.json: ${calcData.p.length} Pokémon-Einträge (inkl. Formen), ${calcData.m.length} Attacken, ` +

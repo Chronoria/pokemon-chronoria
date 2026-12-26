@@ -4,13 +4,13 @@
 // no combobox pattern yet - the existing "search" inputs on the list pages just show/hide
 // pre-rendered cards, which doesn't work when the options aren't in the DOM to begin with.
 //
-// Deliberately simple: the option list is capped at MAX_ROWS rendered rows, not the data. A
+// Deliberately simple: the option list is capped at maxRows rendered rows, not the data. A
 // substring scan over ~1600 short strings is well under a millisecond, so there's no need for
 // virtualization, debouncing or an index - which is what keeps this small enough to trust.
 //
 // Keyboard behaviour follows the ARIA combobox-with-listbox pattern: focus never leaves the
 // input, and the active option is tracked with aria-activedescendant.
-const MAX_ROWS = 50;
+const DEFAULT_MAX_ROWS = 50;
 
 /** Folds German umlauts so "Glurak" is findable by typing "gl" and "Käfer" by "kaefer"/"kafer". */
 export function normalize(value: string): string {
@@ -38,6 +38,7 @@ export interface ComboboxOptions<T> {
   /** Optional: items sorted first (e.g. moves the chosen species can actually learn). */
   prioritize?: (item: T) => boolean;
   placeholderEmpty?: string;
+  maxRows?: number;
 }
 
 export interface ComboboxHandle<T> {
@@ -92,7 +93,7 @@ export function createCombobox<T>(options: ComboboxOptions<T>): ComboboxHandle<T
     }
     // Stable: equal scores keep source order (dex order for Pokémon, PBS order for moves).
     scored.sort((a, b) => a[1] - b[1] || a[0] - b[0]);
-    filtered = scored.slice(0, MAX_ROWS).map(([i]) => i);
+    filtered = scored.slice(0, options.maxRows ?? DEFAULT_MAX_ROWS).map(([i]) => i);
 
     if (filtered.length === 0) {
       list.innerHTML = `<li class="calc-combo-empty" role="presentation">${options.placeholderEmpty ?? "Nichts gefunden"}</li>`;

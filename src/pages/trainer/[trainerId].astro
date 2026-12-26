@@ -3,6 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import TypeBadge from "../../components/TypeBadge.astro";
 import { trainers, pokemonById, abilityById, itemById, moveById, slugify, trainerSlug } from "../../lib/data";
 import { href } from "../../lib/url";
+import { trainerAbility } from "../../lib/trainerPokemon";
 
 export function getStaticPaths() {
   return trainers.map((t) => ({ params: { trainerId: trainerSlug(t.id) }, props: { t } }));
@@ -22,12 +23,9 @@ function resolveForm(species: string, formNumber: number) {
   return { name: s.name, sprite: s.sprite, abilities: s.abilities, hiddenAbilities: s.hiddenAbilities, url: href(`/pokemon/${slugify(species)}/`), label: s.name };
 }
 
-function resolveAbility(species: string, formNumber: number, abilityIndex: number | null): { id: string; name: string } | null {
-  if (abilityIndex === null) return null;
-  const s = resolveForm(species, formNumber);
-  if (!s) return null;
-  const combined = [...s.abilities, ...s.hiddenAbilities];
-  const id = combined[abilityIndex];
+function resolveAbility(tp: any): { id: string; name: string } | null {
+  const s = resolveForm(tp.species, tp.form);
+  const id = s && trainerAbility(s, tp);
   return id ? { id, name: abilityById.get(id)?.name ?? id } : null;
 }
 ---
@@ -46,7 +44,7 @@ function resolveAbility(species: string, formNumber: number, abilityIndex: numbe
     {t.party.map((tp) => {
       const species = pokemonById.get(tp.species);
       const form = resolveForm(tp.species, tp.form);
-      const ability = resolveAbility(tp.species, tp.form, tp.abilityIndex);
+      const ability = resolveAbility(tp);
       const itemName = tp.item ? itemById.get(tp.item)?.name ?? tp.item : null;
       return (
         <div class="card">
@@ -57,17 +55,6 @@ function resolveAbility(species: string, formNumber: number, abilityIndex: numbe
           </div>
           {tp.shiny && <span class="meta-note">✨ Schillernd</span>}
           {tp.shadow && <span class="meta-note">🌑 Shadow-Pokémon</span>}
-          {tp.abilityIndex === null && form && form.abilities.length > 0 && (
-            <div class="meta-note">
-              Mögliche Fähigkeiten:{" "}
-              {form.abilities.map((a: string, i: number) => (
-                <>
-                  {i > 0 && ", "}
-                  <a href={href(`/faehigkeiten/${slugify(a)}/`)}>{abilityById.get(a)?.name ?? a}</a>
-                </>
-              ))}
-            </div>
-          )}
           {ability && (
             <div class="meta-note">
               Fähigkeit{form?.hiddenAbilities.includes(ability.id) ? " (versteckt)" : ""}:{" "}

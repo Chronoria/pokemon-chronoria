@@ -18,10 +18,12 @@ import {
   moveList,
   speciesByKey,
   statsFor,
+  trainerList,
 } from "../src/lib/calc/index.ts";
 import { NO_DAMAGE_EFFECT } from "../src/lib/calc/effects/noDamage.ts";
 import { calcHP, calcStat } from "../src/lib/calc/stats.ts";
 import type { SideState } from "../src/lib/calc/types.ts";
+import { defaultTrainerEv, defaultTrainerIv, trainerAbility } from "../src/lib/trainerPokemon.ts";
 
 let passed = 0;
 let failed = 0;
@@ -647,6 +649,37 @@ console.log("Warnqualitaet");
     check("ohne Wertelink: 2-5 Treffer", [plain.hits?.min, plain.hits?.max], [2, 5]);
     check("mit Wertelink: immer 5 Treffer", [linked.hits?.min, linked.hits?.max], [5, 5]);
   }
+}
+
+// --- Trainer teams ----------------------------------------------------------------------------
+console.log("Trainer-Teams");
+{
+  const broken = trainerList.flatMap((t) =>
+    t.p
+      .filter(
+        (p) =>
+          !speciesByKey.has(p.k) ||
+          (p.mg !== undefined && !speciesByKey.has(p.mg)) ||
+          p.m.length < 1 || p.m.length > 4 || p.m.some((i) => !moveList[i]) ||
+          !abilityList.some((a) => a.i === p.a) ||
+          (p.i !== null && !itemList.some((i) => i.i === p.i))
+      )
+      .map((p) => `${t.i}: ${p.k}`)
+  );
+  check("jedes Trainer-Pokémon lässt sich vollständig auflösen", broken, []);
+  const withoutNature = trainerList.flatMap((t) => t.p.filter((p) => !p.w).map((p) => `${t.i}: ${p.k}`));
+  check("jedes Trainer-Pokémon hat ein Wesen", withoutNature, []);
+}
+check("DV ohne Angabe: halbes Level, höchstens 31", [defaultTrainerIv(21), defaultTrainerIv(80)], [10, 31]);
+check("EP ohne Angabe: 1,5 x Level, höchstens 85", [defaultTrainerEv(21), defaultTrainerEv(80)], [31, 85]);
+{
+  const one = { abilities: ["A"], hiddenAbilities: ["H"] };
+  const ability = (abilityIndex: number | null, fixed: string | null = null) =>
+    trainerAbility(one, { ability: fixed, abilityIndex });
+  check("AbilityIndex 1 fällt bei nur einer Fähigkeit auf 0 zurück", ability(1), "A");
+  check("AbilityIndex 2 ist die versteckte Fähigkeit", ability(2), "H");
+  check("ohne AbilityIndex: erste Fähigkeit", ability(null), "A");
+  check("Ability geht vor AbilityIndex", ability(2, "X"), "X");
 }
 
 // --- Bundle-size guard ------------------------------------------------------------------------

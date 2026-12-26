@@ -10,7 +10,7 @@
 // The `with { type: "json" }` attribute is required by Node (which runs data-import/verifyCalc.ts
 // directly against this module) and understood by Vite, so the same import works in both.
 import raw from "../../data/calc.json" with { type: "json" };
-import type { CalcMove, CalcSpecies, CalcType } from "./types.ts";
+import type { CalcMove, CalcSpecies, CalcTrainer, CalcType } from "./types.ts";
 
 interface CalcAbility {
   i: string;
@@ -35,6 +35,7 @@ const data = raw as unknown as {
   m: CalcMove[];
   a: CalcAbility[];
   it: CalcItem[];
+  tr: CalcTrainer[];
 };
 
 export const speciesList = data.p;
@@ -42,6 +43,7 @@ export const moveList = data.m;
 export const abilityList = data.a;
 export const itemList = data.it;
 export const typeList = data.t;
+export const trainerList = data.tr;
 
 export const speciesByKey = new Map(speciesList.map((s) => [s.k, s]));
 export const moveById = new Map(moveList.map((m) => [m.i, m]));

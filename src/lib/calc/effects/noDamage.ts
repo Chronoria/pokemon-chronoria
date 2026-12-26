@@ -44,4 +44,14 @@ export const NO_DAMAGE_EFFECT = new Set([
   // End-of-turn healing/chip only. Note Dry Skin, Solar Power and Overcoat are NOT here: they
   // each also carry a real damage effect and are registered as handlers instead.
   "RAINDISH", "ICEBODY", "POISONHEAL", "MAGICGUARD", "ROCKHEAD", "HYDRATION",
+  // Triggers after a hit, a K.O. or below half HP, and only changes stat STAGES (a direct input).
+  "MOXIE", "BEASTBOOST", "STAMINA", "WEAKARMOR", "ANGERPOINT", "BERSERK",
+  // Reacts to a hit without changing it: chip damage, poison, slowing, sandstorm, copied ability.
+  "ROUGHSKIN", "IRONBARBS", "AFTERMATH", "GULPMISSILE", "POISONTOUCH", "CORROSION", "GOOEY",
+  "CURSEDBODY", "MUMMY", "RECEIVER", "SANDSPIT",
+  // Survives with 1 HP - the roll itself stays the same, like Focus Sash.
+  "STURDY",
+  // Priority and turn order, status moves, disguise, berries, sleep, screens (a direct input).
+  "PRANKSTER", "GALEWINGS", "QUICKDRAW", "DANCER", "MAGICBOUNCE", "GOODASGOLD", "ILLUSION",
+  "CUDCHEW", "EARLYBIRD", "SCREENCLEANER",
 ]);

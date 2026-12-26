@@ -10,8 +10,9 @@
 // statically: Vite then content-hashes it into that page's chunk, which means cache-busting is
 // automatic on every rebuild and there is no BASE_URL/subpath handling to get wrong. A public/
 // asset fetched at runtime would have neither property.
-import type { Pokemon, Move, Ability, Item } from "./dataModel.ts";
+import type { Pokemon, Move, Ability, Item, Trainer, TrainerPokemon } from "./dataModel.ts";
 import type { TypeInfo } from "./parseTypes.ts";
+import { defaultTrainerEv, defaultTrainerIv, trainerAbility } from "../src/lib/trainerPokemon.ts";
 
 /** Base stat order in the packed `b` array. Deliberately the same order as the BaseStats
  *  interface (and therefore the PBS "BaseStats" line): HP, Attack, Defense, SPEED, SpAtk, SpDef.
@@ -99,13 +100,102 @@ function hasNoBattleEffect(item: Item): boolean {
   return SONSTIGE_KAMPF_INERT.has(item.id);
 }
 
+const MAX_MOVES = 4;
+
+/** The moves a trainer's Pokémon really has at the start of the battle. */
+function battleMoves(
+  tp: TrainerPokemon,
+  levelMoves: Pokemon["levelMoves"],
+  isShadowMove: (id: string) => boolean,
+  shadowMoves: Map<string, string[]>
+): string[] {
+  let moves = tp.moves;
+  if (moves.length === 0) {
+    // Pokemon#reset_moves: the last four level-up moves, a repeated one counts where it comes last.
+    const known = levelMoves.filter((lm) => lm.level <= tp.level).map((lm) => lm.move);
+    moves = known.filter((id, i) => known.lastIndexOf(id) === i).slice(-MAX_MOVES);
+  }
+  if (!tp.shadow) return moves;
+  // Shadow moves in the Moves line are used as written (plugin "Chronoria Crypto Movesets");
+  // otherwise a full Crypto-Meter leaves only the ones from shadow_pokemon.txt.
+  if (moves.some(isShadowMove)) {
+    return [...moves.filter(isShadowMove), ...moves.filter((id) => !isShadowMove(id))].slice(0, MAX_MOVES);
+  }
+  const own = shadowMoves.get(tp.species) ?? [];
+  return own.length ? own.slice(0, MAX_MOVES) : ["SHADOWRUSH"];
+}
+
+/** Six equal values shrink to one number. */
+const packSpread = (values: number[]) => (values.every((v) => v === values[0]) ? values[0] : values);
+
+function buildTrainers(
+  trainers: Trainer[],
+  pokemon: Pokemon[],
+  moves: Move[],
+  items: Item[],
+  shadowMoves: Map<string, string[]>
+) {
+  const speciesById = new Map(pokemon.map((p) => [p.id, p]));
+  const moveIndex = new Map(moves.map((m, i) => [m.id, i]));
+  const isShadowMove = (id: string) => moves[moveIndex.get(id) ?? -1]?.type === "SHADOW";
+  const megaRings = new Set(items.filter((i) => i.flags.includes("MegaRing")).map((i) => i.id));
+
+  const packed = trainers.flatMap((t) => {
+    const hasMegaRing = t.items.some((id) => megaRings.has(id));
+    const party = t.party.flatMap((tp) => {
+      const species = speciesById.get(tp.species);
+      if (!species) return [];
+      // Without a Form line, species with a separate female form take it from the gender.
+      const form = species.forms.find((f) =>
+        tp.form > 0 ? f.formNumber === tp.form : f.isFemaleForm && tp.gender === "female"
+      );
+      const data = form ?? species;
+      const mega =
+        hasMegaRing && tp.item
+          ? species.forms.find((f) => f.megaStone === tp.item && f.megaBaseForms.includes(form?.formNumber ?? 0))
+          : undefined;
+      return [
+        {
+          k: form ? `${species.id}#${form.formNumber}` : species.id,
+          l: tp.level,
+          m: battleMoves(tp, data.levelMoves, isShadowMove, shadowMoves).flatMap((id) => moveIndex.get(id) ?? []),
+          a: trainerAbility(data, tp),
+          i: tp.item,
+          w: tp.nature,
+          iv: packSpread(tp.ivs ?? new Array(6).fill(defaultTrainerIv(tp.level))),
+          ev: packSpread(tp.evs ?? new Array(6).fill(defaultTrainerEv(tp.level))),
+          ...(mega ? { mg: `${species.id}#${mega.formNumber}` } : {}),
+          ...(tp.shadow ? { cr: 1 } : {}),
+        },
+      ];
+    });
+    if (party.length === 0) return [];
+    return [
+      {
+        i: t.id,
+        n: t.name,
+        c: t.trainerTypeName.text,
+        s: t.sprite,
+        o: [...new Set(t.locations.map((l) => l.locationName))].join(", "),
+        p: party,
+      },
+    ];
+  });
+  // Roughly the order they are met in: by strongest Pokémon, trainers that aren't on a map last.
+  const strongest = (t: (typeof packed)[number]) => Math.max(...t.p.map((p) => p.l));
+  return packed.sort((a, b) => Number(!a.o) - Number(!b.o) || strongest(a) - strongest(b));
+}
+
 export function buildCalcData(
   pokemon: Pokemon[],
   moves: Move[],
   abilities: Ability[],
   items: Item[],
-  types: TypeInfo[]
+  types: TypeInfo[],
+  trainers: Trainer[],
+  shadowMoves: Map<string, string[]>
 ) {
+  const heldByTrainers = new Set(trainers.flatMap((t) => t.party.map((tp) => tp.item)));
   // Learnsets reference moves by index into the moves array rather than by id string - with ~1560
   // entries each listing dozens of moves, repeated ids would dominate the payload.
   const moveIndex = new Map(moves.map((m, i) => [m.id, i]));
@@ -178,8 +268,9 @@ export function buildCalcData(
     // itself has no independent multiplier once that form is selected) and 7 (Kampf-Items: X-Item/
     // Dire-Hit-style stat boosters that are consumed from the bag, not held, plus doubles-ally
     // triggers and flee items) can never be a HELD item and would just clutter the picker.
+    // Exception: Mega Stones a trainer's Pokémon holds, so its item can be shown.
     it: items
-      .filter((i) => i.move === null && ![3, 4, 6, 7, 8].includes(i.pocket))
+      .filter((i) => i.move === null && (![3, 4, 6, 7, 8].includes(i.pocket) || heldByTrainers.has(i.id)))
       .map((i) => ({
         i: i.id,
         n: i.name,
@@ -191,7 +282,8 @@ export function buildCalcData(
         // medicine), instead of warning that they aren't modelled. Consumers must check this
         // AFTER their own effect registry, so an item that is both - Metallmantel is an evolution
         // item and a type booster - still gets its real handler.
-        ...(hasNoBattleEffect(i) ? { nb: 1 } : {}),
+        ...(hasNoBattleEffect(i) || i.pocket === 6 ? { nb: 1 } : {}),
       })),
+    tr: buildTrainers(trainers, pokemon, moves, items, shadowMoves),
   };
 }

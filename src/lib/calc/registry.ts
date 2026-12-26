@@ -112,6 +112,7 @@ export const INLINE_ABILITIES = new Set([
   "ADAPTABILITY", // STAB 1.5 -> 2.0, in the Type stage
   "INFILTRATOR", // bypasses screens, in the Screens stage
   "UNAWARE", // skips stat-stage application
+  "SKILLLINK", // always the maximum number of hits
   "MOLDBREAKER",
   "TERAVOLT",
   "TURBOBLAZE",

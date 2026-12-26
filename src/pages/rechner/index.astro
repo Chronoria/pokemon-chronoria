@@ -47,8 +47,8 @@ const TERRAIN_OPTIONS: [string, string][] = [
 ];
 
 const sides = [
-  { key: "attacker", title: "Angreifer" },
-  { key: "defender", title: "Verteidiger" },
+  { key: "enemy", title: "Gegner" },
+  { key: "own", title: "Dein Pokémon" },
 ];
 const sortedItems = [...itemList].sort((a, b) => a.n.localeCompare(b.n, "de"));
 ---
@@ -56,126 +56,164 @@ const sortedItems = [...itemList].sort((a, b) => a.n.localeCompare(b.n, "de"));
 <Layout title="Rechner">
   <h1>Schadensrechner</h1>
   <p class="meta-note" style="margin-bottom:1.5rem">
-    Rechnet mit der Schadensformel dieses Spiels. Effekte, die noch nicht abgebildet sind, werden
-    beim Ergebnis ausdrücklich genannt – ein Wert ohne Hinweis berücksichtigt alle gewählten Angaben.
+    Wähle einen Trainer und eines seiner Pokémon: Level, Wesen, Fähigkeit, Item, DVs, EPs und Attacken
+    werden automatisch eingetragen. Gerechnet wird mit der Schadensformel dieses Spiels, in beide
+    Richtungen. Noch nicht abgebildete Effekte werden unter den Attacken ausdrücklich genannt.
   </p>
 
   <div id="calc-root" class="calc-root">
     <div class="calc-swap-row">
-      <button type="button" class="calc-swap-btn js-swap" title="Angreifer und Verteidiger tauschen">
-        <span aria-hidden="true">⇄</span> Seiten tauschen
+      <button type="button" class="calc-swap-btn js-swap">
+        <span aria-hidden="true">⇅</span> Reihenfolge tauschen
       </button>
-      <span class="meta-note calc-swap-note">Tauscht die Werte beider Seiten. Die Attacken bleiben beim Angreifer.</span>
     </div>
-    <div class="calc-sides">
+    <div class="calc-sides js-sides">
       {sides.map((side) => (
         <section class="calc-panel" data-side={side.key}>
           <h2 class="calc-panel-title">{side.title}</h2>
 
-          <div class="calc-headline">
-            <div class="js-sprite calc-sprite"></div>
-            <div class="calc-headline-main">
-              <div class="calc-combo">
-                <input
-                  type="text"
-                  class="text-input calc-combo-input js-species-input"
-                  role="combobox"
-                  aria-expanded="false"
-                  aria-controls={`${side.key}-species-list`}
-                  aria-autocomplete="list"
-                  aria-label="Pokémon auswählen"
-                  autocomplete="off"
-                  placeholder="Pokémon suchen…"
-                />
-                <ul id={`${side.key}-species-list`} class="calc-combo-list js-species-list" role="listbox" hidden></ul>
-              </div>
-              <div class="js-types pill-list calc-type-row"></div>
-            </div>
-          </div>
-
-          <div class="calc-grid">
-            <label class="calc-field">
-              <span>Level</span>
-              <input type="number" class="text-input js-level" min="1" max="100" value="50" />
-            </label>
-            <label class="calc-field">
-              <span>Wesen</span>
-              <select class="text-input js-nature">
-                {NATURES.map((n) => (
-                  <option value={n.id} selected={n.id === "HARDY"}>
-                    {n.name}{n.up && n.down ? ` (+${STAT_LABELS[n.up]}, −${STAT_LABELS[n.down]})` : ""}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label class="calc-field">
-              <span>Fähigkeit</span>
-              <select class="text-input js-ability"></select>
-            </label>
-            <label class="calc-field">
-              <span>Item</span>
-              <select class="text-input js-item">
-                <option value="">Keins</option>
-                {sortedItems.map((i) => <option value={i.i}>{i.n}</option>)}
-              </select>
-            </label>
-            <label class="calc-field">
-              <span>Status</span>
-              <select class="text-input js-status">
-                {STATUS_OPTIONS.map(([v, t]) => <option value={v}>{t}</option>)}
-              </select>
-            </label>
-            <label class="calc-field">
-              <span>LP übrig (%)</span>
-              <input type="number" class="text-input js-hp" min="0" max="100" value="100" />
-            </label>
-          </div>
-
-          <details class="calc-details">
-            <summary>IVs, EVs und Statusstufen</summary>
-            <div class="table-scroll"><table class="calc-spread">
-              <tr><th></th><th>IV</th><th>EV</th><th>Stufe</th></tr>
-              {STAT_KEYS.map((key) => (
-                <tr>
-                  <th>{STAT_LABELS[key]}</th>
-                  <td><input type="number" class={`text-input js-iv-${key}`} min="0" max="31" value="31" /></td>
-                  <td><input type="number" class={`text-input js-ev-${key}`} min="0" max="252" step="4" value="0" /></td>
-                  <td>
-                    {key === "hp" ? (
-                      <span class="meta-note">–</span>
-                    ) : (
-                      <input type="number" class={`text-input js-stage-${key}`} min="-6" max="6" value="0" />
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </table></div>
-            <p class="meta-note js-ev-total"></p>
-          </details>
-
-          <div class="js-stats calc-stats"></div>
-
-          {side.key === "attacker" && (
-            <div class="calc-moves">
-              <h3 class="calc-subtitle">Attacken</h3>
-              {[0, 1, 2, 3].map((i) => (
-                <div class="calc-combo js-move-slot">
+          {side.key === "enemy" && (
+            <div class="calc-trainer">
+              <div class="calc-trainer-row">
+                <div class="calc-combo">
                   <input
                     type="text"
-                    class="text-input calc-combo-input js-move-input"
+                    class="text-input calc-combo-input js-trainer-input"
                     role="combobox"
                     aria-expanded="false"
-                    aria-controls={`move-list-${i}`}
+                    aria-controls="trainer-list"
                     aria-autocomplete="list"
-                    aria-label={`Attacke ${i + 1}`}
+                    aria-label="Trainer auswählen"
                     autocomplete="off"
-                    placeholder={`Attacke ${i + 1}…`}
+                    placeholder="Trainer oder Ort suchen…"
                   />
-                  <ul id={`move-list-${i}`} class="calc-combo-list js-move-list" role="listbox" hidden></ul>
+                  <ul id="trainer-list" class="calc-combo-list js-trainer-list" role="listbox" hidden></ul>
                 </div>
-              ))}
+                <button type="button" class="calc-swap-btn js-trainer-clear">Ohne Trainer</button>
+              </div>
+              <div class="calc-team js-team" role="group" aria-label="Team des Trainers"></div>
             </div>
           )}
+
+          <div class="calc-columns">
+            <div class="calc-setup">
+              <div class="calc-headline">
+                <div class="js-sprite calc-sprite"></div>
+                <div class="calc-headline-main">
+                  <div class="calc-combo">
+                    <input
+                      type="text"
+                      class="text-input calc-combo-input js-species-input"
+                      role="combobox"
+                      aria-expanded="false"
+                      aria-controls={`${side.key}-species-list`}
+                      aria-autocomplete="list"
+                      aria-label="Pokémon auswählen"
+                      autocomplete="off"
+                      placeholder="Pokémon suchen…"
+                    />
+                    <ul id={`${side.key}-species-list`} class="calc-combo-list js-species-list" role="listbox" hidden></ul>
+                  </div>
+                  <div class="js-types pill-list calc-type-row"></div>
+                  <p class="meta-note calc-summary js-summary"></p>
+                  {side.key === "enemy" && (
+                    <label class="calc-mega js-mega-row" hidden>
+                      <input type="checkbox" class="js-mega" /> Mega-Entwicklung
+                    </label>
+                  )}
+                </div>
+              </div>
+
+              <details class="calc-details js-edit" open={side.key === "own"}>
+                <summary>Level, Wesen, Fähigkeit und Item</summary>
+                <div class="calc-grid">
+                  <label class="calc-field">
+                    <span>Level</span>
+                    <input type="number" class="text-input js-level" min="1" max="100" value="50" />
+                  </label>
+                  <label class="calc-field">
+                    <span>Wesen</span>
+                    <select class="text-input js-nature">
+                      {NATURES.map((n) => (
+                        <option value={n.id} selected={n.id === "HARDY"}>
+                          {n.name}{n.up && n.down ? ` (+${STAT_LABELS[n.up]}, −${STAT_LABELS[n.down]})` : ""}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label class="calc-field">
+                    <span>Fähigkeit</span>
+                    <select class="text-input js-ability"></select>
+                  </label>
+                  <label class="calc-field">
+                    <span>Item</span>
+                    <select class="text-input js-item">
+                      <option value="">Keins</option>
+                      {sortedItems.map((i) => <option value={i.i}>{i.n}</option>)}
+                    </select>
+                  </label>
+                  <label class="calc-field">
+                    <span>Status</span>
+                    <select class="text-input js-status">
+                      {STATUS_OPTIONS.map(([v, t]) => <option value={v}>{t}</option>)}
+                    </select>
+                  </label>
+                  <label class="calc-field">
+                    <span>LP übrig (%)</span>
+                    <input type="number" class="text-input js-hp" min="0" max="100" value="100" />
+                  </label>
+                </div>
+              </details>
+
+              <details class="calc-details">
+                <summary>DVs, EPs und Statusstufen</summary>
+                <div class="table-scroll"><table class="calc-spread">
+                  <tr><th></th><th>DV</th><th>EP</th><th>Stufe</th></tr>
+                  {STAT_KEYS.map((key) => (
+                    <tr>
+                      <th>{STAT_LABELS[key]}</th>
+                      <td><input type="number" class={`text-input js-iv-${key}`} min="0" max="31" value="31" aria-label={`DV ${STAT_LABELS[key]}`} /></td>
+                      <td><input type="number" class={`text-input js-ev-${key}`} min="0" max="252" value="0" aria-label={`EP ${STAT_LABELS[key]}`} /></td>
+                      <td>
+                        {key === "hp" ? (
+                          <span class="meta-note">–</span>
+                        ) : (
+                          <input type="number" class={`text-input js-stage-${key}`} min="-6" max="6" value="0" aria-label={`Statusstufe ${STAT_LABELS[key]}`} />
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </table></div>
+                <p class="meta-note js-ev-total"></p>
+              </details>
+
+              <div class="js-stats calc-stats"></div>
+            </div>
+
+            <div class="calc-moves">
+              <h3 class="calc-subtitle js-moves-title">Attacken</h3>
+              {[0, 1, 2, 3].map((i) => (
+                <div class="calc-move js-move-slot">
+                  <div class="calc-combo">
+                    <input
+                      type="text"
+                      class="text-input calc-combo-input js-move-input"
+                      role="combobox"
+                      aria-expanded="false"
+                      aria-controls={`${side.key}-move-list-${i}`}
+                      aria-autocomplete="list"
+                      aria-label={`Attacke ${i + 1}`}
+                      autocomplete="off"
+                      placeholder={`Attacke ${i + 1}…`}
+                    />
+                    <ul id={`${side.key}-move-list-${i}`} class="calc-combo-list js-move-list" role="listbox" hidden></ul>
+                  </div>
+                  <div class="js-result"></div>
+                </div>
+              ))}
+              <div class="js-notes"></div>
+            </div>
+          </div>
         </section>
       ))}
     </div>
@@ -198,17 +236,16 @@ const sortedItems = [...itemList].sort((a, b) => a.n.localeCompare(b.n, "de"));
       </div>
       <div class="calc-toggles">
         <label><input type="checkbox" class="js-doubles" /> Doppelkampf</label>
-        <label><input type="checkbox" class="js-reflect" /> Reflektor</label>
-        <label><input type="checkbox" class="js-lightscreen" /> Lichtschild</label>
-        <label><input type="checkbox" class="js-auroraveil" /> Auroraschleier</label>
         <label><input type="checkbox" class="js-crit" /> Volltreffer</label>
       </div>
-    </section>
-
-    <section class="calc-panel">
-      <h2 class="calc-panel-title">Ergebnis</h2>
-      <p class="meta-note js-defender-hp"></p>
-      <div class="js-results calc-results"></div>
+      {[["enemy", "Schutz beim Gegner"], ["own", "Schutz bei dir"]].map(([key, title]) => (
+        <div class="calc-toggles" role="group" aria-label={title}>
+          <span class="meta-note calc-toggles-title">{title}:</span>
+          <label><input type="checkbox" class={`js-reflect-${key}`} /> Reflektor</label>
+          <label><input type="checkbox" class={`js-lightscreen-${key}`} /> Lichtschild</label>
+          <label><input type="checkbox" class={`js-auroraveil-${key}`} /> Auroraschleier</label>
+        </div>
+      ))}
     </section>
   </div>
 </Layout>

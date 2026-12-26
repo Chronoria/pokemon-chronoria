@@ -16,7 +16,7 @@ import type { CalcMove, DamageResult, FieldState, SideState, StatKey } from "./t
 
 export * from "./types.ts";
 export { NATURES, natureById } from "./natures.ts";
-export { speciesList, moveList, abilityList, itemList, typeList, speciesByKey, moveById, itemById, abilityById, typeById, speciesLabel, abilityName, itemName, typeName, itemHasNoBattleEffect } from "./data.ts";
+export { speciesList, moveList, abilityList, itemList, typeList, trainerList, speciesByKey, moveById, itemById, abilityById, typeById, speciesLabel, abilityName, itemName, typeName, itemHasNoBattleEffect } from "./data.ts";
 export { calcAllStats, emptyStats, applyStage, IV_MAX, EV_MAX_PER_STAT, EV_MAX_TOTAL, LEVEL_MAX } from "./stats.ts";
 export { effectivenessLabel } from "./typechart.ts";
 export { isAbilityModelled, isItemModelled, ASSUMED_ACTIVE } from "./registry.ts";

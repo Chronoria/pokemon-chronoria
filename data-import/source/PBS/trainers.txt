@@ -3509,6 +3509,7 @@ Pokemon = HAWLUCHA,51
     Ball = POKEBALL
 #-------------------------------
 [PSYCHIC_F,Jutta]
+Items = MEGARING
 LoseText = Ich wusste es.
 Pokemon = MEDICHAM,48
     Moves = HIGHJUMPKICK,ZENHEADBUTT,THUNDERPUNCH,FAKEOUT

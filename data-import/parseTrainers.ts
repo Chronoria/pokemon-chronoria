@@ -32,6 +32,12 @@ function parseTrainerTypeNames(): Map<string, string> {
   return names;
 }
 
+/** Six values; a shorter list repeats its first one, like the game's compiler does. */
+function spread(value: string | null): number[] {
+  const values = splitList(value ?? "").map(Number);
+  return Array.from({ length: 6 }, (_, i) => values[i] ?? values[0] ?? 0);
+}
+
 function blockToTrainer(
   block: PbsBlock,
   typeEnglishNames: Map<string, string>,
@@ -42,6 +48,7 @@ function blockToTrainer(
   const id = [trainerType, name, disambiguator].filter(Boolean).join("-");
 
   let loseText: string | null = null;
+  let items: string[] = [];
   const party: TrainerPokemon[] = [];
   let current: TrainerPokemon | null = null;
 
@@ -54,6 +61,9 @@ function blockToTrainer(
         form: 0,
         moves: [],
         abilityIndex: null,
+        ability: null,
+        ivs: null,
+        evs: null,
         item: null,
         gender: null,
         shiny: false,
@@ -66,6 +76,7 @@ function blockToTrainer(
     if (!current) {
       // Trainer-level fields (Items, LoseText, ...) before the first Pokemon line.
       if (line.key === "LoseText") loseText = line.value;
+      if (line.key === "Items") items = splitList(line.value ?? "");
       continue;
     }
     switch (line.key) {
@@ -90,6 +101,15 @@ function blockToTrainer(
       case "AbilityIndex":
         current.abilityIndex = Number(line.value);
         break;
+      case "Ability":
+        current.ability = line.value;
+        break;
+      case "IV":
+        current.ivs = spread(line.value);
+        break;
+      case "EV":
+        current.evs = spread(line.value);
+        break;
       case "Form":
         current.form = Number(line.value);
         break;
@@ -110,6 +130,7 @@ function blockToTrainer(
     trainerTypeName: { text: translatedTypeName ?? englishTypeName, fallback: false },
     name,
     loseText,
+    items,
     party,
     sprite: sprites.get(trainerType) ?? null,
     locations: [],

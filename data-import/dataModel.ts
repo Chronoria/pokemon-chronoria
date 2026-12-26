@@ -214,6 +214,11 @@ export interface TrainerPokemon {
   // index into the species' Abilities+HiddenAbilities list (PBS AbilityIndex) - resolved to
   // a display name at render time, since it depends on the species' ability list.
   abilityIndex: number | null;
+  /** PBS "Ability" - a fixed ability id that overrides abilityIndex */
+  ability: string | null;
+  /** PBS "IV"/"EV" in the order HP, Attack, Defense, SPEED, SpAtk, SpDef; null = the game's default */
+  ivs: number[] | null;
+  evs: number[] | null;
   item: string | null;
   gender: string | null;
   shiny: boolean;
@@ -245,6 +250,8 @@ export interface Trainer {
   trainerTypeName: TranslatedText;
   name: string;
   loseText: string | null;
+  /** bag items; an NPC only Mega Evolves its Pokémon with a Mega Ring in here */
+  items: string[];
   party: TrainerPokemon[];
   /** filename in public/trainers/, or null if no matching sprite exists */
   sprite: string | null;

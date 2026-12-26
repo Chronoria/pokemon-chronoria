@@ -5,7 +5,7 @@
 
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { parsePbsBlocks, blockToRecord } from "./parsePbs.ts";
+import { parsePbsBlocks, blockToRecord, splitList } from "./parsePbs.ts";
 
 const SOURCE_DIR = join(import.meta.dirname, "source", "PBS");
 
@@ -19,4 +19,10 @@ export function parseShadowPokemon(): Map<string, number> {
     gaugeById.set(id, Number(r.GaugeSize ?? 0));
   }
   return gaugeById;
+}
+
+/** Keyed by species id -> the Shadow moves it knows while its Crypto-Meter is full. */
+export function parseShadowMoves(): Map<string, string[]> {
+  const text = readFileSync(join(SOURCE_DIR, "shadow_pokemon.txt"), "utf-8");
+  return new Map(parsePbsBlocks(text).map((b) => [b.headerParts[0], splitList(blockToRecord(b).Moves ?? "")]));
 }
