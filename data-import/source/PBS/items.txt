@@ -5821,6 +5821,15 @@ BPPrice = 50
 Flags = MegaStone,Fling_80
 Description = Dieser Stein ermöglicht Fuegro eine Mega-Entwicklung.
 #-------------------------------Einzigartig
+[MEOWSCARADITEY]
+Name = Maskagatonit Y
+NamePlural = Maskagatonite Y
+Pocket = 6
+Price = 10000
+BPPrice = 50
+Flags = MegaStone,Fling_80
+Description = Dieser Stein ermöglicht Maskagato eine Mega-Entwicklung.
+#-------------------------------Einzigartig
 [CLEFABLITE]
 Name = Pixinit
 NamePlural = Pixinite

@@ -4,11 +4,15 @@
 # Amped (0) and Low Key (1) share Mega form 4, the Chrono versions (2) and (3)
 # share Mega form 5. The PBS entries name the Amped form; this script lets the
 # Low Key form use the same Mega Evolution and restores it afterwards.
+# Meowscarada: the gift Sprigatito already has form 1 (meant as the original once
+# the Chrono form becomes form 0). Until then form 1 uses the Mega of form 0.
+# When the Chrono form is added: set UnmegaForm = 1 in the PBS, delete the line.
 #===============================================================================
 module ChronoriaSharedMega
   # species => { base form without its own Mega => base form whose Mega it uses }
   FORMS = {
-    :TOXTRICITY => { 1 => 0, 3 => 2 }
+    :TOXTRICITY  => { 1 => 0, 3 => 2 },
+    :MEOWSCARADA => { 1 => 0 }
   }
 
   def self.partner_form(species, form)

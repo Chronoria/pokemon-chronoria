@@ -180,6 +180,12 @@ FrontSprite = 2,11
 ShadowX = 0
 ShadowSize = 1
 #-------------------------------
+[MEOWSCARADA,3]
+BackSprite = 0,51
+FrontSprite = 0,10
+ShadowX = 0
+ShadowSize = 1
+#-------------------------------
 [FUECOCO]
 BackSprite = 0,45
 FrontSprite = 1,27

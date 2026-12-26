@@ -1830,3 +1830,19 @@ Category = Ghost Flame
 Pokedex = Mega Tornupto hüllt sich in violette Geisterflammen. Sie verbrennen nicht den Körper, sondern die Erinnerungen derer, die es berühren.
 Generation = 9
 UnmegaForm = 0
+#-------------------------------
+[MEOWSCARADA,3]
+FormName = Mega Maskagato
+MegaStone = MEOWSCARADITEY
+Types = GRASS,DARK
+BaseStats = 76,150,80,143,91,90
+BaseExp = 315
+Abilities = PROTEAN
+HiddenAbilities = PROTEAN
+Height = 1.7
+Weight = 35.0
+Color = Green
+Category = Magician
+Pokedex = Sein Umhang ist zu einem prachtvollen Blütenkleid erblüht. Im Wirbel der Blütenblätter verschwindet es und taucht erst hinter seinem Gegner wieder auf.
+UnmegaForm = 0
+Generation = 9
