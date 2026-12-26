@@ -5497,9 +5497,18 @@ BPPrice = 50
 Flags = MegaStone,Fling_80
 Description = Dieser Stein ermöglicht Lohgock eine Mega-Entwicklung.
 #-------------------------------Einzigartig
-[SWAMPERTITE]
-Name = Sumpexnit
-NamePlural = Sumpexnite
+[SWAMPERTITEX]
+Name = Sumpexnit X
+NamePlural = Sumpexnite X
+Pocket = 6
+Price = 10000
+BPPrice = 50
+Flags = MegaStone,Fling_80
+Description = Dieser Stein ermöglicht Sumpex eine Mega-Entwicklung.
+#-------------------------------Einzigartig
+[SWAMPERTITEY]
+Name = Sumpexnit Y
+NamePlural = Sumpexnite Y
 Pocket = 6
 Price = 10000
 BPPrice = 50
@@ -5775,6 +5784,42 @@ Price = 10000
 BPPrice = 50
 Flags = MegaStone,Fling_80
 Description = Dieser Stein ermöglicht Panferno eine Mega-Entwicklung.
+#-------------------------------Einzigartig
+[EMPOLEONITEX]
+Name = Impoleonnit X
+NamePlural = Impoleonnite X
+Pocket = 6
+Price = 10000
+BPPrice = 50
+Flags = MegaStone,Fling_80
+Description = Dieser Stein ermöglicht Impoleon eine Mega-Entwicklung.
+#-------------------------------Einzigartig
+[EMPOLEONITEY]
+Name = Impoleonnit Y
+NamePlural = Impoleonnite Y
+Pocket = 6
+Price = 10000
+BPPrice = 50
+Flags = MegaStone,Fling_80
+Description = Dieser Stein ermöglicht Impoleon eine Mega-Entwicklung.
+#-------------------------------Einzigartig
+[INCINEROARITEX]
+Name = Fuegronit X
+NamePlural = Fuegronite X
+Pocket = 6
+Price = 10000
+BPPrice = 50
+Flags = MegaStone,Fling_80
+Description = Dieser Stein ermöglicht Fuegro eine Mega-Entwicklung.
+#-------------------------------Einzigartig
+[INCINEROARITEY]
+Name = Fuegronit Y
+NamePlural = Fuegronite Y
+Pocket = 6
+Price = 10000
+BPPrice = 50
+Flags = MegaStone,Fling_80
+Description = Dieser Stein ermöglicht Fuegro eine Mega-Entwicklung.
 #-------------------------------Einzigartig
 [CLEFABLITE]
 Name = Pixinit

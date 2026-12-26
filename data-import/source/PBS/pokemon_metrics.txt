@@ -198,6 +198,12 @@ FrontSprite = 5,28
 ShadowX = 0
 ShadowSize = 1
 #-------------------------------
+[PIKACHU,2]
+BackSprite = 2,54
+FrontSprite = 3,28
+ShadowX = 0
+ShadowSize = 1
+#-------------------------------
 [PIKACHU,9]
 BackSprite = 2,54
 FrontSprite = 3,27
@@ -1327,8 +1333,8 @@ ShadowX = 0
 ShadowSize = 1
 #-------------------------------
 [PICHU,2]
-BackSprite = 0,8
-FrontSprite = 2,24
+BackSprite = 0,48
+FrontSprite = 2,36
 ShadowX = 0
 ShadowSize = 1
 #-------------------------------
@@ -1896,9 +1902,21 @@ FrontSprite = 0,31
 ShadowX = 0
 ShadowSize = 1
 #-------------------------------
+[MUDKIP,1]
+BackSprite = 0,54
+FrontSprite = 0,34
+ShadowX = 0
+ShadowSize = 1
+#-------------------------------
 [MARSHTOMP]
 BackSprite = 0,48
 FrontSprite = 0,23
+ShadowX = 0
+ShadowSize = 1
+#-------------------------------
+[MARSHTOMP,1]
+BackSprite = 0,48
+FrontSprite = 3,29
 ShadowX = 0
 ShadowSize = 1
 #-------------------------------
@@ -1909,6 +1927,18 @@ ShadowX = 0
 ShadowSize = 3
 #-------------------------------
 [SWAMPERT,1]
+BackSprite = 0,48
+FrontSprite = -2,20
+ShadowX = 0
+ShadowSize = 3
+#-------------------------------
+[SWAMPERT,2]
+BackSprite = 0,39
+FrontSprite = -2,8
+ShadowX = 0
+ShadowSize = 3
+#-------------------------------
+[SWAMPERT,3]
 BackSprite = 0,48
 FrontSprite = -2,17
 ShadowX = 0
@@ -2856,7 +2886,19 @@ FrontSprite = 0,36
 ShadowX = 0
 ShadowSize = 1
 #-------------------------------
+[PIPLUP,1]
+BackSprite = 0,56
+FrontSprite = 0,36
+ShadowX = 0
+ShadowSize = 1
+#-------------------------------
 [PRINPLUP]
+BackSprite = 0,58
+FrontSprite = 4,24
+ShadowX = 0
+ShadowSize = 1
+#-------------------------------
+[PRINPLUP,1]
 BackSprite = 0,58
 FrontSprite = 4,24
 ShadowX = 0
@@ -2865,6 +2907,24 @@ ShadowSize = 1
 [EMPOLEON]
 BackSprite = 0,42
 FrontSprite = 0,14
+ShadowX = 0
+ShadowSize = 2
+#-------------------------------
+[EMPOLEON,1]
+BackSprite = 0,42
+FrontSprite = 0,14
+ShadowX = 0
+ShadowSize = 2
+#-------------------------------
+[EMPOLEON,2]
+BackSprite = 0,42
+FrontSprite = 2,12
+ShadowX = 0
+ShadowSize = 2
+#-------------------------------
+[EMPOLEON,3]
+BackSprite = 0,46
+FrontSprite = -4,13
 ShadowX = 0
 ShadowSize = 2
 #-------------------------------
@@ -5060,19 +5120,49 @@ ShadowSize = 2
 #-------------------------------
 [LITTEN]
 BackSprite = 0,48
+FrontSprite = -1,29
+ShadowX = 0
+ShadowSize = 1
+#-------------------------------
+[LITTEN,1]
+BackSprite = 0,48
 FrontSprite = -1,31
 ShadowX = 0
 ShadowSize = 1
 #-------------------------------
 [TORRACAT]
 BackSprite = 0,52
+FrontSprite = -2,16
+ShadowX = 0
+ShadowSize = 2
+#-------------------------------
+[TORRACAT,1]
+BackSprite = 0,52
 FrontSprite = -2,20
 ShadowX = 0
 ShadowSize = 2
 #-------------------------------
 [INCINEROAR]
+BackSprite = 0,50
+FrontSprite = -1,13
+ShadowX = 0
+ShadowSize = 3
+#-------------------------------
+[INCINEROAR,1]
 BackSprite = 0,48
 FrontSprite = -1,10
+ShadowX = 0
+ShadowSize = 3
+#-------------------------------
+[INCINEROAR,2]
+BackSprite = 0,50
+FrontSprite = -4,13
+ShadowX = 0
+ShadowSize = 3
+#-------------------------------
+[INCINEROAR,3]
+BackSprite = 0,48
+FrontSprite = -1,16
 ShadowX = 0
 ShadowSize = 3
 #-------------------------------
@@ -5882,15 +5972,39 @@ ShadowSize = 1
 #-------------------------------
 [TOXTRICITY]
 BackSprite = 4,42
-FrontSprite = 0,9
+FrontSprite = 0,3
 ShadowX = 0
 ShadowSize = 2
 #-------------------------------
 [TOXTRICITY,1]
 BackSprite = 0,44
+FrontSprite = 4,3
+ShadowX = 0
+ShadowSize = 2
+#-------------------------------
+[TOXTRICITY,2]
+BackSprite = 4,42
+FrontSprite = 0,9
+ShadowX = 0
+ShadowSize = 2
+#-------------------------------
+[TOXTRICITY,3]
+BackSprite = 0,44
 FrontSprite = 4,10
 ShadowX = 0
 ShadowSize = 2
+#-------------------------------
+[TOXTRICITY,4]
+BackSprite = 0,38
+FrontSprite = 0,6
+ShadowX = 0
+ShadowSize = 3
+#-------------------------------
+[TOXTRICITY,5]
+BackSprite = 0,38
+FrontSprite = 0,6
+ShadowX = 0
+ShadowSize = 3
 #-------------------------------
 [SIZZLIPEDE]
 BackSprite = 0,58

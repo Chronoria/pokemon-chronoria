@@ -1928,6 +1928,8 @@ Object boulder
 Object boulder 2
 Object cage
 Object crack
+Object crack wall
+Object crack wall big
 Object cyclone
 Object den (Basic)
 Object den (Basic)_v2.0

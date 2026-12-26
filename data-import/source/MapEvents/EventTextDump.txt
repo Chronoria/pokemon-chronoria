@@ -130271,7 +130271,7 @@ List of Event Commands:
  @>Play SE: 'Door enter', 100, 100
  @>Change Screen Color Tone: (-255,-255,-255,0), @6
  @>Wait: 8 frame(s)
- @>Transfer Player:[207: Häuser], (034,014), Up, No Fade
+ @>Transfer Player:[207: Tonishi], (034,014), Up, No Fade
  @>Change Screen Color Tone: (0,0,0,0), @6
  @>
 : Else
@@ -130304,7 +130304,7 @@ List of Event Commands:
  @>Play SE: 'Door enter', 100, 100
  @>Change Screen Color Tone: (-255,-255,-255,0), @6
  @>Wait: 8 frame(s)
- @>Transfer Player:[207: Häuser], (034,035), Up, No Fade
+ @>Transfer Player:[207: Tonishi], (034,035), Up, No Fade
  @>Change Screen Color Tone: (0,0,0,0), @6
  @>
 : Else
@@ -130337,7 +130337,7 @@ List of Event Commands:
  @>Play SE: 'Door enter', 100, 100
  @>Change Screen Color Tone: (-255,-255,-255,0), @6
  @>Wait: 8 frame(s)
- @>Transfer Player:[207: Häuser], (010,035), Up, No Fade
+ @>Transfer Player:[207: Tonishi], (010,035), Up, No Fade
  @>Change Screen Color Tone: (0,0,0,0), @6
  @>
 : Else
@@ -130396,7 +130396,7 @@ List of Event Commands:
  @>Play SE: 'Door enter', 100, 100
  @>Change Screen Color Tone: (-255,-255,-255,0), @6
  @>Wait: 8 frame(s)
- @>Transfer Player:[207: Häuser], (010,014), Up, No Fade
+ @>Transfer Player:[207: Tonishi], (010,014), Up, No Fade
  @>Change Screen Color Tone: (0,0,0,0), @6
  @>
 : Else
@@ -167757,6 +167757,32 @@ List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
+Event ID: 013
+Event Name: Exit
+(X,Y): (023,015)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Player Touch
+
+List of Event Commands:
+@>Play SE: 'Door exit', 100, 100
+@>Change Screen Color Tone: (-255,-255,-255,0), @6
+@>Wait: 8 frame(s)
+@>Transfer Player:[201: Turm der Wiederkehr], (021,014), Left, No Fade
+@>Change Screen Color Tone: (0,0,0,0), @6
+@>Wait: 8 frame(s)
+@>
+
+#------------------------------------------------------------------------------
 
 #==============================================================================
 Map ID: 201
@@ -168022,6 +168048,110 @@ Trigger: Action Button
 
 List of Event Commands:
 @>Text: Die Luft riecht noch nach Gewitter.
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 006
+Event Name: Exit
+(X,Y): (022,013)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Player Touch
+
+List of Event Commands:
+@>Play SE: 'Door exit', 100, 100
+@>Change Screen Color Tone: (-255,-255,-255,0), @6
+@>Wait: 8 frame(s)
+@>Transfer Player:[200: Turm der Wiederkehr], (022,015), Left, No Fade
+@>Change Screen Color Tone: (0,0,0,0), @6
+@>Wait: 8 frame(s)
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 007
+Event Name: Exit
+(X,Y): (022,014)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Player Touch
+
+List of Event Commands:
+@>Play SE: 'Door exit', 100, 100
+@>Change Screen Color Tone: (-255,-255,-255,0), @6
+@>Wait: 8 frame(s)
+@>Transfer Player:[200: Turm der Wiederkehr], (022,015), Left, No Fade
+@>Change Screen Color Tone: (0,0,0,0), @6
+@>Wait: 8 frame(s)
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 008
+Event Name: Exit
+(X,Y): (010,013)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Player Touch
+
+List of Event Commands:
+@>Play SE: 'Door exit', 100, 100
+@>Change Screen Color Tone: (-255,-255,-255,0), @6
+@>Wait: 8 frame(s)
+@>Transfer Player:[202: Turm der Wiederkehr], (011,010), Right, No Fade
+@>Change Screen Color Tone: (0,0,0,0), @6
+@>Wait: 8 frame(s)
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 009
+Event Name: Exit
+(X,Y): (010,014)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Player Touch
+
+List of Event Commands:
+@>Play SE: 'Door exit', 100, 100
+@>Change Screen Color Tone: (-255,-255,-255,0), @6
+@>Wait: 8 frame(s)
+@>Transfer Player:[202: Turm der Wiederkehr], (011,010), Right, No Fade
+@>Change Screen Color Tone: (0,0,0,0), @6
+@>Wait: 8 frame(s)
 @>
 
 #------------------------------------------------------------------------------
@@ -168301,6 +168431,110 @@ List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
+Event ID: 006
+Event Name: Exit
+(X,Y): (010,009)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Player Touch
+
+List of Event Commands:
+@>Play SE: 'Door exit', 100, 100
+@>Change Screen Color Tone: (-255,-255,-255,0), @6
+@>Wait: 8 frame(s)
+@>Transfer Player:[201: Turm der Wiederkehr], (011,014), Right, No Fade
+@>Change Screen Color Tone: (0,0,0,0), @6
+@>Wait: 8 frame(s)
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 007
+Event Name: Exit
+(X,Y): (010,010)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Player Touch
+
+List of Event Commands:
+@>Play SE: 'Door exit', 100, 100
+@>Change Screen Color Tone: (-255,-255,-255,0), @6
+@>Wait: 8 frame(s)
+@>Transfer Player:[201: Turm der Wiederkehr], (011,014), Right, No Fade
+@>Change Screen Color Tone: (0,0,0,0), @6
+@>Wait: 8 frame(s)
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 008
+Event Name: Exit
+(X,Y): (024,009)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Player Touch
+
+List of Event Commands:
+@>Play SE: 'Door exit', 100, 100
+@>Change Screen Color Tone: (-255,-255,-255,0), @6
+@>Wait: 8 frame(s)
+@>Transfer Player:[203: Turm der Wiederkehr], (022,010), Left, No Fade
+@>Change Screen Color Tone: (0,0,0,0), @6
+@>Wait: 8 frame(s)
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 009
+Event Name: Exit
+(X,Y): (024,010)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Player Touch
+
+List of Event Commands:
+@>Play SE: 'Door exit', 100, 100
+@>Change Screen Color Tone: (-255,-255,-255,0), @6
+@>Wait: 8 frame(s)
+@>Transfer Player:[203: Turm der Wiederkehr], (022,010), Left, No Fade
+@>Change Screen Color Tone: (0,0,0,0), @6
+@>Wait: 8 frame(s)
+@>
+
+#------------------------------------------------------------------------------
 
 #==============================================================================
 Map ID: 203
@@ -168572,6 +168806,126 @@ List of Event Commands:
  :    : Gedankengut.
 @>Text: \xn[Veteranin Nebula]Ein Dunkelnebel macht das 
  :    : wieder zunichte.
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 006
+Event Name: Exit
+(X,Y): (023,009)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Player Touch
+
+List of Event Commands:
+@>Play SE: 'Door exit', 100, 100
+@>Change Screen Color Tone: (-255,-255,-255,0), @6
+@>Wait: 8 frame(s)
+@>Transfer Player:[202: Turm der Wiederkehr], (023,010), Left, No Fade
+@>Change Screen Color Tone: (0,0,0,0), @6
+@>Wait: 8 frame(s)
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 007
+Event Name: Exit
+(X,Y): (023,010)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Player Touch
+
+List of Event Commands:
+@>Play SE: 'Door exit', 100, 100
+@>Change Screen Color Tone: (-255,-255,-255,0), @6
+@>Wait: 8 frame(s)
+@>Transfer Player:[202: Turm der Wiederkehr], (023,010), Left, No Fade
+@>Change Screen Color Tone: (0,0,0,0), @6
+@>Wait: 8 frame(s)
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 008
+Event Name: Ausgang unten
+(X,Y): (010,015)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Event Touch
+
+List of Event Commands:
+@>Conditional Branch: Player is facing Up
+ @>Play SE: 'Door enter', 100, 100
+ @>Change Screen Color Tone: (-255,-255,-255,0), @6
+ @>Wait: 8 frame(s)
+ @>Transfer Player:[210: Turm der Wiederkehr], (017,025), Up, No Fade
+ @>Change Screen Color Tone: (0,0,0,0), @6
+ @>Wait: 8 frame(s)
+ @>
+: Else
+ @>Set Move Route: Player
+  :              : $>Move Down
+  :              : $>Wait: 4 frame(s)
+ @>
+: Branch End
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 009
+Event Name: Ausgang unten
+(X,Y): (011,015)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Event Touch
+
+List of Event Commands:
+@>Conditional Branch: Player is facing Up
+ @>Play SE: 'Door enter', 100, 100
+ @>Change Screen Color Tone: (-255,-255,-255,0), @6
+ @>Wait: 8 frame(s)
+ @>Transfer Player:[210: Turm der Wiederkehr], (018,025), Up, No Fade
+ @>Change Screen Color Tone: (0,0,0,0), @6
+ @>Wait: 8 frame(s)
+ @>
+: Else
+ @>Set Move Route: Player
+  :              : $>Move Down
+  :              : $>Wait: 4 frame(s)
+ @>
+: Branch End
 @>
 
 #------------------------------------------------------------------------------
@@ -169647,7 +170001,7 @@ List of Event Commands:
 
 #==============================================================================
 Map ID: 207
-Map Name: Häuser
+Map Name: Tonishi
 Tileset: 099: Drinnen
 Width: 45, Height: 40
 Auto-Change BGM: SM 067 Island Kahuna_s Theme
@@ -177268,6 +177622,58 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 008
+Event Name: Exit
+(X,Y): (017,026)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Player Touch
+
+List of Event Commands:
+@>Play SE: 'Door exit', 100, 100
+@>Change Screen Color Tone: (-255,-255,-255,0), @6
+@>Wait: 8 frame(s)
+@>Transfer Player:[203: Turm der Wiederkehr], (010,015), Down, No Fade
+@>Change Screen Color Tone: (0,0,0,0), @6
+@>Wait: 8 frame(s)
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 009
+Event Name: Exit
+(X,Y): (018,026)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Player Touch
+
+List of Event Commands:
+@>Play SE: 'Door exit', 100, 100
+@>Change Screen Color Tone: (-255,-255,-255,0), @6
+@>Wait: 8 frame(s)
+@>Transfer Player:[203: Turm der Wiederkehr], (011,015), Down, No Fade
+@>Change Screen Color Tone: (0,0,0,0), @6
+@>Wait: 8 frame(s)
 @>
 
 #------------------------------------------------------------------------------
@@ -241179,6 +241585,72 @@ List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
+Event ID: 007
+Event Name: Mining
+(X,Y): (022,006)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
+@>
+
+#------------------------------------------------------------------------------
 
 #==============================================================================
 Map ID: 307
@@ -241939,6 +242411,138 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 018
+Event Name: Mining
+(X,Y): (039,023)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 019
+Event Name: Mining
+(X,Y): (013,011)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
 @>
 
 #------------------------------------------------------------------------------
@@ -244638,6 +245242,138 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 004
+Event Name: Mining
+(X,Y): (023,011)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 005
+Event Name: Mining
+(X,Y): (030,024)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
 @>
 
 #------------------------------------------------------------------------------
@@ -251882,216 +252618,6 @@ List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
-Event ID: 044
-Event Name: EV044
-(X,Y): (047,000)
-
-Page #1
-Conditions
-None
-
-Graphic: NPC07
-
-Autonomous Movement
-Type: Fixed
-Speed: 3: Slow
-Freq: 3: Low
-Options Enabled
-Move Animation
-Trigger: Action Button
-
-List of Event Commands:
-@>Text: Hi, ich verkaufe Mega-Steine, die hier in 
- :    : Ariduna hergestellt wurden.
-@>Label: Start
-@>Text: Möchtest du einen meiner Mega-Steine kaufen?
-@>Show Choices: Bisaflornit X, Bisaflornit Y, Gluraknit X, Gluraknit Y
-(When Cancel: Disallow)
-: When [Bisaflornit X]
- @>Conditional Branch: Script: $bag.has?(:VENUSAURITEX)
-  @>Text: Du besitzt diesen Mega-Stein bereits.
-  @>Jump to Label: Start
-  @>
- : Else
-  @>Conditional Branch: Gold 10000 or more
-   @>Conditional Branch: Script: $bag.can_add?(:VENUSAURITEX)
-    @>Change Gold: - 10000
-    @>Text: \GHier, bitteschön!
-    @>Script: pbReceiveItem(:VENUSAURITEX)
-    @>Control Variables: [0124: Anzahl Mega-Steine] += 1
-    @>Jump to Label: Start
-    @>
-   : Else
-    @>
-   : Branch End
-   @>
-  : Else
-   @>Text: \GDu hast nicht genug Geld.
-   @>
-  : Branch End
-  @>
- : Branch End
- @>
-: When [Bisaflornit Y]
- @>Conditional Branch: Script: $bag.has?(:VENUSAURITEY)
-  @>Text: Du besitzt diesen Mega-Stein bereits.
-  @>Jump to Label: Start
-  @>
- : Else
-  @>Conditional Branch: Gold 10000 or more
-   @>Conditional Branch: Script: $bag.can_add?(:VENUSAURITEY)
-    @>Change Gold: - 10000
-    @>Text: \GHier, bitteschön!
-    @>Script: pbReceiveItem(:VENUSAURITEY)
-    @>Control Variables: [0124: Anzahl Mega-Steine] += 1
-    @>Jump to Label: Start
-    @>
-   : Else
-    @>
-   : Branch End
-   @>
-  : Else
-   @>Text: \GDu hast nicht genug Geld.
-   @>
-  : Branch End
-  @>
- : Branch End
- @>
-: When [Gluraknit X]
- @>Conditional Branch: Script: $bag.has?(:CHARIZARDITEX)
-  @>Text: Du besitzt diesen Mega-Stein bereits.
-  @>Jump to Label: Start
-  @>
- : Else
-  @>Conditional Branch: Gold 10000 or more
-   @>Conditional Branch: Script: $bag.can_add?(:CHARIZARDITEX)
-    @>Change Gold: - 10000
-    @>Text: \GHier, bitteschön!
-    @>Script: pbReceiveItem(:CHARIZARDITEX)
-    @>Control Variables: [0124: Anzahl Mega-Steine] += 1
-    @>Jump to Label: Start
-    @>
-   : Else
-    @>
-   : Branch End
-   @>
-  : Else
-   @>Text: \GDu hast nicht genug Geld.
-   @>
-  : Branch End
-  @>
- : Branch End
- @>
-: When [Gluraknit Y]
- @>Conditional Branch: Script: $bag.has?(:CHARIZARDITEY)
-  @>Text: Du besitzt diesen Mega-Stein bereits.
-  @>Jump to Label: Start
-  @>
- : Else
-  @>Conditional Branch: Gold 10000 or more
-   @>Conditional Branch: Script: $bag.can_add?(:CHARIZARDITEY)
-    @>Change Gold: - 10000
-    @>Text: \GHier, bitteschön!
-    @>Script: pbReceiveItem(:CHARIZARDITEY)
-    @>Control Variables: [0124: Anzahl Mega-Steine] += 1
-    @>Jump to Label: Start
-    @>
-   : Else
-    @>
-   : Branch End
-   @>
-  : Else
-   @>Text: \GDu hast nicht genug Geld.
-   @>
-  : Branch End
-  @>
- : Branch End
- @>
-: Branch End
-@>Show Choices: Gluraknit Z, Turtoknit X, Turtoknit Y, Nein
-(When Cancel: Choice 4)
-: When [Gluraknit Z]
- @>Conditional Branch: Script: $bag.has?(:CHARIZARDITEZ)
-  @>Text: Du besitzt diesen Mega-Stein bereits.
-  @>Jump to Label: Start
-  @>
- : Else
-  @>Conditional Branch: Gold 10000 or more
-   @>Conditional Branch: Script: $bag.can_add?(:CHARIZARDITEZ)
-    @>Change Gold: - 10000
-    @>Text: \GHier, bitteschön!
-    @>Script: pbReceiveItem(:CHARIZARDITEZ)
-    @>Control Variables: [0124: Anzahl Mega-Steine] += 1
-    @>Jump to Label: Start
-    @>
-   : Else
-    @>
-   : Branch End
-   @>
-  : Else
-   @>Text: \GDu hast nicht genug Geld.
-   @>
-  : Branch End
-  @>
- : Branch End
- @>
-: When [Turtoknit X]
- @>Conditional Branch: Script: $bag.has?(:BLASTOISINITEX)
-  @>Text: Du besitzt diesen Mega-Stein bereits.
-  @>Jump to Label: Start
-  @>
- : Else
-  @>Conditional Branch: Gold 10000 or more
-   @>Conditional Branch: Script: $bag.can_add?(:BLASTOISINITEX)
-    @>Change Gold: - 10000
-    @>Text: \GHier, bitteschön!
-    @>Script: pbReceiveItem(:BLASTOISINITEX)
-    @>Control Variables: [0124: Anzahl Mega-Steine] += 1
-    @>Jump to Label: Start
-    @>
-   : Else
-    @>
-   : Branch End
-   @>
-  : Else
-   @>Text: \GDu hast nicht genug Geld.
-   @>
-  : Branch End
-  @>
- : Branch End
- @>
-: When [Turtoknit Y]
- @>Conditional Branch: Script: $bag.has?(:BLASTOISINITEY)
-  @>Text: Du besitzt diesen Mega-Stein bereits.
-  @>Jump to Label: Start
-  @>
- : Else
-  @>Conditional Branch: Gold 10000 or more
-   @>Conditional Branch: Script: $bag.can_add?(:BLASTOISINITEY)
-    @>Change Gold: - 10000
-    @>Text: \GHier, bitteschön!
-    @>Script: pbReceiveItem(:BLASTOISINITEY)
-    @>Control Variables: [0124: Anzahl Mega-Steine] += 1
-    @>Jump to Label: Start
-    @>
-   : Else
-    @>
-   : Branch End
-   @>
-  : Else
-   @>Text: \GDu hast nicht genug Geld.
-   @>
-  : Branch End
-  @>
- : Branch End
- @>
-: When [Nein]
- @>Text: Komme gerne wieder.
- @>
-: Branch End
-@>
-
-#------------------------------------------------------------------------------
 Event ID: 045
 Event Name: EV045
 (X,Y): (012,028)
@@ -252113,9 +252639,9 @@ Trigger: Action Button
 List of Event Commands:
 @>Script: pbPokemonMart([
 :       :   :CHARIZARDITEX, :CHARIZARDITEY,     
-:       :   :CHARIZARDITEZ, :BLAZIKENITEX,
-:       :   :EMBOARITE, :DELPHOXITE,     
-:       :   :BLAZIKENITEY
+:       :   :BLAZIKENITEX, :BLAZIKENITEY,
+:       :   :EMBOARITE, :DELPHOXITE
+:       : 
 :       : ])
 @>
 
@@ -252683,6 +253209,72 @@ List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
+Event ID: 061
+Event Name: Mining
+(X,Y): (039,008)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
+@>
+
+#------------------------------------------------------------------------------
 Event ID: 062
 Event Name: Hilfe
 (X,Y): (028,020)
@@ -252748,6 +253340,7 @@ List of Event Commands:
  :    : indem du mir mindestens 20 Mega-Steine zeigst.
 @>Script: activateQuest(:Quest61)
 @>Script: pbSetSelfSwitch(64,"A",true)
+@>Control Self Switch: A =ON
 @>Conditional Branch: Variable [0124: Anzahl Mega-Steine] >= 20
  @>Text: \xn[Jane]Wow, das sind ja schon etliche Mega-
   :    : Steine.
@@ -252756,7 +253349,7 @@ List of Event Commands:
  @>Script: pbReceiveItem(:LATIASITE)
  @>Script: completeQuest(:Quest61)
  @>Script: pbSetSelfSwitch(64,"B",true)
- @>Control Self Switch: A =ON
+ @>Control Self Switch: B =ON
  @>
 : Else
  @>
@@ -293045,7 +293638,7 @@ List of Event Commands:
 @>Play SE: 'Door enter', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
-@>Transfer Player:[433: MAP433], (007,003), Down, No Fade
+@>Transfer Player:[433: Kanalisation], (007,003), Down, No Fade
 @>Set Move Route: Player
  :              : $>Move Down
  :              : $>Move Down
@@ -295167,6 +295760,72 @@ List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
+Event ID: 003
+Event Name: Mining
+(X,Y): (011,010)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
+@>
+
+#------------------------------------------------------------------------------
 
 #==============================================================================
 Map ID: 375
@@ -295199,6 +295858,72 @@ List of Event Commands:
 @>Transfer Player:[307: Lucenhöhle], (019,007), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 002
+Event Name: Mining
+(X,Y): (009,009)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
 @>
 
 #------------------------------------------------------------------------------
@@ -303253,6 +303978,270 @@ List of Event Commands:
 @>Wait: 10 frame(s)
 @>Set Move Route: This event
  :              : $>Turn Right
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 102
+Event Name: Mining
+(X,Y): (019,081)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 103
+Event Name: Mining
+(X,Y): (035,026)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 104
+Event Name: Mining
+(X,Y): (081,073)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 105
+Event Name: Mining
+(X,Y): (049,001)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
 @>
 
 #------------------------------------------------------------------------------
@@ -319932,6 +320921,72 @@ List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
+Event ID: 014
+Event Name: Mining
+(X,Y): (005,004)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
+@>
+
+#------------------------------------------------------------------------------
 
 #==============================================================================
 Map ID: 399
@@ -320797,6 +321852,72 @@ Trigger: Action Button
 List of Event Commands:
 @>Text: \xn[Künstler Dennis]Bislang habe ich nur 
  :    : Enttäuschungen entdeckt.
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 018
+Event Name: Mining
+(X,Y): (005,011)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
 @>
 
 #------------------------------------------------------------------------------
@@ -323708,6 +324829,72 @@ List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
+Event ID: 034
+Event Name: Mining
+(X,Y): (040,012)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
+@>
+
+#------------------------------------------------------------------------------
 
 #==============================================================================
 Map ID: 401
@@ -325463,6 +326650,138 @@ List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
+Event ID: 034
+Event Name: Mining
+(X,Y): (016,034)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 035
+Event Name: Mining
+(X,Y): (048,021)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
+@>
+
+#------------------------------------------------------------------------------
 
 #==============================================================================
 Map ID: 404
@@ -326990,6 +328309,72 @@ Trigger: Action Button
 
 List of Event Commands:
 @>Text: Ein Moosbedeckter felsen.
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 010
+Event Name: Mining
+(X,Y): (010,004)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
 @>
 
 #------------------------------------------------------------------------------
@@ -328671,6 +330056,72 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 034
+Event Name: Mining
+(X,Y): (031,003)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
 @>
 
 #------------------------------------------------------------------------------
@@ -356698,8 +358149,9 @@ List of Event Commands:
   :    : für mein Herz.
  @>Text: \xn[Clubvorsitzender Merlin]Hier, deine Belohnung, 
   :    : wie versprochen.
- @>Script: pbReceiveItem(:GYARADOSITE)
- @>Control Variables: [0124: Anzahl Mega-Steine] += 1
+ @>Script: pbReceiveItem(:GYARADOSITEX)
+ @>Script: pbReceiveItem(:GYARADOSITEY)
+ @>Control Variables: [0124: Anzahl Mega-Steine] += 2
  @>Script: completeQuest(:Quest47)
  @>Script: pbSetSelfSwitch(4,"B",true)
  @>Control Switches: [0258: Angler Quest 7] = ON
@@ -356846,7 +358298,7 @@ List of Event Commands:
 
 #==============================================================================
 Map ID: 433
-Map Name: MAP433
+Map Name: Kanalisation
 Tileset: 138: Kanal
 Width: 65, Height: 80
 Auto-Change BGM: B2W2 133 Castelia Sewers
@@ -360148,7 +361600,7 @@ List of Event Commands:
 @>Play SE: 'Door enter', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
-@>Transfer Player:[434: MAP434], (063,003), Down, No Fade
+@>Transfer Player:[434: Kanalisation], (063,003), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
 @>
@@ -360174,7 +361626,7 @@ List of Event Commands:
 @>Play SE: 'Door enter', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
-@>Transfer Player:[434: MAP434], (064,003), Down, No Fade
+@>Transfer Player:[434: Kanalisation], (064,003), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
 @>
@@ -360640,7 +362092,7 @@ List of Event Commands:
 
 #==============================================================================
 Map ID: 434
-Map Name: MAP434
+Map Name: Kanalisation
 Tileset: 138: Kanal
 Width: 70, Height: 65
 Auto-Change BGM: B2W2 133 Castelia Sewers
@@ -360666,7 +362118,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
-@>Transfer Player:[433: MAP433], (031,074), Up, No Fade
+@>Transfer Player:[433: Kanalisation], (031,074), Up, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -360719,7 +362171,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
-@>Transfer Player:[433: MAP433], (032,074), Up, No Fade
+@>Transfer Player:[433: Kanalisation], (032,074), Up, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -360772,7 +362224,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
-@>Transfer Player:[650: MAP650], (009,013), Up, No Fade
+@>Transfer Player:[650: Kanalisation], (009,013), Up, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -360825,7 +362277,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
-@>Transfer Player:[650: MAP650], (009,013), Up, No Fade
+@>Transfer Player:[650: Kanalisation], (009,013), Up, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -373753,6 +375205,138 @@ List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
+Event ID: 039
+Event Name: Mining
+(X,Y): (018,024)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 040
+Event Name: Mining
+(X,Y): (070,016)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
+@>
+
+#------------------------------------------------------------------------------
 
 #==============================================================================
 Map ID: 443
@@ -374129,6 +375713,72 @@ List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
+Event ID: 012
+Event Name: Mining
+(X,Y): (004,003)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
+@>
+
+#------------------------------------------------------------------------------
 
 #==============================================================================
 Map ID: 444
@@ -374340,6 +375990,72 @@ Trigger: Parallel Process
 
 List of Event Commands:
 @>Play BGS: 'PR - Temple Ambience', 80, 100
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 007
+Event Name: Mining
+(X,Y): (012,001)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
 @>
 
 #------------------------------------------------------------------------------
@@ -374654,6 +376370,72 @@ Trigger: Parallel Process
 
 List of Event Commands:
 @>Play BGS: 'PR - Temple Ambience', 80, 100
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 010
+Event Name: Mining
+(X,Y): (013,004)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
 @>
 
 #------------------------------------------------------------------------------
@@ -375133,6 +376915,138 @@ Trigger: Action Button
 
 List of Event Commands:
 @>Script: chronoria_raid_den(10)
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 013
+Event Name: Mining
+(X,Y): (020,006)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 014
+Event Name: Mining
+(X,Y): (004,006)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
 @>
 
 #------------------------------------------------------------------------------
@@ -378102,6 +380016,138 @@ List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
+Event ID: 012
+Event Name: Mining
+(X,Y): (020,005)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 013
+Event Name: Mining
+(X,Y): (012,014)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
+@>
+
+#------------------------------------------------------------------------------
 
 #==============================================================================
 Map ID: 450
@@ -378398,6 +380444,138 @@ Trigger: Parallel Process
 
 List of Event Commands:
 @>Play BGS: 'PR - Temple Ambience', 80, 100
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 010
+Event Name: Mining
+(X,Y): (006,008)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 011
+Event Name: Mining
+(X,Y): (014,006)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
 @>
 
 #------------------------------------------------------------------------------
@@ -387812,6 +389990,72 @@ Trigger: Action Button
 
 List of Event Commands:
 @>Script: chronoria_raid_den(12)
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 021
+Event Name: Mining
+(X,Y): (029,011)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
 @>
 
 #------------------------------------------------------------------------------
@@ -401928,6 +404172,72 @@ List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
+Event ID: 007
+Event Name: Mining
+(X,Y): (015,025)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
+@>
+
+#------------------------------------------------------------------------------
 
 #==============================================================================
 Map ID: 475
@@ -412106,13 +414416,13 @@ List of Event Commands:
  @>Jump to Label: Start
  @>
 : Else
- @>Text: \xn[Rose]Also gut, fünf Runden.
- @>Text: \xn[Rose]Kein Pokémon darf in dieser Zeit besiegt 
-  :    : werden.
+ @>Text: \xn[Rose]Also gut, wir kämpfen fünf Runden.
+ @>Text: \xn[Rose]Keines deiner Pokémon darf in dieser Zeit 
+  :    : besiegt werden.
  @>Text: \xn[Rose]Das wäre die erste Aufgabe.
- @>Show Choices: Ja, Nein
+ @>Show Choices: Los geht's, Später
  (When Cancel: Choice 2)
- : When [Ja]
+ : When [Los geht's]
   @>Script: setBattleRule("noMoney")
   :       : setBattleRule("canLose")
   :       : setBattleRule("outcome", 48)
@@ -412145,7 +414455,7 @@ List of Event Commands:
    @>
   : Branch End
   @>
- : When [Nein]
+ : When [Später]
   @>Text: \xn[Rose]Kein Problem, ich laufe nicht davon.
   @>Set Move Route: This event
    :              : $>Turn Right
@@ -412343,8 +414653,7 @@ List of Event Commands:
     @>Script: pbSet(156, 4)
     @>
    : Else
-    @>Text: \xn[Rose]Nah dran. Aber "nah dran" fällt trotzdem 
-     :    : um.
+    @>Text: \xn[Rose]Nah dran. Aber "nah dran" ist nicht genug.
     @>Text: \xn[Rose]Komm' zurück, wenn du wirklich bereit 
      :    : bist.
     @>Set Move Route: This event
@@ -440987,6 +443296,72 @@ List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
+Event ID: 089
+Event Name: Mining
+(X,Y): (056,007)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
+@>
+
+#------------------------------------------------------------------------------
 
 #==============================================================================
 Map ID: 519
@@ -469592,7 +471967,7 @@ List of Event Commands:
 
 #==============================================================================
 Map ID: 574
-Map Name: MAP574
+Map Name: Knacklion-Komplex
 Tileset: 120: Höhle Dracheninsel
 Width: 20, Height: 18
 Auto-Change BGM: Ranger 131 Sekra Range
@@ -469645,7 +472020,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[575: MAP575], (007,007), Right, No Fade
+@>Transfer Player:[575: Knacklion-Komplex], (007,007), Right, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -469671,7 +472046,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[590: MAP590], (015,008), Up, No Fade
+@>Transfer Player:[590: Knacklion-Komplex], (015,008), Up, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -469680,7 +472055,7 @@ List of Event Commands:
 
 #==============================================================================
 Map ID: 575
-Map Name: MAP575
+Map Name: Knacklion-Komplex
 Tileset: 120: Höhle Dracheninsel
 Width: 20, Height: 15
 Auto-Change BGM: Ranger 131 Sekra Range
@@ -469706,7 +472081,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[574: MAP574], (012,005), Left, No Fade
+@>Transfer Player:[574: Knacklion-Komplex], (012,005), Left, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -469742,7 +472117,7 @@ List of Event Commands:
 
 #==============================================================================
 Map ID: 576
-Map Name: MAP576
+Map Name: Knacklion-Komplex
 Tileset: 120: Höhle Dracheninsel
 Width: 20, Height: 15
 Auto-Change BGM: Ranger 131 Sekra Range
@@ -469795,7 +472170,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[588: MAP588], (004,005), Right, No Fade
+@>Transfer Player:[588: Knacklion-Komplex], (004,005), Right, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -469821,7 +472196,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (255,255,255,255), @6
 @>Wait: 8 frame(s)
-@>Transfer Player:[577: MAP577], (006,028), Up, No Fade
+@>Transfer Player:[577: Knacklion-Komplex], (006,028), Up, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
 @>
@@ -469855,7 +472230,7 @@ List of Event Commands:
 
 #==============================================================================
 Map ID: 577
-Map Name: MAP577
+Map Name: Knacklion-Komplex
 Tileset: 120: Höhle Dracheninsel
 Width: 25, Height: 35
 Auto-Change BGM: Ranger 131 Sekra Range
@@ -469881,7 +472256,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[576: MAP576], (012,002), Down, No Fade
+@>Transfer Player:[576: Knacklion-Komplex], (012,002), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -469907,7 +472282,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (255,255,255,255), @6
 @>Wait: 8 frame(s)
-@>Transfer Player:[578: MAP578], (009,013), Up, No Fade
+@>Transfer Player:[578: Knacklion-Komplex], (009,013), Up, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
 @>
@@ -469941,7 +472316,7 @@ List of Event Commands:
 
 #==============================================================================
 Map ID: 578
-Map Name: MAP578
+Map Name: Knacklion-Komplex
 Tileset: 120: Höhle Dracheninsel
 Width: 20, Height: 17
 Auto-Change BGM: Ranger 131 Sekra Range
@@ -469967,7 +472342,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[577: MAP577], (018,005), Down, No Fade
+@>Transfer Player:[577: Knacklion-Komplex], (018,005), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -470024,7 +472399,7 @@ List of Event Commands:
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
 @>Change Transparent Flag: Normal
-@>Transfer Player:[581: MAP581], (014,024), Up, No Fade
+@>Transfer Player:[581: Knacklion-Komplex], (014,024), Up, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
 @>
@@ -470081,7 +472456,7 @@ List of Event Commands:
 
 #==============================================================================
 Map ID: 579
-Map Name: MAP579
+Map Name: Knacklion-Komplex
 Tileset: 120: Höhle Dracheninsel
 Width: 41, Height: 25
 Auto-Change BGM: Ranger 131 Sekra Range
@@ -470107,7 +472482,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[578: MAP578], (009,005), Down, No Fade
+@>Transfer Player:[578: Knacklion-Komplex], (009,005), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -470164,7 +472539,7 @@ List of Event Commands:
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
 @>Change Transparent Flag: Normal
-@>Transfer Player:[586: MAP586], (013,019), Up, No Fade
+@>Transfer Player:[586: Knacklion-Komplex], (013,019), Up, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
 @>
@@ -470269,7 +472644,7 @@ List of Event Commands:
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
 @>Change Transparent Flag: Normal
-@>Transfer Player:[580: MAP580], (009,016), Up, No Fade
+@>Transfer Player:[580: Knacklion-Komplex], (009,016), Up, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
 @>
@@ -470374,7 +472749,7 @@ List of Event Commands:
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
 @>Change Transparent Flag: Normal
-@>Transfer Player:[585: MAP585], (010,015), Up, No Fade
+@>Transfer Player:[585: Knacklion-Komplex], (010,015), Up, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
 @>
@@ -470431,7 +472806,7 @@ List of Event Commands:
 
 #==============================================================================
 Map ID: 580
-Map Name: MAP580
+Map Name: Knacklion-Komplex
 Tileset: 120: Höhle Dracheninsel
 Width: 20, Height: 20
 Auto-Change BGM: Ranger 131 Sekra Range
@@ -470457,7 +472832,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[579: MAP579], (034,012), Down, No Fade
+@>Transfer Player:[579: Knacklion-Komplex], (034,012), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -470514,7 +472889,7 @@ List of Event Commands:
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
 @>Change Transparent Flag: Normal
-@>Transfer Player:[581: MAP581], (014,024), Up, No Fade
+@>Transfer Player:[581: Knacklion-Komplex], (014,024), Up, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
 @>
@@ -470571,7 +472946,7 @@ List of Event Commands:
 
 #==============================================================================
 Map ID: 581
-Map Name: MAP581
+Map Name: Knacklion-Komplex
 Tileset: 120: Höhle Dracheninsel
 Width: 34, Height: 27
 Auto-Change BGM: Ranger 131 Sekra Range
@@ -470628,7 +473003,7 @@ List of Event Commands:
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
 @>Change Transparent Flag: Normal
-@>Transfer Player:[583: MAP583], (022,032), Up, No Fade
+@>Transfer Player:[583: Knacklion-Komplex], (022,032), Up, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
 @>
@@ -470702,7 +473077,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[580: MAP580], (009,004), Down, No Fade
+@>Transfer Player:[580: Knacklion-Komplex], (009,004), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -470711,7 +473086,7 @@ List of Event Commands:
 
 #==============================================================================
 Map ID: 582
-Map Name: MAP582
+Map Name: Knacklion-Komplex
 Tileset: 120: Höhle Dracheninsel
 Width: 50, Height: 50
 Auto-Change BGM: Ranger 131 Sekra Range
@@ -470737,7 +473112,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[583: MAP583], (022,010), Down, No Fade
+@>Transfer Player:[583: Knacklion-Komplex], (022,010), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -471328,7 +473703,7 @@ Move Animation
 Trigger: Autorun
 
 List of Event Commands:
-@>Transfer Player:[582: MAP582], (023,042), Up
+@>Transfer Player:[582: Knacklion-Komplex], (023,042), Up
 @>Set Event Location: [Elisa],(024,042), Up
 @>Show Animation: [Nexus], [Exclaim bubble]
 @>Wait: 12 frame(s)
@@ -471660,7 +474035,7 @@ List of Event Commands:
 
 #==============================================================================
 Map ID: 583
-Map Name: MAP583
+Map Name: Knacklion-Komplex
 Tileset: 120: Höhle Dracheninsel
 Width: 45, Height: 38
 Auto-Change BGM: Ranger 131 Sekra Range
@@ -471686,7 +474061,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[581: MAP581], (014,008), Down, No Fade
+@>Transfer Player:[581: Knacklion-Komplex], (014,008), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -471713,7 +474088,7 @@ List of Event Commands:
 @>Change Screen Color Tone: (255,255,255,255), @20
 @>Wait: 20 frame(s)
 @>Script: Followers.remove("Elisa")
-@>Transfer Player:[582: MAP582], (023,042), Up, No Fade
+@>Transfer Player:[582: Knacklion-Komplex], (023,042), Up, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @20
 @>Wait: 20 frame(s)
 @>
@@ -471734,7 +474109,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (255,255,255,255), @6
 @>Wait: 8 frame(s)
-@>Transfer Player:[582: MAP582], (023,044), Up, No Fade
+@>Transfer Player:[582: Knacklion-Komplex], (023,044), Up, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
 @>
@@ -472897,7 +475272,7 @@ List of Event Commands:
 
 #==============================================================================
 Map ID: 585
-Map Name: MAP585
+Map Name: Knacklion-Komplex
 Tileset: 120: Höhle Dracheninsel
 Width: 20, Height: 20
 Auto-Change BGM: Ranger 131 Sekra Range
@@ -472923,7 +475298,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[579: MAP579], (009,005), Down, No Fade
+@>Transfer Player:[579: Knacklion-Komplex], (009,005), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -472932,7 +475307,7 @@ List of Event Commands:
 
 #==============================================================================
 Map ID: 586
-Map Name: MAP586
+Map Name: Knacklion-Komplex
 Tileset: 120: Höhle Dracheninsel
 Width: 30, Height: 24
 Auto-Change BGM: Ranger 131 Sekra Range
@@ -472958,7 +475333,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[579: MAP579], (015,006), Down, No Fade
+@>Transfer Player:[579: Knacklion-Komplex], (015,006), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -472984,7 +475359,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (255,255,255,255), @6
 @>Wait: 8 frame(s)
-@>Transfer Player:[587: MAP587], (010,009), Up, No Fade
+@>Transfer Player:[587: Knacklion-Komplex], (010,009), Up, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
 @>
@@ -473018,7 +475393,7 @@ List of Event Commands:
 
 #==============================================================================
 Map ID: 587
-Map Name: MAP587
+Map Name: Knacklion-Komplex
 Tileset: 120: Höhle Dracheninsel
 Width: 20, Height: 15
 Auto-Change BGM: Ranger 131 Sekra Range
@@ -473044,7 +475419,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[586: MAP586], (018,007), Down, No Fade
+@>Transfer Player:[586: Knacklion-Komplex], (018,007), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -473187,7 +475562,7 @@ List of Event Commands:
 
 #==============================================================================
 Map ID: 588
-Map Name: MAP588
+Map Name: Knacklion-Komplex
 Tileset: 120: Höhle Dracheninsel
 Width: 20, Height: 15
 Auto-Change BGM: Ranger 131 Sekra Range
@@ -473213,7 +475588,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[590: MAP590], (004,023), Right, No Fade
+@>Transfer Player:[590: Knacklion-Komplex], (004,023), Right, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -473239,7 +475614,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[576: MAP576], (013,009), Left, No Fade
+@>Transfer Player:[576: Knacklion-Komplex], (013,009), Left, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -473265,7 +475640,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
-@>Transfer Player:[589: MAP589], (009,010), Up, No Fade
+@>Transfer Player:[589: Knacklion-Komplex], (009,010), Up, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
 @>
@@ -473299,7 +475674,7 @@ List of Event Commands:
 
 #==============================================================================
 Map ID: 589
-Map Name: MAP589
+Map Name: Knacklion-Komplex
 Tileset: 120: Höhle Dracheninsel
 Width: 20, Height: 15
 Auto-Change BGM: Ranger 131 Sekra Range
@@ -473325,7 +475700,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[588: MAP588], (013,003), Down, No Fade
+@>Transfer Player:[588: Knacklion-Komplex], (013,003), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -473351,7 +475726,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[593: MAP593], (010,008), Down, No Fade
+@>Transfer Player:[593: Knacklion-Komplex], (010,008), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -473360,7 +475735,7 @@ List of Event Commands:
 
 #==============================================================================
 Map ID: 590
-Map Name: MAP590
+Map Name: Knacklion-Komplex
 Tileset: 120: Höhle Dracheninsel
 Width: 20, Height: 40
 Auto-Change BGM: Ranger 131 Sekra Range
@@ -473386,7 +475761,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[588: MAP588], (015,010), Left, No Fade
+@>Transfer Player:[588: Knacklion-Komplex], (015,010), Left, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -473439,7 +475814,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[592: MAP592], (005,004), Right, No Fade
+@>Transfer Player:[592: Knacklion-Komplex], (005,004), Right, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -473465,7 +475840,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[574: MAP574], (008,004), Down, No Fade
+@>Transfer Player:[574: Knacklion-Komplex], (008,004), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -473474,7 +475849,7 @@ List of Event Commands:
 
 #==============================================================================
 Map ID: 591
-Map Name: MAP591
+Map Name: Knacklion-Komplex
 Tileset: 120: Höhle Dracheninsel
 Width: 20, Height: 15
 Auto-Change BGM: Ranger 131 Sekra Range
@@ -473500,7 +475875,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (255,255,255,255), @6
 @>Wait: 8 frame(s)
-@>Transfer Player:[592: MAP592], (005,011), Up, No Fade
+@>Transfer Player:[592: Knacklion-Komplex], (005,011), Up, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
 @>
@@ -473561,7 +475936,7 @@ List of Event Commands:
 
 #==============================================================================
 Map ID: 592
-Map Name: MAP592
+Map Name: Knacklion-Komplex
 Tileset: 120: Höhle Dracheninsel
 Width: 20, Height: 15
 Auto-Change BGM: Ranger 131 Sekra Range
@@ -473587,7 +475962,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[590: MAP590], (008,015), Down, No Fade
+@>Transfer Player:[590: Knacklion-Komplex], (008,015), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -473613,7 +475988,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[591: MAP591], (015,003), Down, No Fade
+@>Transfer Player:[591: Knacklion-Komplex], (015,003), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -473622,7 +475997,7 @@ List of Event Commands:
 
 #==============================================================================
 Map ID: 593
-Map Name: MAP593
+Map Name: Knacklion-Komplex
 Tileset: 120: Höhle Dracheninsel
 Width: 20, Height: 15
 Auto-Change BGM: Ranger 131 Sekra Range
@@ -473648,7 +476023,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[589: MAP589], (010,005), Down, No Fade
+@>Transfer Player:[589: Knacklion-Komplex], (010,005), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -473674,7 +476049,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[594: MAP594], (016,004), Down, No Fade
+@>Transfer Player:[594: Knacklion-Komplex], (016,004), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -473683,7 +476058,7 @@ List of Event Commands:
 
 #==============================================================================
 Map ID: 594
-Map Name: MAP594
+Map Name: Knacklion-Komplex
 Tileset: 120: Höhle Dracheninsel
 Width: 22, Height: 18
 Auto-Change BGM: Ranger 131 Sekra Range
@@ -473709,7 +476084,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[593: MAP593], (007,008), Down, No Fade
+@>Transfer Player:[593: Knacklion-Komplex], (007,008), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -473735,7 +476110,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[595: MAP595], (010,002), Down, No Fade
+@>Transfer Player:[595: Knacklion-Komplex], (010,002), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -473744,7 +476119,7 @@ List of Event Commands:
 
 #==============================================================================
 Map ID: 595
-Map Name: MAP595
+Map Name: Knacklion-Komplex
 Tileset: 120: Höhle Dracheninsel
 Width: 20, Height: 30
 Auto-Change BGM: Ranger 131 Sekra Range
@@ -473770,7 +476145,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (255,255,255,255), @6
 @>Wait: 8 frame(s)
-@>Transfer Player:[594: MAP594], (010,012), Up, No Fade
+@>Transfer Player:[594: Knacklion-Komplex], (010,012), Up, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
 @>
@@ -473821,7 +476196,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[596: MAP596], (007,008), Down, No Fade
+@>Transfer Player:[596: Knacklion-Komplex], (007,008), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -473830,7 +476205,7 @@ List of Event Commands:
 
 #==============================================================================
 Map ID: 596
-Map Name: MAP596
+Map Name: Knacklion-Komplex
 Tileset: 120: Höhle Dracheninsel
 Width: 20, Height: 15
 Auto-Change BGM: Ranger 131 Sekra Range
@@ -473856,7 +476231,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (255,255,255,255), @6
 @>Wait: 8 frame(s)
-@>Transfer Player:[595: MAP595], (013,026), Up, No Fade
+@>Transfer Player:[595: Knacklion-Komplex], (013,026), Up, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
 @>
@@ -473907,7 +476282,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (255,255,255,255), @6
 @>Wait: 8 frame(s)
-@>Transfer Player:[597: MAP597], (009,015), Up, No Fade
+@>Transfer Player:[597: Knacklion-Komplex], (009,015), Up, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
 @>
@@ -473941,7 +476316,7 @@ List of Event Commands:
 
 #==============================================================================
 Map ID: 597
-Map Name: MAP597
+Map Name: Knacklion-Komplex
 Tileset: 120: Höhle Dracheninsel
 Width: 20, Height: 20
 Auto-Change BGM: Ranger 131 Sekra Range
@@ -473967,7 +476342,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[596: MAP596], (015,006), Down, No Fade
+@>Transfer Player:[596: Knacklion-Komplex], (015,006), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -473976,7 +476351,7 @@ List of Event Commands:
 
 #==============================================================================
 Map ID: 598
-Map Name: MAP598
+Map Name: Knacklion-Komplex
 Tileset: 120: Höhle Dracheninsel
 Width: 27, Height: 20
 Auto-Change BGM: Ranger 131 Sekra Range
@@ -474002,7 +476377,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[599: MAP599], (019,009), Left, No Fade
+@>Transfer Player:[599: Knacklion-Komplex], (019,009), Left, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -474028,7 +476403,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (255,255,255,255), @6
 @>Wait: 8 frame(s)
-@>Transfer Player:[600: MAP600], (014,012), Up, No Fade
+@>Transfer Player:[600: Knacklion-Komplex], (014,012), Up, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
 @>
@@ -474090,7 +476465,7 @@ List of Event Commands:
 
 #==============================================================================
 Map ID: 599
-Map Name: MAP599
+Map Name: Knacklion-Komplex
 Tileset: 120: Höhle Dracheninsel
 Width: 25, Height: 16
 Auto-Change BGM: Ranger 131 Sekra Range
@@ -474116,7 +476491,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[598: MAP598], (007,004), Right, No Fade
+@>Transfer Player:[598: Knacklion-Komplex], (007,004), Right, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -474142,7 +476517,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[600: MAP600], (004,006), Right, No Fade
+@>Transfer Player:[600: Knacklion-Komplex], (004,006), Right, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -474178,7 +476553,7 @@ List of Event Commands:
 
 #==============================================================================
 Map ID: 600
-Map Name: MAP600
+Map Name: Knacklion-Komplex
 Tileset: 120: Höhle Dracheninsel
 Width: 20, Height: 16
 Auto-Change BGM: Ranger 131 Sekra Range
@@ -474204,7 +476579,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[598: MAP598], (018,005), Down, No Fade
+@>Transfer Player:[598: Knacklion-Komplex], (018,005), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -474230,7 +476605,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 12 frame(s)
-@>Transfer Player:[599: MAP599], (012,004), Left, No Fade
+@>Transfer Player:[599: Knacklion-Komplex], (012,004), Left, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 6 frame(s)
 @>
@@ -476299,6 +478674,72 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 008
+Event Name: Mining
+(X,Y): (032,006)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
 @>
 
 #------------------------------------------------------------------------------
@@ -485655,6 +488096,72 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 004
+Event Name: Mining
+(X,Y): (010,009)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
 @>
 
 #------------------------------------------------------------------------------
@@ -496828,7 +499335,9 @@ List of Event Commands:
   :       : $player.badges[6] = true
   @>Text: \xn[Arenaleiterin Eira]Und als kleines Geschenk und 
    :    : Entschuldigung erhältst du noch das hier.
-  @>Script: pbReceiveItem(:ABOMASITE)
+  @>Script: pbReceiveItem(:ABOMASITEX)
+  @>Script: pbReceiveItem(:ABOMASITEY)
+  @>Control Variables: [0124: Anzahl Mega-Steine] += 2
   @>Control Variables: [0198] = 76
   @>Control Switches: [0010: Defeated Gym 7] = ON
   @>Control Self Switch: B =ON
@@ -502607,7 +505116,7 @@ List of Event Commands:
 
 #==============================================================================
 Map ID: 650
-Map Name: MAP650
+Map Name: Kanalisation
 Tileset: 138: Kanal
 Width: 20, Height: 15
 Auto-Change BGM: B2W2 133 Castelia Sewers
@@ -502633,7 +505142,7 @@ List of Event Commands:
 @>Play SE: 'Door enter', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
-@>Transfer Player:[434: MAP434], (053,052), Down, No Fade
+@>Transfer Player:[434: Kanalisation], (053,052), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
 @>
@@ -502659,7 +505168,7 @@ List of Event Commands:
 @>Play SE: 'Door enter', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
-@>Transfer Player:[434: MAP434], (053,052), Down, No Fade
+@>Transfer Player:[434: Kanalisation], (053,052), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
 @>
@@ -502685,7 +505194,7 @@ List of Event Commands:
 @>Play SE: 'Door enter', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
-@>Transfer Player:[434: MAP434], (054,052), Down, No Fade
+@>Transfer Player:[434: Kanalisation], (054,052), Down, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
 @>
@@ -503926,7 +506435,7 @@ List of Event Commands:
 @>Change Screen Color Tone: (255,255,255,255), @6
 @>Wait: 8 frame(s)
 @>Script: pbCaveEntrance
-@>Transfer Player:[591: MAP591], (005,011), Up, No Fade
+@>Transfer Player:[591: Knacklion-Komplex], (005,011), Up, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
 @>
@@ -503978,7 +506487,7 @@ List of Event Commands:
 @>Change Screen Color Tone: (255,255,255,255), @6
 @>Wait: 8 frame(s)
 @>Script: pbCaveEntrance
-@>Transfer Player:[576: MAP576], (012,011), Up, No Fade
+@>Transfer Player:[576: Knacklion-Komplex], (012,011), Up, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
 @>
@@ -504030,7 +506539,7 @@ List of Event Commands:
 @>Change Screen Color Tone: (255,255,255,255), @6
 @>Wait: 8 frame(s)
 @>Script: pbCaveEntrance
-@>Transfer Player:[590: MAP590], (008,025), Up, No Fade
+@>Transfer Player:[590: Knacklion-Komplex], (008,025), Up, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
 @>
@@ -504082,7 +506591,7 @@ List of Event Commands:
 @>Change Screen Color Tone: (255,255,255,255), @6
 @>Wait: 8 frame(s)
 @>Script: pbCaveEntrance
-@>Transfer Player:[599: MAP599], (004,010), Up, No Fade
+@>Transfer Player:[599: Knacklion-Komplex], (004,010), Up, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
 @>
@@ -504134,7 +506643,7 @@ List of Event Commands:
 @>Change Screen Color Tone: (255,255,255,255), @6
 @>Wait: 8 frame(s)
 @>Script: pbCaveEntrance
-@>Transfer Player:[574: MAP574], (010,013), Up, No Fade
+@>Transfer Player:[574: Knacklion-Komplex], (010,013), Up, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
 @>
@@ -504186,7 +506695,7 @@ List of Event Commands:
 @>Change Screen Color Tone: (255,255,255,255), @6
 @>Wait: 8 frame(s)
 @>Script: pbCaveEntrance
-@>Transfer Player:[575: MAP575], (009,011), Up, No Fade
+@>Transfer Player:[575: Knacklion-Komplex], (009,011), Up, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
 @>
@@ -504238,7 +506747,7 @@ List of Event Commands:
 @>Change Screen Color Tone: (255,255,255,255), @6
 @>Wait: 8 frame(s)
 @>Script: pbCaveEntrance
-@>Transfer Player:[598: MAP598], (018,016), Up, No Fade
+@>Transfer Player:[598: Knacklion-Komplex], (018,016), Up, No Fade
 @>Change Screen Color Tone: (0,0,0,0), @6
 @>Wait: 8 frame(s)
 @>
@@ -506082,7 +508591,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
-@>Transfer Player:[650: MAP650], (009,002), Down, No Fade
+@>Transfer Player:[650: Kanalisation], (009,002), Down, No Fade
 @>Set Move Route: Player
  :              : $>Change Speed: 3
  :              : $>Turn Up
@@ -506195,7 +508704,7 @@ List of Event Commands:
 @>Play SE: 'Door exit', 100, 100
 @>Change Screen Color Tone: (-255,-255,-255,0), @6
 @>Wait: 8 frame(s)
-@>Transfer Player:[650: MAP650], (009,002), Down, No Fade
+@>Transfer Player:[650: Kanalisation], (009,002), Down, No Fade
 @>Set Move Route: Player
  :              : $>Change Speed: 3
  :              : $>Turn Up
@@ -516622,6 +519131,72 @@ List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
+Event ID: 006
+Event Name: Mining
+(X,Y): (013,020)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
+@>
+
+#------------------------------------------------------------------------------
 
 #==============================================================================
 Map ID: 677
@@ -518140,6 +520715,138 @@ List of Event Commands:
 @>Text: Seine Attacken treffen dadurch immer.
 @>Text: Aber deine auch!
 @>Text: Ein fairer Deal, wenn du mich fragst.
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 058
+Event Name: Mining
+(X,Y): (005,005)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 059
+Event Name: Mining
+(X,Y): (039,033)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
 @>
 
 #------------------------------------------------------------------------------
@@ -524028,12 +526735,6 @@ List of Event Commands:
 #------------------------------------------------------------------------------
 
 #==============================================================================
-Map ID: 708
-Map Name: MAP708
-Tileset: 150: Drachenzähmerclub
-Width: 20, Height: 20
-
-#==============================================================================
 Map ID: 709
 Map Name: Drachenzähmerclub 1UG
 Tileset: 150: Drachenzähmerclub
@@ -528277,6 +530978,204 @@ List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
+Event ID: 010
+Event Name: Mining
+(X,Y): (010,037)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 011
+Event Name: Mining
+(X,Y): (052,054)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 012
+Event Name: Mining
+(X,Y): (014,015)
+
+Page #1
+Conditions
+None
+
+Graphic: Object crack wall
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Conditional Branch: Script: $bag.has?(:EXPLORERKIT)
+ @>Script: pbMiningGame
+ @>Play SE: 'PRSFX- Rock Blast', 100, 100
+ @>Script: pbSetEventTime
+ @>
+: Else
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Graphic: Object crack wall big
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier ist nichts.
+@>
+
+Page #3
+Conditions
+Switch 0023: s:cooledDown?(86400) is ON
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Autorun
+
+List of Event Commands:
+@>Control Self Switch: A =OFF
+@>Script: Script: setTempSwitchOn("A")
+@>
+
+#------------------------------------------------------------------------------
 
 #==============================================================================
 Map ID: 733
@@ -528658,7 +531557,7 @@ Width: 47, Height: 54
 
 #==============================================================================
 Map ID: 736
-Map Name: MAP736
+Map Name: Route 24
 Tileset: 154: Route 23 2
 Width: 30, Height: 30
 
@@ -528791,7 +531690,7 @@ Width: 46, Height: 78
 
 #==============================================================================
 Map ID: 739
-Map Name: MAP739
+Map Name: Route 25
 Tileset: 154: Route 23 2
 Width: 30, Height: 30
 

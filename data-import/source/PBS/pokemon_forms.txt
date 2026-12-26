@@ -508,8 +508,37 @@ RaidRanks = 3,4
 FormName = Spitzohr
 Evolutions = PIKACHU,Level,16
 #-------------------------------
+[PICHU,2]
+FormName = Alola
+Types = ELECTRIC,PSYCHIC
+BaseStats = 20,35,15,60,40,35
+Abilities = SURGESURFER
+HiddenAbilities = SURGESURFER
+Moves = 1,THUNDERSHOCK,1,TAILWHIP,4,PLAYNICE,8,SWEETKISS,10,CONFUSION,12,NUZZLE,16,NASTYPLOT,20,PSYBEAM
+TutorMoves = BODYSLAM,CALMMIND,CHARGE,CHARM,DISARMINGVOICE,DIZZYPUNCH,ELECTRICTERRAIN,ELECTROBALL,ELECTROWEB,ENCORE,ENDURE,EXPANDINGFORCE,FACADE,FLING,GRASSKNOT,HELPINGHAND,HIDDENPOWER,LIGHTSCREEN,NASTYPLOT,PLAYROUGH,PROTECT,PSYCHIC,PSYCHICNOISE,PSYCHICTERRAIN,PSYSHOCK,RAINDANCE,REFLECT,REST,REVERSAL,SKILLSWAP,SLEEPTALK,STOREDPOWER,SUBSTITUTE,SURF,SWIFT,TAKEDOWN,THUNDER,THUNDERBOLT,THUNDERPUNCH,THUNDERWAVE,TRAILBLAZE,VOLTSWITCH,VOLTTACKLE,WILDCHARGE
+Color = Brown
+Habitat = WatersEdge
+Pokedex = Die Spiralen in seinen Ohren drehen sich, wenn es sich freut. Dann schweben kleine Dinge in seiner Nähe ein Stück über dem Boden.
+Generation = 7
+Evolutions = PIKACHU,Level,17
+#-------------------------------
 [PIKACHU,1]
 FormName = Spitzohr
+Evolutions = RAICHU,Item,THUNDERSTONE
+#-------------------------------
+[PIKACHU,2]
+FormName = Alola
+Types = ELECTRIC,PSYCHIC
+BaseStats = 35,50,35,90,55,55
+Abilities = SURGESURFER
+HiddenAbilities = SURGESURFER
+Moves = 1,CONFUSION,1,NUZZLE,1,NASTYPLOT,1,CHARM,1,SWEETKISS,1,PLAYNICE,1,QUICKATTACK,1,TAILWHIP,2,THUNDERSHOCK,3,GROWL,4,THUNDERWAVE,8,DOUBLETEAM,12,ELECTROBALL,16,PSYBEAM,20,SPARK,24,AGILITY,28,PSYSHOCK,32,DISCHARGE,36,THUNDERBOLT,40,LIGHTSCREEN,44,PSYCHIC,48,THUNDER
+TutorMoves = AGILITY,ALLURINGVOICE,BODYSLAM,BRICKBREAK,CALMMIND,CHARGE,CHARGEBEAM,CHARM,DIG,DISARMINGVOICE,DRAININGKISS,EERIEIMPULSE,ELECTRICTERRAIN,ELECTROBALL,ELECTROWEB,ENCORE,ENDEAVOR,ENDURE,EXPANDINGFORCE,EXTREMESPEED,FACADE,FAKETEARS,FLING,FOCUSPUNCH,GRASSKNOT,HELPINGHAND,HIDDENPOWER,KNOCKOFF,LIGHTSCREEN,MEGAKICK,NASTYPLOT,PLAYROUGH,PROTECT,PSYCHIC,PSYCHICNOISE,PSYCHICTERRAIN,PSYSHOCK,RAINDANCE,REFLECT,REST,REVERSAL,SKILLSWAP,SLEEPTALK,STOREDPOWER,SUBSTITUTE,SURF,SWIFT,TAKEDOWN,THIEF,THUNDER,THUNDERBOLT,THUNDERPUNCH,THUNDERWAVE,TRAILBLAZE,UPPERHAND,VOLTSWITCH,VOLTTACKLE,WILDCHARGE
+Color = Brown
+Habitat = WatersEdge
+Pokedex = Es lenkt seine Blitze mit Psycho-Kräften um Ecken. Am Strand übt es oft stundenlang, auf seinem eigenen Schweif zu stehen.
+Generation = 7
+Flags = InheritFormWithEverStone
 Evolutions = RAICHU,Item,THUNDERSTONE
 #-------------------------------
 [RAICHU,1]
@@ -2031,9 +2060,107 @@ Pokedex = It learns martial arts that use punches and kicks. Every several years
 UnmegaForm = 1
 Generation = 6
 #-------------------------------
+[MUDKIP,1]
+FormName = Hoenn
+Types = WATER
+BaseStats = 50,70,50,40,50,50
+GenderRatio = FemaleOneEighth
+GrowthRate = Parabolic
+BaseExp = 62
+EVs = ATTACK,1
+CatchRate = 45
+Happiness = 50
+Abilities = TORRENT
+HiddenAbilities = DAMP
+Moves = 1,GROWL,1,TACKLE,6,WATERGUN,8,ROCKSMASH,10,ROCKTHROW,12,PROTECT,15,SUPERSONIC,18,WATERPULSE,21,ROCKSLIDE,24,TAKEDOWN,27,AMNESIA,30,SURF,33,SCREECH,36,ENDEAVOR,39,HYDROPUMP
+TutorMoves = AMNESIA,AVALANCHE,BLIZZARD,BODYSLAM,CHILLINGWATER,CURSE,DIG,DOUBLEEDGE,EARTHPOWER,ENDEAVOR,ENDURE,FACADE,HIDDENPOWER,HYDROPUMP,ICEBEAM,ICYWIND,LIQUIDATION,LOWKICK,MUDDYWATER,MUDSHOT,MUDSLAP,PROTECT,RAINDANCE,REST,ROAR,ROCKSLIDE,ROCKTOMB,SLEEPTALK,SLUDGEWAVE,SUBSTITUTE,SURF,TAKEDOWN,UPROAR,WATERFALL,WATERPLEDGE,WATERPULSE,WHIRLPOOL
+EggMoves = ANCIENTPOWER,BITE,COUNTER,CURSE,DOUBLEEDGE,MIRRORCOAT,MUDSLAP,SLUDGE,STOMP,WIDEGUARD,YAWN
+EggGroups = Monster,Water1
+HatchSteps = 5120
+Height = 0.4
+Weight = 7.6
+Color = Blue
+Shape = Quadruped
+Habitat = WatersEdge
+Category = Mud Fish
+Pokedex = On land, it can powerfully lift large boulders by planting its four feet and heaving. It sleeps by burying itself in soil at the water's edge.
+Generation = 3
+Flags = InheritFormWithEverStone
+Evolutions = MARSHTOMP,Level,16
+#-------------------------------
+[MARSHTOMP,1]
+FormName = Hoenn
+Types = WATER,GROUND
+BaseStats = 70,85,70,50,60,70
+GenderRatio = FemaleOneEighth
+GrowthRate = Parabolic
+BaseExp = 142
+EVs = ATTACK,2
+CatchRate = 45
+Happiness = 50
+Abilities = TORRENT
+HiddenAbilities = DAMP
+Moves = 0,ROCKSMASH,0,MUDSHOT,1,GROWL,1,WATERGUN,1,TACKLE,9,ROCKTHROW,12,PROTECT,15,SUPERSONIC,20,WATERPULSE,25,ROCKSLIDE,30,TAKEDOWN,35,AMNESIA,40,MUDDYWATER,45,SCREECH,50,ENDEAVOR,55,HYDROPUMP
+TutorMoves = AMNESIA,AVALANCHE,BLIZZARD,BODYSLAM,BRICKBREAK,BULLDOZE,CHILLINGWATER,CURSE,DIG,DOUBLEEDGE,EARTHPOWER,EARTHQUAKE,ENDEAVOR,ENDURE,FACADE,FLING,FOCUSPUNCH,HELPINGHAND,HIDDENPOWER,HYDROPUMP,ICEBEAM,ICEPUNCH,ICYWIND,LIQUIDATION,LOWKICK,MUDDYWATER,MUDSHOT,MUDSLAP,PROTECT,RAINDANCE,REST,ROAR,ROCKSLIDE,ROCKTOMB,SANDTOMB,SLEEPTALK,SLUDGEWAVE,STEALTHROCK,SUBSTITUTE,SURF,TAKEDOWN,UPROAR,WATERFALL,WATERPLEDGE,WATERPULSE,WHIRLPOOL
+EggGroups = Monster,Water1
+HatchSteps = 5120
+Height = 0.7
+Weight = 28.0
+Color = Blue
+Shape = BipedalTail
+Habitat = WatersEdge
+Category = Mud Fish
+Pokedex = Its toughened hind legs enable it to stand upright. Because it weakens if its skin dries out, it replenishes fluids by playing in mud.
+Generation = 3
+Flags = InheritFormWithEverStone
+Evolutions = SWAMPERT,Level,36
+#-------------------------------
 [SWAMPERT,1]
+FormName = Hoenn
+Types = WATER,GROUND
+BaseStats = 100,110,90,60,85,90
+GenderRatio = FemaleOneEighth
+GrowthRate = Parabolic
+BaseExp = 268
+EVs = ATTACK,3
+CatchRate = 45
+Happiness = 50
+Abilities = TORRENT
+HiddenAbilities = DAMP
+Moves = 0,EARTHQUAKE,0,ROCKSMASH,0,HAMMERARM,0,SURF,1,TACKLE,1,GROWL,1,WATERGUN,1,MUDSHOT,9,ROCKTHROW,12,PROTECT,15,SUPERSONIC,20,WATERPULSE,25,ROCKSLIDE,30,TAKEDOWN,35,AMNESIA,42,MUDDYWATER,49,SCREECH,56,ENDEAVOR,63,HYDROPUMP
+TutorMoves = AMNESIA,AVALANCHE,BLIZZARD,BODYPRESS,BODYSLAM,BRICKBREAK,BULKUP,BULLDOZE,CHILLINGWATER,CURSE,DIG,DOUBLEEDGE,EARTHPOWER,EARTHQUAKE,ENDEAVOR,ENDURE,FACADE,FLING,FLIPTURN,FOCUSBLAST,FOCUSPUNCH,GIGAIMPACT,HARDPRESS,HELPINGHAND,HIDDENPOWER,HIGHHORSEPOWER,HYDROCANNON,HYDROPUMP,HYPERBEAM,ICEBEAM,ICEPUNCH,ICYWIND,KNOCKOFF,LIQUIDATION,LOWKICK,MUDDYWATER,MUDSHOT,MUDSLAP,OUTRAGE,POISONJAB,POWERUPPUNCH,PROTECT,RAINDANCE,REST,ROAR,ROCKSLIDE,ROCKTOMB,SANDTOMB,SCARYFACE,SLEEPTALK,SLUDGEWAVE,SMACKDOWN,STEALTHROCK,STOMPINGTANTRUM,STONEEDGE,SUBSTITUTE,SURF,TAKEDOWN,UPROAR,WATERFALL,WATERPLEDGE,WATERPULSE,WEATHERBALL,WHIRLPOOL
+EggGroups = Monster,Water1
+HatchSteps = 5120
+Height = 1.5
+Weight = 81.9
+Color = Blue
+Shape = BipedalTail
+Habitat = WatersEdge
+Category = Mud Fish
+Pokedex = If it senses the approach of a storm and a tidal wave, it protects its seaside nest by piling up boulders. It swims as fast as a jet ski.
+Generation = 3
+Flags = InheritFormWithEverStone
+#-------------------------------
+[SWAMPERT,2]
 FormName = Mega Sumpex
-MegaStone = SWAMPERTITE
+MegaStone = SWAMPERTITEX
+Types = WATER,ROCK
+BaseStats = 95,150,145,50,70,125
+BaseExp = 318
+Abilities = ROCKYPAYLOAD
+HiddenAbilities = ROCKYPAYLOAD
+Height = 1.9
+Weight = 130.0
+Color = Brown
+Category = Mud Fish
+Pokedex = Durch die Mega-Entwicklung wird seine Haut hart wie Fels. Mit einem einzigen Schwanzhieb schleudert es Brocken, die größer sind als es selbst.
+UnmegaForm = 0
+Generation = 9
+#-------------------------------
+[SWAMPERT,3]
+FormName = Mega Sumpex
+MegaStone = SWAMPERTITEY
+Types = WATER,GROUND
 BaseStats = 100,150,110,70,95,110
 BaseExp = 318
 Abilities = SWIFTSWIM
@@ -2041,6 +2168,10 @@ HiddenAbilities = SWIFTSWIM
 Height = 1.9
 Weight = 102.0
 Generation = 6
+Color = Blue
+Category = Mud Fish
+Pokedex = If it senses the approach of a storm and a tidal wave, it protects its seaside nest by piling up boulders. It swims as fast as a jet ski.
+UnmegaForm = 1
 #-------------------------------
 [TURTWIG,1]
 FormName = Sinnoh
@@ -3191,6 +3322,119 @@ Moves = 1,DESTINYBOND,1,ALLYSWITCH,1,CONFUSION,6,ASTONISH,10,TRICK,15,LIGHTSCREE
 Height = 6.5
 Weight = 490.0
 Shape = BipedalTail
+#-------------------------------
+[LITTEN,1]
+FormName = Alola
+Types = FIRE
+BaseStats = 45,65,40,70,60,40
+GenderRatio = FemaleOneEighth
+GrowthRate = Parabolic
+BaseExp = 64
+EVs = SPEED,1
+CatchRate = 45
+Happiness = 50
+Abilities = BLAZE
+HiddenAbilities = INTIMIDATE
+Moves = 1,GROWL,1,SCRATCH,6,EMBER,8,LICK,10,ROAR,12,FURYSWIPES,15,BITE,18,DOUBLEKICK,21,FIREFANG,24,SCARYFACE,27,SWAGGER,30,FLAMETHROWER,33,THRASH,36,FLAREBLITZ
+TutorMoves = ACROBATICS,BODYSLAM,BULKUP,CRUNCH,DOUBLEEDGE,ENDEAVOR,ENDURE,FACADE,FIREBLAST,FIREFANG,FIREPLEDGE,FIRESPIN,FLAMECHARGE,FLAMETHROWER,FLAREBLITZ,HEATWAVE,HELPINGHAND,HIDDENPOWER,LEECHLIFE,NASTYPLOT,OUTRAGE,OVERHEAT,PROTECT,REST,ROAR,SCARYFACE,SHADOWCLAW,SLEEPTALK,SUBSTITUTE,SUNNYDAY,SWORDSDANCE,TAKEDOWN,TAUNT,TEMPERFLARE,TRAILBLAZE,UTURN,WILLOWISP
+EggMoves = FAKEOUT,PARTINGSHOT,POWERTRIP
+EggGroups = Field
+HatchSteps = 3840
+Height = 0.4
+Weight = 4.3
+Color = Red
+Shape = Quadruped
+Habitat = Urban
+Category = Fire Cat
+Pokedex = Its coat regrows twice a year. When the time comes, Litten sets its own body on fire and burns away the old fur.
+Generation = 7
+Flags = InheritFormWithEverStone
+Evolutions = TORRACAT,Level,17
+#-------------------------------
+[TORRACAT,1]
+FormName = Alola
+Types = FIRE
+BaseStats = 65,85,50,90,80,50
+GenderRatio = FemaleOneEighth
+GrowthRate = Parabolic
+BaseExp = 147
+EVs = SPEED,2
+CatchRate = 45
+Happiness = 50
+Abilities = BLAZE
+HiddenAbilities = INTIMIDATE
+Moves = 1,GROWL,1,EMBER,1,LICK,1,SCRATCH,9,ROAR,12,FURYSWIPES,15,BITE,20,DOUBLEKICK,25,FIREFANG,30,SCARYFACE,35,SWAGGER,40,FLAMETHROWER,45,THRASH,50,FLAREBLITZ
+TutorMoves = ACROBATICS,BODYSLAM,BULKUP,CRUNCH,DOUBLEEDGE,ENDEAVOR,ENDURE,FACADE,FIREBLAST,FIREFANG,FIREPLEDGE,FIRESPIN,FLAMECHARGE,FLAMETHROWER,FLAREBLITZ,HEATWAVE,HELPINGHAND,HIDDENPOWER,LEECHLIFE,NASTYPLOT,OUTRAGE,OVERHEAT,PROTECT,REST,ROAR,SCARYFACE,SHADOWCLAW,SLEEPTALK,SUBSTITUTE,SUNNYDAY,SWORDSDANCE,TAKEDOWN,TAUNT,TEMPERFLARE,TRAILBLAZE,UTURN,WILLOWISP
+EggGroups = Field
+HatchSteps = 3840
+Height = 0.7
+Weight = 25.0
+Color = Red
+Shape = Quadruped
+Habitat = Urban
+Category = Fire Cat
+Pokedex = It can act spoiled if it grows close to its Trainer. A powerful Pokémon, its sharp claws can leave its Trainer's whole body covered in scratches.
+Generation = 7
+Flags = InheritFormWithEverStone
+Evolutions = INCINEROAR,Level,34
+#-------------------------------
+[INCINEROAR,1]
+FormName = Alola
+Types = FIRE,DARK
+BaseStats = 95,115,90,60,80,90
+GenderRatio = FemaleOneEighth
+GrowthRate = Parabolic
+BaseExp = 265
+EVs = ATTACK,3
+CatchRate = 45
+Happiness = 50
+Abilities = BLAZE
+HiddenAbilities = INTIMIDATE
+Moves = 0,GROWL,0,THROATCHOP,0,SCRATCH,0,DARKESTLARIAT,1,EMBER,1,LICK,1,CROSSCHOP,1,BULKUP,9,ROAR,12,FURYSWIPES,15,BITE,20,DOUBLEKICK,25,FIREFANG,30,SCARYFACE,32,SWAGGER,44,FLAMETHROWER,51,THRASH,58,FLAREBLITZ
+TutorMoves = ACROBATICS,AERIALACE,BATONPASS,BLASTBURN,BODYSLAM,BRICKBREAK,BULKUP,BULLDOZE,BURNINGJEALOUSY,CLOSECOMBAT,CRUNCH,DARKPULSE,DOUBLEEDGE,DRAINPUNCH,EARTHQUAKE,ENDEAVOR,ENDURE,FACADE,FIREBLAST,FIREFANG,FIREPLEDGE,FIREPUNCH,FIRESPIN,FLAMECHARGE,FLAMETHROWER,FLAREBLITZ,FLING,FOCUSBLAST,FOCUSPUNCH,GIGAIMPACT,HEATCRASH,HEATWAVE,HELPINGHAND,HIDDENPOWER,HYPERBEAM,IRONHEAD,KNOCKOFF,LASHOUT,LEECHLIFE,LOWKICK,LOWSWEEP,NASTYPLOT,OUTRAGE,OVERHEAT,PROTECT,REST,REVERSAL,ROAR,SCARYFACE,SCORCHINGSANDS,SHADOWCLAW,SLEEPTALK,SNARL,STOMPINGTANTRUM,SUBSTITUTE,SUNNYDAY,SWORDSDANCE,TAKEDOWN,TAUNT,TEMPERFLARE,THIEF,THROATCHOP,THUNDERPUNCH,TRAILBLAZE,UTURN,WILLOWISP
+EggGroups = Field
+HatchSteps = 3840
+Height = 1.8
+Weight = 83.0
+Color = Red
+Shape = BipedalTail
+Habitat = Urban
+Category = Heel
+Pokedex = Although it's rough mannered and egotistical, it finds beating down unworthy opponents boring. It gets motivated for stronger opponents.
+Generation = 7
+Flags = InheritFormWithEverStone
+#-------------------------------
+[INCINEROAR,2]
+FormName = Mega Fuegro
+MegaStone = INCINEROARITEX
+Types = FIRE,STEEL
+BaseStats = 85,160,135,105,60,85
+BaseExp = 315
+Abilities = ADAPTABILITY
+HiddenAbilities = ADAPTABILITY
+Height = 1.9
+Weight = 210.0
+Color = Gray
+Category = Fire Cat
+Pokedex = Die Mega-Energie bringt seine Kupfermähne zum Glühen. Wo dieser Löwe seine Tatzen aufsetzt, schmilzt selbst Stahl zu glänzenden Pfützen.
+UnmegaForm = 0
+Generation = 9
+#-------------------------------
+[INCINEROAR,3]
+FormName = Mega Fuegro
+MegaStone = INCINEROARITEY
+Types = FIRE,DARK
+BaseStats = 95,155,125,60,85,110
+BaseExp = 315
+Abilities = TOUGHCLAWS
+HiddenAbilities = TOUGHCLAWS
+Height = 2.0
+Weight = 110.0
+Color = Red
+Category = Heel
+Pokedex = Aus seinem Gürtel strömt flüssige Lava. Vor jedem Kampf schlägt es seine glühenden Fäuste zusammen, um das Publikum anzuheizen.
+UnmegaForm = 1
+Generation = 9
 #-------------------------------
 [ORICORIO,1]
 FormName = Cheerleading-Stil
@@ -4459,6 +4703,119 @@ Weight = 62.0
 Color = Brown
 Category = Flame
 Pokedex = A legendary warrior said to descend from the heavens. It overwhelms foes with blazing speed and its enchanted staff.
+UnmegaForm = 1
+Generation = 9
+#-------------------------------
+[PIPLUP,1]
+FormName = Sinnoh
+Types = WATER
+BaseStats = 53,51,53,40,61,56
+GenderRatio = FemaleOneEighth
+GrowthRate = Parabolic
+BaseExp = 63
+EVs = SPECIAL_ATTACK,1
+CatchRate = 45
+Happiness = 50
+Abilities = TORRENT
+HiddenAbilities = COMPETITIVE
+Moves = 1,POUND,1,GROWL,6,WATERGUN,8,BUBBLE,11,CHARM,15,PECK,18,BUBBLEBEAM,22,SWAGGER,25,FURYATTACK,29,BRINE,32,WHIRLPOOL,36,MIST,39,DRILLPECK,43,HYDROPUMP
+TutorMoves = AERIALACE,AGILITY,BLIZZARD,BRICKBREAK,CHARM,CHILLINGWATER,DISARMINGVOICE,ENDURE,FACADE,FEATHERDANCE,FLING,FLIPTURN,GRASSKNOT,HAZE,HELPINGHAND,HIDDENPOWER,HYDROPUMP,ICEBEAM,ICESPINNER,ICYWIND,LIQUIDATION,PROTECT,PSYCHUP,RAINDANCE,REST,ROCKTOMB,SLEEPTALK,SNOWSCAPE,SUBSTITUTE,SURF,SWIFT,TRIPLEAXEL,WATERFALL,WATERPLEDGE,WATERPULSE,WEATHERBALL,WHIRLPOOL
+EggMoves = AQUARING,FEATHERDANCE,POWERTRIP,ROOST,SNORE,SUPERSONIC,YAWN
+EggGroups = Water1,Field
+HatchSteps = 5120
+Height = 0.4
+Weight = 5.2
+Color = Blue
+Shape = Bipedal
+Habitat = WatersEdge
+Category = Penguin
+Pokedex = Because it is very proud, it hates accepting food from people. Its thick down guards it from cold.
+Generation = 4
+Flags = InheritFormWithEverStone
+Evolutions = PRINPLUP,Level,16
+#-------------------------------
+[PRINPLUP,1]
+FormName = Sinnoh
+Types = WATER
+BaseStats = 64,66,68,50,81,76
+GenderRatio = FemaleOneEighth
+GrowthRate = Parabolic
+BaseExp = 142
+EVs = SPECIAL_ATTACK,2
+CatchRate = 45
+Happiness = 50
+Abilities = TORRENT
+HiddenAbilities = COMPETITIVE
+Moves = 0,METALCLAW,1,GROWL,1,WATERGUN,1,TACKLE,15,PECK,19,BUBBLEBEAM,24,SWAGGER,28,FURYATTACK,33,BRINE,37,WHIRLPOOL,42,MIST,46,DRILLPECK,50,HYDROPUMP
+TutorMoves = AERIALACE,AGILITY,BLIZZARD,BRICKBREAK,CHARM,CHILLINGWATER,DISARMINGVOICE,DOUBLEEDGE,ENDURE,FACADE,FEATHERDANCE,FLING,FLIPTURN,GRASSKNOT,HAZE,HELPINGHAND,HIDDENPOWER,HYDROPUMP,ICEBEAM,ICESPINNER,ICYWIND,LIQUIDATION,METALCLAW,POWERTRIP,PROTECT,PSYCHUP,RAINDANCE,REST,ROCKTOMB,SHADOWCLAW,SLEEPTALK,SNOWSCAPE,SUBSTITUTE,SURF,SWIFT,TAKEDOWN,TRIPLEAXEL,WATERFALL,WATERPLEDGE,WATERPULSE,WEATHERBALL,WHIRLPOOL
+EggGroups = Water1,Field
+HatchSteps = 5120
+Height = 0.8
+Weight = 23.0
+Color = Blue
+Shape = BipedalTail
+Habitat = WatersEdge
+Category = Penguin
+Pokedex = It lives alone, away from others. Apparently, every one of them believes it is the most important.
+Generation = 4
+Flags = InheritFormWithEverStone
+Evolutions = EMPOLEON,Level,36
+#-------------------------------
+[EMPOLEON,1]
+FormName = Sinnoh
+Types = WATER,STEEL
+BaseStats = 84,86,88,60,111,101
+GenderRatio = FemaleOneEighth
+GrowthRate = Parabolic
+BaseExp = 265
+EVs = SPECIAL_ATTACK,3
+CatchRate = 45
+Happiness = 50
+Abilities = TORRENT
+HiddenAbilities = COMPETITIVE
+Moves = 0,AQUAJET,1,GROWL,1,WATERGUN,1,METALCLAW,1,TACKLE,11,SWORDSDANCE,15,PECK,19,BUBBLEBEAM,24,SWAGGER,28,FURYATTACK,33,BRINE,39,WHIRLPOOL,46,MIST,52,DRILLPECK,59,HYDROPUMP,66,WAVECRASH
+TutorMoves = AERIALACE,AGILITY,AIRCUTTER,AIRSLASH,AVALANCHE,BLIZZARD,BODYSLAM,BRICKBREAK,BULLDOZE,CALMMIND,CHARM,CHILLINGWATER,DISARMINGVOICE,DOUBLEEDGE,DUALWINGBEAT,EARTHQUAKE,ENDURE,FACADE,FALSESWIPE,FEATHERDANCE,FLASHCANNON,FLING,FLIPTURN,GIGAIMPACT,GRASSKNOT,HAZE,HELPINGHAND,HIDDENPOWER,HYDROCANNON,HYDROPUMP,HYPERBEAM,ICEBEAM,ICESPINNER,ICYWIND,IRONDEFENSE,KNOCKOFF,LASHOUT,LIQUIDATION,METALCLAW,METALSOUND,MUDSLAP,POWERTRIP,PROTECT,PSYCHUP,RAINDANCE,REST,ROAR,ROCKSLIDE,ROCKTOMB,SCALD,SCARYFACE,SHADOWCLAW,SLEEPTALK,SNOWSCAPE,STEALTHROCK,STEELBEAM,SUBSTITUTE,SURF,SWIFT,SWORDSDANCE,TAKEDOWN,THROATCHOP,TRIPLEAXEL,UPROAR,VACUUMWAVE,WATERFALL,WATERPLEDGE,WATERPULSE,WEATHERBALL,WHIRLPOOL
+EggGroups = Water1,Field
+HatchSteps = 5120
+Height = 1.7
+Weight = 84.5
+Color = Blue
+Shape = BipedalTail
+Habitat = WatersEdge
+Category = Emperor
+Pokedex = The three horns that extend from its beak attest to its power. The leader has the biggest horns.
+Generation = 4
+Flags = InheritFormWithEverStone
+#-------------------------------
+[EMPOLEON,2]
+FormName = Mega Impoleon
+MegaStone = EMPOLEONITEX
+Types = WATER,DARK
+BaseStats = 84,66,95,105,157,123
+BaseExp = 315
+Abilities = DARKAURA
+HiddenAbilities = DARKAURA
+Height = 1.9
+Weight = 92.0
+Color = Blue
+Category = Emperor
+Pokedex = Seine riesigen Schwingen verdunkeln selbst das Mondlicht. Vor diesem finsteren Kaiser verneigen sich sogar die Wellen.
+UnmegaForm = 0
+Generation = 9
+#-------------------------------
+[EMPOLEON,3]
+FormName = Mega Impoleon
+MegaStone = EMPOLEONITEY
+Types = WATER,STEEL
+BaseStats = 84,96,133,50,141,126
+BaseExp = 315
+Abilities = FILTER
+HiddenAbilities = FILTER
+Height = 1.9
+Weight = 110.0
+Color = Blue
+Category = Emperor
+Pokedex = Seine Flügel sind zu gewaltigen Schilden geworden. Es stellt sich schützend vor sein Volk und weicht keinem Angriff aus.
 UnmegaForm = 1
 Generation = 9
 #-------------------------------

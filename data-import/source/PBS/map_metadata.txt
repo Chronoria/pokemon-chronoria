@@ -2,7 +2,7 @@
 #-------------------------------
 [001]   # Vorlagen
 Name = Intro
-MapPosition = 0,13,12
+MapPosition = 0,0,0
 #-------------------------------
 [002]   # Lappet Town
 Name = Lappet Town
@@ -1872,11 +1872,11 @@ MapPosition = 0,12,8
 #-------------------------------
 [277]   # Arena Test
 Name = Arena Test
-MapPosition = 0,12,8
+MapPosition = 0,0,0
 #-------------------------------
 [278]   # MAP278
 Name = MAP278
-MapPosition = 0,12,8
+MapPosition = 0,0,0
 #-------------------------------
 [279]   # Gebäude
 Name = Gebäude
@@ -1917,7 +1917,7 @@ MapPosition = 0,5,9
 #-------------------------------
 [288]   # VM-Testmap
 Name = VM-Testmap
-MapPosition = 1,10,7
+MapPosition = 0,0,0
 DiveMap = 70
 #-------------------------------
 [289]   # Moostiefen
@@ -1982,15 +1982,15 @@ MapPosition = 0,2,12
 #-------------------------------
 [295]
 Name = Azumaris
-MapPosition = 0,2,12
+MapPosition = 0,13,4
 #-------------------------------
 [296]
 Name = Azumaris
-MapPosition = 0,2,12
+MapPosition = 0,13,4
 #-------------------------------
 [297]
 Name = Azumaris
-MapPosition = 0,2,12
+MapPosition = 0,13,4
 #-------------------------------
 [298]
 Name = Azumaris
@@ -2078,6 +2078,9 @@ WildBattleBGM = Battle! (Wild Pokémon)_5
 WildVictoryBGM = Victory! (Wild Pokemon)_4
 Environment = Forest
 Flags = Levels
+#-------------------------------
+[313]   # Route 5 Gebäude
+MapPosition = 0,9,12
 #-------------------------------
 [314]   # Spiegelräume
 Name = Spiegelräume
@@ -2363,7 +2366,7 @@ SnapEdges = true
 #-------------------------------
 [366]   # Testmap
 Name = MAP366
-MapPosition = 0,11,10
+MapPosition = 0,0,0
 #-------------------------------
 [367]   # Aufzug 1
 Name = Azumaris
@@ -4031,6 +4034,36 @@ Name = Mansion
 MapPosition = 0,22,9
 SnapEdges = true
 #-------------------------------
+[574]   # MAP574
+MapPosition = 0,18,4
+#-------------------------------
+[575]   # MAP575
+MapPosition = 0,18,4
+#-------------------------------
+[576]   # MAP576
+MapPosition = 0,18,4
+#-------------------------------
+[577]   # MAP577
+MapPosition = 0,18,4
+#-------------------------------
+[578]   # MAP578
+MapPosition = 0,18,4
+#-------------------------------
+[579]   # MAP579
+MapPosition = 0,18,4
+#-------------------------------
+[580]   # MAP580
+MapPosition = 0,18,4
+#-------------------------------
+[581]   # MAP581
+MapPosition = 0,18,4
+#-------------------------------
+[582]   # MAP582
+MapPosition = 0,18,4
+#-------------------------------
+[583]   # MAP583
+MapPosition = 0,18,4
+#-------------------------------
 [584]   # Kernkammer
 Name = Kernkammer
 ShowArea = true
@@ -4039,6 +4072,54 @@ SnapEdges = true
 BattleBack = cave3
 Environment = Cave
 Flags = Levels
+#-------------------------------
+[585]   # MAP585
+MapPosition = 0,18,4
+#-------------------------------
+[586]   # MAP586
+MapPosition = 0,18,4
+#-------------------------------
+[587]   # MAP587
+MapPosition = 0,18,4
+#-------------------------------
+[588]   # MAP588
+MapPosition = 0,18,4
+#-------------------------------
+[589]   # MAP589
+MapPosition = 0,18,4
+#-------------------------------
+[590]   # MAP590
+MapPosition = 0,18,4
+#-------------------------------
+[591]   # MAP591
+MapPosition = 0,18,4
+#-------------------------------
+[592]   # MAP592
+MapPosition = 0,18,4
+#-------------------------------
+[593]   # MAP593
+MapPosition = 0,18,4
+#-------------------------------
+[594]   # MAP594
+MapPosition = 0,18,4
+#-------------------------------
+[595]   # MAP595
+MapPosition = 0,18,4
+#-------------------------------
+[596]   # MAP596
+MapPosition = 0,18,4
+#-------------------------------
+[597]   # MAP597
+MapPosition = 0,18,4
+#-------------------------------
+[598]   # MAP598
+MapPosition = 0,18,4
+#-------------------------------
+[599]   # MAP599
+MapPosition = 0,18,4
+#-------------------------------
+[600]   # MAP600
+MapPosition = 0,18,4
 #-------------------------------
 [601]   # Klartrug Arena
 Name = Morastia Arena
@@ -4079,6 +4160,9 @@ SnapEdges = true
 BattleBack = Forest_2
 Environment = Forest
 Flags = Levels,Inverse
+#-------------------------------
+[605]   # MAP605
+MapPosition = 0,0,0
 #-------------------------------
 [606]   # Tao
 Name = Tao
@@ -4252,6 +4336,7 @@ BattleBack = cave7
 [629]   # Hohlfels
 Name = Hohlfels
 ShowArea = true
+MapPosition = 0,20,7
 BattleBack = cave3
 #-------------------------------
 [630]   # Reliktstein
@@ -4285,6 +4370,18 @@ ShowArea = true
 MapPosition = 0,17,7
 SnapEdges = true
 Flags = Levels
+#-------------------------------
+[634]   # Registeel
+MapPosition = 0,0,0
+#-------------------------------
+[635]   # MAP635
+MapPosition = 0,0,0
+#-------------------------------
+[636]   # MAP636
+MapPosition = 0,0,0
+#-------------------------------
+[637]   # MAP637
+MapPosition = 0,0,0
 #-------------------------------
 [638]   # Noxburgh
 Name = Noxburgh
@@ -4387,6 +4484,9 @@ MapPosition = 0,17,4
 SnapEdges = true
 BattleBack = route20
 Flags = Levels
+#-------------------------------
+[652]   # MAP652
+MapPosition = 0,0,0
 #-------------------------------
 [653]   # Route 21
 Name = Dracheninsel 2
@@ -4520,6 +4620,19 @@ SnapEdges = true
 BattleBack = wasser
 Flags = Levels
 #-------------------------------
+[671]   # Durchgang
+MapPosition = 0,15,5
+#-------------------------------
+[672]   # Durchgang
+MapPosition = 0,15,5
+#-------------------------------
+[673]   # Noxburgh Pokécenter
+MapPosition = 0,15,5
+#-------------------------------
+[674]   # Route 22
+Outdoor = true
+MapPosition = 0,14,5
+#-------------------------------
 [675]   # Webarak-Nest
 Name = Webarak-Nest
 ShowArea = true
@@ -4555,18 +4668,21 @@ Flags = BugContest,Levels
 [679]   # MAP679
 Name = MAP679
 ShowArea = true
+MapPosition = 0,0,0
 SnapEdges = true
 Flags = Levels
 #-------------------------------
 [680]   # MAP680
 Name = MAP680
 ShowArea = true
+MapPosition = 0,0,0
 SnapEdges = true
 Flags = Levels
 #-------------------------------
 [681]   # MAP681
 Name = MAP681
 ShowArea = true
+MapPosition = 0,0,0
 SnapEdges = true
 BattleBack = cave
 Flags = Levels
@@ -4574,6 +4690,7 @@ Flags = Levels
 [682]   # MAP682
 Name = MAP682
 ShowArea = true
+MapPosition = 0,0,0
 SnapEdges = true
 BattleBack = cave
 Flags = Levels
@@ -4581,6 +4698,7 @@ Flags = Levels
 [683]   # MAP683
 Name = MAP683
 ShowArea = true
+MapPosition = 0,0,0
 SnapEdges = true
 BattleBack = cave
 Flags = Levels
@@ -4588,6 +4706,7 @@ Flags = Levels
 [684]   # MAP684
 Name = MAP684
 ShowArea = true
+MapPosition = 0,0,0
 SnapEdges = true
 BattleBack = cave
 Flags = Levels
@@ -4595,6 +4714,7 @@ Flags = Levels
 [685]   # MAP685
 Name = MAP685
 ShowArea = true
+MapPosition = 0,0,0
 SnapEdges = true
 BattleBack = draconic
 Flags = Levels
@@ -4602,6 +4722,7 @@ Flags = Levels
 [686]   # MAP686
 Name = MAP686
 ShowArea = true
+MapPosition = 0,0,0
 SnapEdges = true
 BattleBack = draconic
 Flags = Levels
@@ -4609,29 +4730,86 @@ Flags = Levels
 [687]   # MAP687
 Name = MAP687
 ShowArea = true
+MapPosition = 0,0,0
 SnapEdges = true
 BattleBack = draconic
 Flags = Levels
 #-------------------------------
 [688]   # MAP688
 Name = MAP688
+MapPosition = 0,0,0
 SnapEdges = true
 #-------------------------------
 [689]   # MAP689
 Name = MAP689
+MapPosition = 0,0,0
 SnapEdges = true
 #-------------------------------
 [690]   # MAP690
 Name = MAP690
+MapPosition = 0,0,0
 SnapEdges = true
 #-------------------------------
 [691]   # MAP691
 Name = MAP691
+MapPosition = 0,0,0
 SnapEdges = true
 #-------------------------------
 [692]   # MAP692
 Name = MAP692
+MapPosition = 0,0,0
 SnapEdges = true
+#-------------------------------
+[693]   # Eingang
+MapPosition = 0,16,4
+#-------------------------------
+[694]   # Links
+MapPosition = 0,16,4
+#-------------------------------
+[695]   # Rechts
+MapPosition = 0,16,4
+#-------------------------------
+[696]   # -1
+MapPosition = 0,0,0
+#-------------------------------
+[697]   # Rechts
+MapPosition = 0,0,0
+#-------------------------------
+[698]   # Links
+MapPosition = 0,0,0
+#-------------------------------
+[699]   # 1
+MapPosition = 0,0,0
+#-------------------------------
+[700]   # Rechts
+MapPosition = 0,0,0
+#-------------------------------
+[701]   # -2
+MapPosition = 0,0,0
+#-------------------------------
+[702]   # Oben
+MapPosition = 0,0,0
+#-------------------------------
+[703]   # Links
+MapPosition = 0,0,0
+#-------------------------------
+[704]   # Rechts
+MapPosition = 0,0,0
+#-------------------------------
+[705]   # Finale
+MapPosition = 0,0,0
+#-------------------------------
+[706]   # Felino-Spalte
+MapPosition = 0,3,15
+#-------------------------------
+[707]   # Drachenzähmerclub EG
+MapPosition = 0,0,0
+#-------------------------------
+[709]   # Drachenzähmerclub 1UG
+MapPosition = 0,0,0
+#-------------------------------
+[710]   # Drachenzähmerclub 1UG Räume
+MapPosition = 0,0,0
 #-------------------------------
 [711]   # Bienenstock
 Name = Bienenstock
@@ -4768,6 +4946,27 @@ WildBattleBGM = Battle! (Wild Pokémon)_5
 WildVictoryBGM = Victory! (Wild Pokemon)_4
 Flags = Levels
 #-------------------------------
+[726]   # Route 23
+Outdoor = true
+MapPosition = 0,13,5
+#-------------------------------
+[727]   # Route 23
+Outdoor = true
+MapPosition = 0,13,5
+#-------------------------------
+[728]   # Route 23
+Outdoor = true
+MapPosition = 0,13,5
+#-------------------------------
+[729]   # Uvidusgrotte
+MapPosition = 0,13,4
+#-------------------------------
+[730]   # Uvidusgrotte
+MapPosition = 0,13,4
+#-------------------------------
+[731]   # Uvidusgrotte
+MapPosition = 0,13,4
+#-------------------------------
 [732]   # Kernkammer
 Name = Kernkammer
 ShowArea = true
@@ -4777,3 +4976,29 @@ SnapEdges = true
 BattleBack = cave3
 Environment = Cave
 Flags = Levels
+#-------------------------------
+[733]   # Route 24
+Outdoor = true
+MapPosition = 0,13,3
+#-------------------------------
+[734]   # Route 24
+Outdoor = true
+MapPosition = 0,13,3
+#-------------------------------
+[735]   # Route 24
+Outdoor = true
+MapPosition = 0,13,2
+#-------------------------------
+[736]   # MAP736
+MapPosition = 0,13,2
+#-------------------------------
+[737]   # Route 25
+Outdoor = true
+MapPosition = 0,13,2
+#-------------------------------
+[738]   # Rouet 25
+Outdoor = true
+MapPosition = 0,13,2
+#-------------------------------
+[739]   # MAP739
+MapPosition = 0,13,2

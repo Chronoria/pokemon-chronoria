@@ -10,7 +10,6 @@
 module ChronoriaRegionalEvolutions
   # Pre-evolution => [held item, form of the evolved species]
   HELD_ITEM_FORMS = {
-    :PIKACHU   => [:TWISTEDSPOON, 2],   # Raichu (Alola), Donnerstein
     :EXEGGCUTE => [:DRAGONFANG,   1],   # Kokowei (Alola), Blattstein
     :MIMEJR    => [:NEVERMELTICE, 1],   # Pantimos (Galar), kennt Mimikry
     :DEWOTT    => [:BLACKGLASSES, 1],   # Admurai (Hisui), Lv. 36
@@ -30,7 +29,7 @@ module ChronoriaRegionalEvolutions
   HELD_ITEM_FORMS.each do |species, (item, form)|
     MultipleForms.register(species, {
       "getForm" => proc { |pkmn|
-        # Leave other forms alone (e.g. Spiky-eared Pikachu, form 1)
+        # Leave other forms alone
         next if pkmn.form_simple != 0 && pkmn.form_simple != form
         next form if pkmn.hasItem?(item)
         if HISUI_REGION_SPECIES.include?(species) && $game_map
@@ -50,3 +49,10 @@ end
 # a form rule, Quilava simply keeps its form.
 #===============================================================================
 MultipleForms.register(:QUILAVA, {})
+
+#===============================================================================
+# Pikachu: three separate lines that never mix. Pichu, Pikachu and Raichu keep
+# their form when they evolve (0 = normal, 1 = Spitzohr, 2 = Alola), so Pikachu
+# must not have any form rule.
+#===============================================================================
+MultipleForms.register(:PIKACHU, {})
