@@ -1,0 +1,50 @@
+---
+/** One related Pokémon in the "Entwicklung" section: picture, name and - for evolutions - the
+ *  condition below it. Not a single big link like the other cards, because the condition can
+ *  contain links of its own (items, other species) and links must not be nested. */
+import { pokemonById, moveById, itemById, slugify, typeNameById } from "../lib/data";
+import { formatEvolutionCondition, evolutionMethodLabel, isItemEvolutionMethod } from "../lib/evolutionMethods";
+import { natureNames } from "../lib/calc/natures";
+import { href } from "../lib/url";
+
+interface Props {
+  url: string;
+  label: string;
+  /** filename in public/sprites/ */
+  sprite?: string | null;
+  /** evolution whose condition is shown */
+  evo?: any;
+}
+const { url, label, sprite, evo } = Astro.props;
+
+const moveName = (id: string) => moveById.get(id)?.name ?? id;
+const speciesName = (id: string) => pokemonById.get(id)?.name ?? id;
+const itemName = (id: string) => itemById.get(id)?.name;
+const typeName = (id: string) => typeNameById.get(id);
+---
+
+<div class="card evo-card">
+  {sprite && (
+    <a href={url} tabindex="-1" aria-hidden="true">
+      <img class="form-sprite" src={href(`/sprites/${sprite}`)} alt="" width="96" height="96" loading="lazy" />
+    </a>
+  )}
+  <div>
+    <a class="evo-name" href={url}>{label}</a>
+    {evo && (
+      <div class="meta-note">
+        {evo.method === "HasInParty" ? (
+          <>{evolutionMethodLabel(evo.method)}: <a href={href(`/pokemon/${slugify(evo.param)}/`)}>{speciesName(evo.param)}</a></>
+        ) : isItemEvolutionMethod(evo.method) && evo.param ? (
+          <>{evolutionMethodLabel(evo.method)}: <a href={href(`/items/${slugify(evo.param)}/`)}>{itemName(evo.param) ?? evo.param}</a></>
+        ) : (
+          formatEvolutionCondition(evo.method, evo.param, itemName, moveName, typeName, speciesName)
+        )}
+        {evo.natures && <>, bei Wesen {natureNames(evo.natures)}</>}
+        {evo.heldItem && (
+          <>, trägt dabei <a href={href(`/items/${slugify(evo.heldItem)}/`)}>{itemName(evo.heldItem) ?? evo.heldItem}</a> (wird nicht verbraucht)</>
+        )}
+      </div>
+    )}
+  </div>
+</div>

@@ -1,14 +1,16 @@
 ---
 import Layout from "../../../layouts/Layout.astro";
+import SortHead from "../../../components/SortHead.astro";
 import PageHeader from "../../../components/PageHeader.astro";
 import TypeBadge from "../../../components/TypeBadge.astro";
 import StatBar from "../../../components/StatBar.astro";
-import { pokemon, pokemonById, moveById, abilityById, itemById, slugify, pokemonDexNumber, typeNameById } from "../../../lib/data";
-import { formatEvolutionCondition, evolutionMethodLabel, isItemEvolutionMethod } from "../../../lib/evolutionMethods";
+import EvolutionCard from "../../../components/EvolutionCard.astro";
+import { pokemon, pokemonById, moveById, abilityById, itemById, slugify, pokemonDexNumber } from "../../../lib/data";
 import { encounterMethodLabel, formatEncounterChance } from "../../../lib/encounterMethods";
 import { eggGroupLabel } from "../../../lib/eggGroups";
 import { wildItemRows } from "../../../lib/wildItems";
 import { href } from "../../../lib/url";
+import { accuracyLabel } from "../../../lib/moveAccuracy";
 import { wildLocationPath } from "../../../lib/locations";
 import FundortDialog from "../../../components/FundortDialog.astro";
 
@@ -30,9 +32,6 @@ function speciesName(id: string) {
 function itemName(id: string) {
   return itemById.get(id)?.name;
 }
-function typeName(id: string) {
-  return typeNameById.get(id);
-}
 /** Where an evolution leads: the regional form's page for held-item evolutions (targetForm),
  *  otherwise the species page. */
 function evolutionTargetLink(evo: any) {
@@ -42,13 +41,16 @@ function evolutionTargetLink(evo: any) {
       return {
         url: href(`/pokemon/${slugify(evo.target)}/${evo.targetForm}/`),
         label: `${speciesName(evo.target)} (${targetForm.formName?.text || `Form ${evo.targetForm}`})`,
+        sprite: targetForm.sprite,
       };
     }
   }
-  return { url: href(`/pokemon/${slugify(evo.target)}/`), label: speciesName(evo.target) };
+  // If the evolution also leads to other forms (Riffex), say which one this is
+  const baseName = evo.natures ? pokemonById.get(evo.target)?.baseFormName?.text : undefined;
+  return { url: href(`/pokemon/${slugify(evo.target)}/`), label: speciesName(evo.target) + (baseName ? ` (${baseName})` : ""), sprite: pokemonById.get(evo.target)?.sprite };
 }
 
-const megaFormsFromHere = p.forms.filter((mf: any) => mf.megaStone && mf.unmegaForm === 0);
+const megaFormsFromHere = p.forms.filter((mf: any) => mf.megaBaseForms.includes(0));
 // Some "forms" only exist to carry the species' female stats/moveset/abilities (PBS convention:
 // FormName="Female", e.g. Indeedee/Meowstic/Basculegion/Oinkologne) - these aren't a separate
 // form a player picks, every individual just is male or female, so they're shown as a toggle on
@@ -164,7 +166,7 @@ const nextPokemon = pokemon[(dexIndex + 1) % pokemon.length];
     <p>
       {p.pokedex.text || "–"}
     </p>
-    <table>
+    <div class="table-scroll"><table>
       <tr><th>Größe</th><td>{p.height} m</td></tr>
       <tr><th>Gewicht</th><td>{p.weight} kg</td></tr>
       <tr>
@@ -194,7 +196,7 @@ const nextPokemon = pokemon[(dexIndex + 1) % pokemon.length];
           <td>{p.cryptoMeter}</td>
         </tr>
       )}
-    </table>
+    </table></div>
 
     <h2>Fähigkeiten</h2>
     {genderViews.map((v) => (
@@ -206,40 +208,30 @@ const nextPokemon = pokemon[(dexIndex + 1) % pokemon.length];
 
     <h2>Entwicklung</h2>
     {p.evolvesFrom && (
-      <p>Entwickelt sich aus <a href={href(`/pokemon/${slugify(p.evolvesFrom)}/`)}>{speciesName(p.evolvesFrom)}</a>.</p>
+      <>
+        <p>Entwickelt sich aus:</p>
+        <div class="evo-list">
+          <EvolutionCard url={href(`/pokemon/${slugify(p.evolvesFrom)}/`)} label={speciesName(p.evolvesFrom)} sprite={pokemonById.get(p.evolvesFrom)?.sprite} />
+        </div>
+      </>
     )}
     {p.evolutions.length > 0 && (
-      <ul>
-        {p.evolutions.map((evo: any) => {
-          const target = evolutionTargetLink(evo);
-          return (
-            <li>
-              <a href={target.url}>{target.label}</a>
-              {" — "}
-              {evo.method === "HasInParty" ? (
-                <>{evolutionMethodLabel(evo.method)}: <a href={href(`/pokemon/${slugify(evo.param)}/`)}>{speciesName(evo.param)}</a></>
-              ) : isItemEvolutionMethod(evo.method) && evo.param ? (
-                <>{evolutionMethodLabel(evo.method)}: <a href={href(`/items/${slugify(evo.param)}/`)}>{itemName(evo.param) ?? evo.param}</a></>
-              ) : (
-                formatEvolutionCondition(evo.method, evo.param, itemName, moveName, typeName, speciesName)
-              )}
-              {evo.heldItem && (
-                <>, trägt dabei <a href={href(`/items/${slugify(evo.heldItem)}/`)}>{itemName(evo.heldItem) ?? evo.heldItem}</a> (wird nicht verbraucht)</>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+      <>
+        <p>Entwickelt sich zu:</p>
+        <div class="evo-list">
+          {p.evolutions.map((evo: any) => <EvolutionCard {...evolutionTargetLink(evo)} evo={evo} />)}
+        </div>
+      </>
     )}
     {megaFormsFromHere.length > 0 && (
-      <ul>
-        {megaFormsFromHere.map((mf: any) => (
-          <li>
-            Kann mega-entwickeln zu{" "}
-            <a href={href(`/pokemon/${slugify(p.id)}/${mf.formNumber}/`)}>{mf.formName?.text || `Form ${mf.formNumber}`}</a>
-          </li>
-        ))}
-      </ul>
+      <>
+        <p>Kann mega-entwickeln zu:</p>
+        <div class="evo-list">
+          {megaFormsFromHere.map((mf: any) => (
+            <EvolutionCard url={href(`/pokemon/${slugify(p.id)}/${mf.formNumber}/`)} label={mf.formName?.text || `Form ${mf.formNumber}`} sprite={mf.sprite} />
+          ))}
+        </div>
+      </>
     )}
     {p.evolutions.length === 0 && megaFormsFromHere.length === 0 && !p.evolvesFrom && (
       <p class="section-empty">Entwickelt sich nicht weiter.</p>
@@ -248,14 +240,14 @@ const nextPokemon = pokemon[(dexIndex + 1) % pokemon.length];
     {displayForms.length > 0 && (
       <>
         <h2>Formen</h2>
-        <table>
-          <tr><th></th><th>Form</th><th>Typ(en)</th><th>Basiswerte</th></tr>
+        <div class="table-scroll"><table>
+          <SortHead cols={["", "Form", "Typ(en)", "Basiswerte"]} />
           {displayForms.map((f: any) => (
             <tr>
               <td><a href={href(`/pokemon/${slugify(p.id)}/${f.formNumber}/`)}>{f.sprite && <img class="form-sprite" src={href(`/sprites/${f.sprite}`)} alt="" width="40" height="40" />}</a></td>
               <td><a href={href(`/pokemon/${slugify(p.id)}/${f.formNumber}/`)}>{f.formName?.text || `Form ${f.formNumber}`}</a></td>
               <td><div class="pill-list">{f.types.map((t: string) => <TypeBadge type={t} link />)}</div></td>
-              <td>
+              <td data-sort={statTotalOf(f.baseStats)}>
                 <div class="form-stat-grid">
                   <span class="form-stat"><span class="form-stat-lbl">LP</span><span class="form-stat-val">{f.baseStats.hp}</span></span>
                   <span class="form-stat"><span class="form-stat-lbl">Ang</span><span class="form-stat-val">{f.baseStats.attack}</span></span>
@@ -267,7 +259,7 @@ const nextPokemon = pokemon[(dexIndex + 1) % pokemon.length];
               </td>
             </tr>
           ))}
-        </table>
+        </table></div>
       </>
     )}
 
@@ -275,22 +267,22 @@ const nextPokemon = pokemon[(dexIndex + 1) % pokemon.length];
     {genderViews.map((v) => (
       <div data-gender={v.key}>
         {v.sortedLevelMoves.length > 0 ? (
-          <table>
-            <tr><th>Level</th><th>Attacke</th><th>Typ</th><th>AP</th><th>Stärke</th><th>Genauigkeit</th></tr>
+          <div class="table-scroll"><table>
+            <SortHead cols={["Level", "Attacke", "Typ", "AP", "Stärke", "Genauigkeit"]} sorted="Level" />
             {v.sortedLevelMoves.map((lm: any) => {
               const mv = moveById.get(lm.move);
               return (
                 <tr>
-                  <td>{lm.level === 0 ? "bei Entwicklung" : lm.level}</td>
+                  <td data-sort={lm.level}>{lm.level === 0 ? "bei Entwicklung" : lm.level}</td>
                   <td><a href={href(`/attacken/${slugify(lm.move)}/`)}>{moveName(lm.move)}</a></td>
                   <td>{mv && <TypeBadge type={mv.type} link />}</td>
-                  <td>{mv?.totalPP ?? "–"}</td>
+                  <td>{mv?.totalPP || "–"}</td>
                   <td>{mv?.power ?? "–"}</td>
-                  <td>{mv?.accuracy ?? "–"}</td>
+                  <td>{accuracyLabel(mv?.accuracy)}</td>
                 </tr>
               );
             })}
-          </table>
+          </table></div>
         ) : <p class="section-empty">Keine Level-Attacken bekannt.</p>}
       </div>
     ))}
@@ -350,8 +342,8 @@ const nextPokemon = pokemon[(dexIndex + 1) % pokemon.length];
     {genderViews.map((v) => (
       <div data-gender={v.key}>
         {Object.keys(v.locationsByPlace).length > 0 ? (
-          <table>
-            <tr><th>Ort</th><th>Methode</th><th>Level</th><th>Häufigkeit</th></tr>
+          <div class="table-scroll"><table>
+            <SortHead cols={["Ort", "Methode", "Level", "Häufigkeit"]} />
             {Object.entries(v.locationsByPlace).map(([place, refs]: [string, any]) => (
               refs.map((r: any, i: number) => (
                 <tr>
@@ -362,7 +354,7 @@ const nextPokemon = pokemon[(dexIndex + 1) % pokemon.length];
                 </tr>
               ))
             ))}
-          </table>
+          </table></div>
         ) : <p class="section-empty">Kein bekannter wilder Fundort (z.B. nur durch Entwicklung, Geschenk oder Ei erhältlich).</p>}
       </div>
     ))}

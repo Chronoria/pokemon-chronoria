@@ -4,6 +4,7 @@ import TypeBadge from "../../components/TypeBadge.astro";
 import { moves, pokemonById, slugify } from "../../lib/data";
 import { targetLabel } from "../../lib/moveTargets";
 import { href } from "../../lib/url";
+import { accuracyLabel } from "../../lib/moveAccuracy";
 
 export function getStaticPaths() {
   return moves.map((m) => ({ params: { moveId: slugify(m.id) }, props: { m } }));
@@ -29,13 +30,13 @@ const learnedByAll = [...new Set([...m.learnedByLevelUp, ...m.learnedByTutorOrEg
     <span class="badge" style="background:#888">{CATEGORY_LABEL[m.category] ?? m.category}</span>
   </div>
 
-  <table>
+  <div class="table-scroll"><table>
     <tr><th>Stärke</th><td>{m.power ?? "–"}</td></tr>
-    <tr><th>Genauigkeit</th><td>{m.accuracy ?? "–"}</td></tr>
-    <tr><th>AP</th><td>{m.totalPP ?? "–"}</td></tr>
+    <tr><th>Genauigkeit</th><td>{accuracyLabel(m.accuracy)}</td></tr>
+    <tr><th>AP</th><td>{m.totalPP || "–"}</td></tr>
     <tr><th>Ziel</th><td>{targetLabel(m.target)}</td></tr>
     <tr><th>Priorität</th><td>{m.priority}</td></tr>
-  </table>
+  </table></div>
 
   <h2>Beschreibung</h2>
   <p>{m.description.text || "–"}</p>

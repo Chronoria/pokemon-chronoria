@@ -141,6 +141,12 @@ const regionalEvolutionsCopied = copySingleFile(
   join(outDir, "Plugins", "regional_evolutions.rb")
 );
 
+// Forms sharing one Mega Evolution (e.g. Riffex) - parseSharedMegas.ts reads the FORMS table.
+const sharedMegasCopied = copySingleFile(
+  join(gameDir, "Plugins", "Chronoria Form Fixes", "[003] Shared Mega.rb"),
+  join(outDir, "Plugins", "shared_mega.rb")
+);
+
 // The 20 raid dens and their Pokémon pools only exist in plugin code - parseRaids.ts reads the
 // DENS table from a copy of the plugin script.
 const raidPoolCopied = copySingleFile(
@@ -178,6 +184,7 @@ console.log(`  Medaillen-Icons: ${medalIconCount} Dateien`);
 console.log(`  Charakter-Sprite-Namen: ${characterCount}`);
 console.log(`  Map-Event-Dump: ${eventDumpCopied ? "kopiert" : "nicht gefunden - übersprungen"}`);
 console.log(`  Regionale Entwicklungen (Plugin): ${regionalEvolutionsCopied ? "kopiert" : "nicht gefunden - übersprungen"}`);
+console.log(`  Geteilte Megas (Plugin): ${sharedMegasCopied ? "kopiert" : "nicht gefunden - übersprungen"}`);
 console.log(`  Raid-Höhlen (Plugin): ${raidPoolCopied ? "kopiert" : "nicht gefunden - übersprungen"}`);
 console.log(`  Settings (Roaming-Pokémon): ${settingsCopied ? "kopiert" : "nicht gefunden - übersprungen"}`);
 console.log(`  Karten-Screenshots: ${mapScreenshots}`);

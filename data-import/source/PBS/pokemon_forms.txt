@@ -2692,6 +2692,8 @@ Generation = 6
 [ABOMASNOW,3]
 FormName = Mega Rexblisar Y
 MegaStone = ABOMASITEY
+UnmegaForm = 2
+Types = GRASS
 BaseStats = 95,120,100,90,145,80
 BaseExp = 208
 Abilities = FLASHFIRE

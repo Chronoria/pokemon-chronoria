@@ -116,6 +116,11 @@ const currentPath = Astro.url.pathname;
     </script>
 
     <script>
+      // Sortable table headings (components/SortHead.astro), one click handler for all pages.
+      import "../lib/sortTables";
+    </script>
+
+    <script>
       // Auto-hide header: slide it up out of view when scrolling down, bring it back when
       // scrolling up (or near the top). Runs on every page via this shared layout.
       const header = document.querySelector<HTMLElement>(".site-header")!;

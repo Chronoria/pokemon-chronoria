@@ -1683,6 +1683,7 @@ Generation = 8
 [URSHIFU,3]
 FormName = Mega Wulaosu X
 MegaStone = URSHIFUITEX
+UnmegaForm = 1
 Types = FIGHTING,WATER
 BaseStats = 100,120,110,180,70,70
 BaseExp = 350

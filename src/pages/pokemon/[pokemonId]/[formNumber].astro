@@ -1,13 +1,15 @@
 ---
 import Layout from "../../../layouts/Layout.astro";
+import SortHead from "../../../components/SortHead.astro";
 import TypeBadge from "../../../components/TypeBadge.astro";
 import StatBar from "../../../components/StatBar.astro";
-import { pokemon, pokemonById, moveById, abilityById, itemById, slugify, pokemonDexNumber, typeNameById } from "../../../lib/data";
+import EvolutionCard from "../../../components/EvolutionCard.astro";
+import { pokemon, pokemonById, moveById, abilityById, itemById, slugify, pokemonDexNumber } from "../../../lib/data";
 import { encounterMethodLabel, formatEncounterChance } from "../../../lib/encounterMethods";
-import { formatEvolutionCondition, evolutionMethodLabel, isItemEvolutionMethod } from "../../../lib/evolutionMethods";
 import { eggGroupLabel } from "../../../lib/eggGroups";
 import { wildItemRows } from "../../../lib/wildItems";
 import { href } from "../../../lib/url";
+import { accuracyLabel } from "../../../lib/moveAccuracy";
 import { wildLocationPath } from "../../../lib/locations";
 import FundortDialog from "../../../components/FundortDialog.astro";
 
@@ -34,9 +36,6 @@ function speciesName(id: string) {
 function itemName(id: string) {
   return itemById.get(id)?.name;
 }
-function typeName(id: string) {
-  return typeNameById.get(id);
-}
 /** Link to a species page, or to one specific form of it if formNumber > 0 and that form
  *  exists (e.g. Onix "Kristall" form 1 evolves into Steelix "Kristall" form 1, not Steelix's
  *  base form; a Mega form's UnmegaForm may likewise point at a non-base form to revert to). */
@@ -47,10 +46,11 @@ function pokemonFormLink(speciesId: string, formNumber: number) {
       return {
         url: href(`/pokemon/${slugify(speciesId)}/${formNumber}/`),
         label: `${speciesName(speciesId)} (${targetForm.formName?.text || `Form ${formNumber}`})`,
+        sprite: targetForm.sprite,
       };
     }
   }
-  return { url: href(`/pokemon/${slugify(speciesId)}/`), label: speciesName(speciesId) };
+  return { url: href(`/pokemon/${slugify(speciesId)}/`), label: speciesName(speciesId), sprite: pokemonById.get(speciesId)?.sprite };
 }
 
 const evolvesFromLink = p.evolvesFrom ? pokemonFormLink(p.evolvesFrom, f.formNumber) : null;
@@ -61,10 +61,19 @@ const heldItemOrigin = p.evolvesFrom
       (evo: any) => evo.target === p.id && evo.targetForm === f.formNumber && evo.heldItem
     ) ?? null
   : null;
-const unmegaLink = f.megaStone ? pokemonFormLink(p.id, f.unmegaForm) : null;
+/** The form(s) this Mega belongs to, each with its picture: a plain "Riffex" link would not say
+ *  whether the Chrono or the original form is meant. Usually one, two if forms share the Mega. */
+const megaBases = f.megaBaseForms.map((n: number) => {
+  if (n > 0) return pokemonFormLink(p.id, n);
+  const hasOtherForms = p.forms.some((o: any) => o.megaBaseForms.length === 0 && !o.isFemaleForm);
+  const name = p.baseFormName?.text ?? (hasOtherForms ? "Grundform" : null);
+  return { url: href(`/pokemon/${slugify(p.id)}/`), label: name ? `${p.name} (${name})` : p.name, sprite: p.sprite };
+});
 /** Forms of this same species that Mega Evolve FROM this form (UnmegaForm points back at it) -
- *  the reverse of unmegaLink above, shown as a forward "can Mega Evolve into" relationship. */
-const megaFormsFromHere = p.forms.filter((mf: any) => mf.megaStone && mf.unmegaForm === f.formNumber);
+ *  the reverse of megaBases above, shown as a forward "can Mega Evolve into" relationship. */
+const megaFormsFromHere = p.forms.filter((mf: any) => mf.megaBaseForms.includes(f.formNumber));
+/** A Mega Evolution can't evolve further, it only inherits the base species' evolution data. */
+const evolutions = megaBases.length > 0 ? [] : f.evolutions;
 const wildItems = wildItemRows(f.wildItemCommon, f.wildItemUncommon, f.wildItemRare);
 
 const formLabel = f.formName?.text || `Form ${f.formNumber}`;
@@ -131,7 +140,7 @@ const locationsByPlace = Object.groupBy
   <p>
     {f.pokedex.text || "–"}
   </p>
-  <table>
+  <div class="table-scroll"><table>
     <tr><th>Größe</th><td>{f.height} m</td></tr>
     <tr><th>Gewicht</th><td>{f.weight} kg</td></tr>
     <tr>
@@ -149,7 +158,7 @@ const locationsByPlace = Object.groupBy
     {f.raidRanks.length > 0 && (
       <tr><th>Raid-Rang</th><td>{Math.min(...f.raidRanks)}{f.raidRanks.length > 1 ? `–${Math.max(...f.raidRanks)}` : ""} ⭐</td></tr>
     )}
-  </table>
+  </table></div>
 
   <h2>Fähigkeiten</h2>
   <div class="pill-list">
@@ -158,72 +167,63 @@ const locationsByPlace = Object.groupBy
   </div>
 
   <h2>Entwicklung</h2>
-  {unmegaLink ? (
-    <p>Dies ist die Mega-Form von <a href={unmegaLink.url}>{unmegaLink.label}</a>.</p>
-  ) : heldItemOrigin && evolvesFromLink ? (
-    <p>
-      Entwickelt sich aus <a href={evolvesFromLink.url}>{evolvesFromLink.label}</a>
-      {" — "}
-      {formatEvolutionCondition(heldItemOrigin.method, heldItemOrigin.param, itemName, moveName, typeName, speciesName)},
-      trägt dabei{" "}
-      <a href={href(`/items/${slugify(heldItemOrigin.heldItem)}/`)}>{itemName(heldItemOrigin.heldItem) ?? heldItemOrigin.heldItem}</a>{" "}
-      (wird nicht verbraucht).
-    </p>
+  {megaBases.length > 0 ? (
+    <>
+      <p>Dies ist die Mega-Form von:</p>
+      <div class="evo-list">
+        {megaBases.map((b: any) => <EvolutionCard {...b} />)}
+      </div>
+    </>
   ) : (
-    evolvesFromLink && <p>Entwickelt sich aus <a href={evolvesFromLink.url}>{evolvesFromLink.label}</a>.</p>
+    evolvesFromLink && (
+      <>
+        <p>Entwickelt sich aus:</p>
+        <div class="evo-list">
+          <EvolutionCard {...evolvesFromLink} evo={heldItemOrigin} />
+        </div>
+      </>
+    )
   )}
-  {f.evolutions.length > 0 && (
-    <ul>
-      {f.evolutions.map((evo: any) => {
-        const target = pokemonFormLink(evo.target, f.formNumber);
-        return (
-          <li>
-            <a href={target.url}>{target.label}</a>
-            {" — "}
-            {evo.method === "HasInParty" ? (
-              <>{evolutionMethodLabel(evo.method)}: <a href={href(`/pokemon/${slugify(evo.param)}/`)}>{speciesName(evo.param)}</a></>
-            ) : isItemEvolutionMethod(evo.method) && evo.param ? (
-              <>{evolutionMethodLabel(evo.method)}: <a href={href(`/items/${slugify(evo.param)}/`)}>{itemName(evo.param) ?? evo.param}</a></>
-            ) : (
-              formatEvolutionCondition(evo.method, evo.param, itemName, moveName, typeName, speciesName)
-            )}
-          </li>
-        );
-      })}
-    </ul>
+  {evolutions.length > 0 && (
+    <>
+      <p>Entwickelt sich zu:</p>
+      <div class="evo-list">
+        {evolutions.map((evo: any) => <EvolutionCard {...pokemonFormLink(evo.target, f.formNumber)} evo={evo} />)}
+      </div>
+    </>
   )}
   {megaFormsFromHere.length > 0 && (
-    <ul>
-      {megaFormsFromHere.map((mf: any) => (
-        <li>
-          Kann mega-entwickeln zu{" "}
-          <a href={href(`/pokemon/${slugify(p.id)}/${mf.formNumber}/`)}>{mf.formName?.text || `Form ${mf.formNumber}`}</a>
-        </li>
-      ))}
-    </ul>
+    <>
+      <p>Kann mega-entwickeln zu:</p>
+      <div class="evo-list">
+        {megaFormsFromHere.map((mf: any) => (
+          <EvolutionCard url={href(`/pokemon/${slugify(p.id)}/${mf.formNumber}/`)} label={mf.formName?.text || `Form ${mf.formNumber}`} sprite={mf.sprite} />
+        ))}
+      </div>
+    </>
   )}
-  {f.evolutions.length === 0 && megaFormsFromHere.length === 0 && !evolvesFromLink && !unmegaLink && (
+  {evolutions.length === 0 && megaFormsFromHere.length === 0 && !evolvesFromLink && megaBases.length === 0 && (
     <p class="section-empty">Entwickelt sich nicht weiter.</p>
   )}
 
   <h2>Attacken (durch Levelaufstieg)</h2>
   {sortedLevelMoves.length > 0 ? (
-    <table>
-      <tr><th>Level</th><th>Attacke</th><th>Typ</th><th>AP</th><th>Stärke</th><th>Genauigkeit</th></tr>
+    <div class="table-scroll"><table>
+      <SortHead cols={["Level", "Attacke", "Typ", "AP", "Stärke", "Genauigkeit"]} sorted="Level" />
       {sortedLevelMoves.map((lm: any) => {
         const mv = moveById.get(lm.move);
         return (
           <tr>
-            <td>{lm.level === 0 ? "bei Entwicklung" : lm.level}</td>
+            <td data-sort={lm.level}>{lm.level === 0 ? "bei Entwicklung" : lm.level}</td>
             <td><a href={href(`/attacken/${slugify(lm.move)}/`)}>{moveName(lm.move)}</a></td>
             <td>{mv && <TypeBadge type={mv.type} link />}</td>
-            <td>{mv?.totalPP ?? "–"}</td>
+            <td>{mv?.totalPP || "–"}</td>
             <td>{mv?.power ?? "–"}</td>
-            <td>{mv?.accuracy ?? "–"}</td>
+            <td>{accuracyLabel(mv?.accuracy)}</td>
           </tr>
         );
       })}
-    </table>
+    </table></div>
   ) : <p class="section-empty">Keine Level-Attacken bekannt.</p>}
 
   {f.tutorMoves.length > 0 && (
@@ -265,8 +265,8 @@ const locationsByPlace = Object.groupBy
 
   <h2>Fundorte (wild)</h2>
   {Object.keys(locationsByPlace).length > 0 ? (
-    <table>
-      <tr><th>Ort</th><th>Methode</th><th>Level</th><th>Häufigkeit</th></tr>
+    <div class="table-scroll"><table>
+      <SortHead cols={["Ort", "Methode", "Level", "Häufigkeit"]} />
       {Object.entries(locationsByPlace).map(([place, refs]: [string, any]) => (
         refs.map((r: any, i: number) => (
           <tr>
@@ -277,7 +277,7 @@ const locationsByPlace = Object.groupBy
           </tr>
         ))
       ))}
-    </table>
+    </table></div>
   ) : <p class="section-empty">Kein bekannter wilder Fundort für diese Form.</p>}
   <FundortDialog current={`${p.id}_${f.formNumber}`} />
 </Layout>

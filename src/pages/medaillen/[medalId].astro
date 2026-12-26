@@ -17,10 +17,10 @@ const { m } = Astro.props;
   {m.icon && <img class="species-sprite medal-sprite" src={href(`/medals/${m.icon}`)} alt="" width="128" height="128" />}
   <p>{m.description || "–"}</p>
 
-  <table>
+  <div class="table-scroll"><table>
     <tr><th>Tipp</th><td>{m.tip || "–"}</td></tr>
     <tr><th>Seltenheit</th><td>{rarityLabel(m.rarity) ?? "Normal"}</td></tr>
-  </table>
+  </table></div>
 </Layout>
 
 <style>

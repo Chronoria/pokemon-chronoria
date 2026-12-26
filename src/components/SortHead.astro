@@ -1,0 +1,25 @@
+---
+/** Header row of a list table whose columns can be sorted by clicking the heading. The sorting
+ *  itself is one delegated click handler (lib/sortTables.ts, loaded by the layout), so tables
+ *  that are inserted later (Fundort dialog) work without any setup.
+ *
+ *  A cell sorts by its text; give it data-sort="…" if that isn't the right value. */
+interface Props {
+  /** headings in column order; "" = column without heading (not sortable) */
+  cols: string[];
+  /** heading by which the rows are already sorted (ascending) when the page loads */
+  sorted?: string;
+}
+const { cols, sorted } = Astro.props;
+
+/** For these the highest value is the interesting one, so the first click sorts descending. */
+const HIGHEST_FIRST = new Set(["Stärke", "St.", "Genauigkeit", "Genau.", "AP", "Häufigkeit", "Basiswerte"]);
+---
+
+<tr class="sort-head">
+  {cols.map((label) => label === "" ? <th></th> : (
+    <th aria-sort={label === sorted ? "ascending" : undefined}>
+      <button type="button" class="sort-btn" data-first={HIGHEST_FIRST.has(label) ? "descending" : "ascending"} title={`Nach ${label} sortieren`}>{label}</button>
+    </th>
+  ))}
+</tr>

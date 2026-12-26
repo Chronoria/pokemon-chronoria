@@ -85,7 +85,7 @@ function resolveAbility(species: string, formNumber: number, abilityIndex: numbe
                     {move && <TypeBadge type={move.type} />}
                     <span class="move-row-name">{move?.name ?? m}</span>
                     <span class="move-row-stats">
-                      {move?.power ?? "–"} STR · {move?.accuracy ?? "–"}% · {move?.totalPP ?? "–"} AP
+                      {move?.power ?? "–"} STR · {move?.accuracy ? `${move.accuracy}%` : "–"} · {move?.totalPP || "–"} AP
                     </span>
                   </a>
                 );

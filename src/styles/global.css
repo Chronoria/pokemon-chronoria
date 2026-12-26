@@ -329,9 +329,12 @@ h2 {
   justify-content: center;
   align-items: flex-start;
   gap: 1rem;
+  max-width: 100%;
 }
 .sprite-pair figure {
   margin: 0;
+  /* lets the 380px picture frame shrink on narrow phones instead of widening the page */
+  max-width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -444,12 +447,35 @@ h2 {
 }
 .species-sprite-frame .species-sprite {
   margin: 0;
+  max-width: 100%;
+  object-fit: contain;
   filter: none;
 }
 
 .form-sprite {
   display: block;
   image-rendering: pixelated;
+}
+
+/* "Entwicklung" section: related Pokémon with picture (components/EvolutionCard.astro) */
+.evo-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-bottom: 1.2rem;
+}
+.evo-card {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  max-width: min(100%, 26rem);
+}
+.evo-card img {
+  max-width: none;
+}
+.evo-name {
+  font-family: var(--font-display);
+  font-weight: 700;
 }
 
 .card .card-id {
@@ -845,12 +871,14 @@ h2 {
 
 .calc-sides {
   display: grid;
-  grid-template-columns: 1fr;
+  /* minmax(0, ...): a plain 1fr never gets narrower than its content, and the long texts in the
+     select boxes made the whole page wider than a phone screen */
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
 }
 @media (min-width: 900px) {
   .calc-sides {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 .calc-panel {
@@ -919,6 +947,7 @@ h2 {
   gap: 0.6rem 0.75rem;
 }
 .calc-field {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
@@ -1062,6 +1091,12 @@ h2 {
   grid-template-columns: repeat(3, 1fr);
   gap: 0.3rem 0.6rem;
   margin-top: 0.5rem;
+}
+/* Three columns of "Sp. Angriff 120" don't fit into a phone-sized panel */
+@media (max-width: 480px) {
+  .calc-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .calc-stat {
   display: flex;
@@ -1213,6 +1248,12 @@ table {
   border-radius: var(--radius-md);
   overflow: hidden;
 }
+/* Every table sits in this wrapper: on narrow screens a wide table scrolls inside it instead of
+   making the whole page scroll sideways. */
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
 th, td {
   text-align: left;
   padding: 0.6rem 0.85rem;
@@ -1224,6 +1265,39 @@ th {
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
+}
+/* Clickable headings of sortable tables (components/SortHead.astro) */
+.sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: -0.4rem 0;
+  padding: 0.4rem 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sort-btn::after {
+  content: "↕";
+  opacity: 0.45;
+}
+.sort-btn:hover,
+.sort-btn:focus-visible,
+th[aria-sort] .sort-btn {
+  color: var(--accent-light);
+}
+th[aria-sort="ascending"] .sort-btn::after {
+  content: "▲";
+  opacity: 1;
+}
+th[aria-sort="descending"] .sort-btn::after {
+  content: "▼";
+  opacity: 1;
 }
 tr:last-child td {
   border-bottom: none;

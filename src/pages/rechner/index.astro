@@ -133,7 +133,7 @@ const sortedItems = [...itemList].sort((a, b) => a.n.localeCompare(b.n, "de"));
 
           <details class="calc-details">
             <summary>IVs, EVs und Statusstufen</summary>
-            <table class="calc-spread">
+            <div class="table-scroll"><table class="calc-spread">
               <tr><th></th><th>IV</th><th>EV</th><th>Stufe</th></tr>
               {STAT_KEYS.map((key) => (
                 <tr>
@@ -149,7 +149,7 @@ const sortedItems = [...itemList].sort((a, b) => a.n.localeCompare(b.n, "de"));
                   </td>
                 </tr>
               ))}
-            </table>
+            </table></div>
             <p class="meta-note js-ev-total"></p>
           </details>
 

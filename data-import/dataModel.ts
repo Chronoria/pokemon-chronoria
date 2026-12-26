@@ -24,6 +24,8 @@ export interface Evolution {
   targetForm?: number;
   /** item the pre-evolution must hold while evolving (not consumed) - same plugin */
   heldItem?: string;
+  /** nature ids this evolution needs (only Toxel, whose nature decides its form) */
+  natures?: string[];
 }
 
 export interface PokemonForm {
@@ -50,6 +52,9 @@ export interface PokemonForm {
   megaMove: string | null;
   /** form number this Mega Evolution reverts to after battle (0 = base species). Only meaningful when megaStone is set. */
   unmegaForm: number;
+  /** every form that can Mega Evolve into this one: unmegaForm first, then other forms sharing
+   *  the Mega (Chronoria Form Fixes plugin). Empty if this is not a Mega Evolution. */
+  megaBaseForms: number[];
   /** filename in public/sprites/, or null if no matching form sprite exists */
   sprite: string | null;
   /** filename in public/sprites/ for the "_female" gender-difference variant, or null if none exists */
@@ -73,6 +78,8 @@ export interface Pokemon {
   name: string;
   /** true if `name` is still the untranslated English species name */
   nameFallback: boolean;
+  /** name of the base form (form 0) if the PBS gives one, e.g. "Hoch-Form" for Riffex */
+  baseFormName: TranslatedText | null;
   /** filename in public/sprites/, or null if no matching sprite exists */
   sprite: string | null;
   /** filename in public/sprites/ for the "_female" gender-difference variant, or null if none exists */

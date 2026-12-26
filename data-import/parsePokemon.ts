@@ -85,6 +85,7 @@ function blockToPokemon(
     id,
     name: resolvedName.text,
     nameFallback: resolvedName.fallback,
+    baseFormName: r.FormName ? resolveText(ctx.formName, r.FormName) : null,
     sprite: sprites.get(id) ?? null,
     femaleSprite: sprites.get(`${id}_female`) ?? null,
     shinySprite: shinySprites.get(id) ?? null,
@@ -165,6 +166,7 @@ function blockToForm(
     megaStone: r.MegaStone ?? null,
     megaMove: r.MegaMove ?? null,
     unmegaForm: r.UnmegaForm !== undefined ? Number(r.UnmegaForm) : 0,
+    megaBaseForms: r.MegaStone || r.MegaMove ? [Number(r.UnmegaForm ?? 0)] : [],
     sprite: sprites.get(`${speciesId}_${formNumber}`) ?? null,
     femaleSprite: sprites.get(`${speciesId}_${formNumber}_female`) ?? null,
     shinySprite: shinySprites.get(`${speciesId}_${formNumber}`) ?? null,
@@ -281,7 +283,13 @@ export function parsePokemon(ctx: TranslationContext): Pokemon[] {
     if (SPECIES_SHOWN_WITHOUT_FORMS.has(speciesId)) continue;
     const form = blockToForm(block, ctx, sprites, shinySprites, base);
     const hasOwnFormName = (blockToRecord(block).FormName ?? "").trim() !== "";
-    if (isUnnamedDuplicate(form, base, hasOwnFormName)) continue;
+    if (isUnnamedDuplicate(form, base, hasOwnFormName)) {
+      // The dropped entry of a Mega with several base forms (female Mega Meowstic) still tells us
+      // that its base form can Mega Evolve too - keep that on the entry that is shown.
+      const shown = form.megaStone ? base.forms.find((f) => f.megaStone === form.megaStone) : undefined;
+      if (shown && base.forms.some((f) => f.formNumber === form.unmegaForm)) shown.megaBaseForms.push(form.unmegaForm);
+      continue;
+    }
     if (FORMS_WITHOUT_ART.has(`${speciesId}:${form.formNumber}`)) continue;
     base.forms.push(form);
   }

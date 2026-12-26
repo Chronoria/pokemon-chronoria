@@ -20,6 +20,8 @@ import { parseMedals } from "./parseMedals.ts";
 import { parseMapLocations } from "./parseMapLocations.ts";
 import { parseShadowPokemon } from "./parseShadowPokemon.ts";
 import { parseRegionalEvolutions } from "./parseRegionalEvolutions.ts";
+import { parseSharedMegas } from "./parseSharedMegas.ts";
+import { NATURES } from "../src/lib/calc/natures.ts";
 import { CATEGORY_IDS, isItemEvolutionMethod } from "./itemCategoryRules.ts";
 import { buildCalcData } from "./exportCalcData.ts";
 import { exportItemListXlsx } from "./exportItemList.ts";
@@ -37,6 +39,12 @@ function writeJson(name: string, data: unknown) {
   mkdirSync(OUT_DIR, { recursive: true });
   writeFileSync(join(OUT_DIR, `${name}.json`), JSON.stringify(data));
 }
+
+/** Toxel's nature decides which Riffex it becomes (core script "getFormOnCreation" rule, and
+ *  [002] Chrono Toxel.rb for the Chrono forms): these natures lead to the Tief-Form, all others
+ *  to the Hoch-Form. */
+const LOW_KEY_NATURES = ["LONELY", "BOLD", "RELAXED", "TIMID", "SERIOUS", "MODEST", "MILD", "QUIET", "BASHFUL", "CALM", "GENTLE", "CAREFUL"];
+const AMPED_NATURES = NATURES.map((n) => n.id).filter((id) => !LOW_KEY_NATURES.includes(id));
 
 async function main() {
   console.log("Lade Übersetzungen...");
@@ -85,6 +93,26 @@ async function main() {
       continue;
     }
     pre.evolutions = [...pre.evolutions, ...extra];
+  }
+
+  // Toxel -> Riffex: Hoch- or Tief-Form, depending on the nature. The Chrono forms 2/3 of Toxel
+  // keep their form number, so they only need the matching natures.
+  const toxel = pokemonById.get("TOXEL");
+  if (toxel) {
+    toxel.evolutions = toxel.evolutions.flatMap((evo) => [
+      { ...evo, natures: AMPED_NATURES },
+      { ...evo, targetForm: 1, natures: LOW_KEY_NATURES },
+    ]);
+    for (const f of toxel.forms) {
+      f.evolutions = f.evolutions.map((evo) => ({ ...evo, natures: f.formNumber === 3 ? LOW_KEY_NATURES : AMPED_NATURES }));
+    }
+  }
+
+  // Forms that share another form's Mega Evolution (Chronoria Form Fixes plugin)
+  for (const rule of parseSharedMegas()) {
+    const megas = pokemonById.get(rule.species)?.forms.filter((f) => f.megaStone && f.unmegaForm === rule.partnerForm) ?? [];
+    if (megas.length === 0) console.warn(`[Geteilte Megas] ${rule.species}: kein Mega für Form ${rule.partnerForm} gefunden`);
+    for (const mega of megas) mega.megaBaseForms.push(rule.form);
   }
 
   // evolvesFrom

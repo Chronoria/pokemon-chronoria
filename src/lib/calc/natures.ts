@@ -61,3 +61,8 @@ export function natureModifier(natureId: string, stat: StatKey): number {
   if (nature.down === stat && nature.up !== stat) return 90;
   return 100;
 }
+
+/** German names of several natures as one text, e.g. "Hart, Mutig, Froh". */
+export function natureNames(ids: string[]): string {
+  return ids.map((id) => BY_ID.get(id)?.name ?? id).join(", ");
+}

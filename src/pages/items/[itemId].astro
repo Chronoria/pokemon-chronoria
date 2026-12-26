@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import SortHead from "../../components/SortHead.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import TypeBadge from "../../components/TypeBadge.astro";
 import { items, slugify, moveById } from "../../lib/data";
@@ -30,7 +31,7 @@ const locationsByPlace = Object.groupBy
     <p>{i.description || "–"}</p>
   </PageHeader>
 
-  <table>
+  <div class="table-scroll"><table>
     {i.move && (
       <tr><th>Name</th><td>{i.name}</td></tr>
     )}
@@ -53,13 +54,13 @@ const locationsByPlace = Object.groupBy
         </td>
       </tr>
     )}
-  </table>
+  </table></div>
 
   {i.locations.length > 0 && (
     <>
       <h2>Fundorte</h2>
-      <table>
-        <tr><th>Ort</th><th>Quelle</th></tr>
+      <div class="table-scroll"><table>
+        <SortHead cols={["Ort", "Quelle"]} />
         {Object.entries(locationsByPlace).map(([place, refs]: [string, any]) => (
           refs.map((r: any, idx: number) => (
             <tr>
@@ -68,7 +69,7 @@ const locationsByPlace = Object.groupBy
             </tr>
           ))
         ))}
-      </table>
+      </table></div>
     </>
   )}
 </Layout>
