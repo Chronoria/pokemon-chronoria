@@ -6,7 +6,7 @@ import encountersData from "../data/encounters.json";
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { pokemonById, slugify } from "./data";
-import { hasEncounterShare } from "./encounterMethods";
+import { encounterMethodLabel, hasEncounterShare } from "./encounterMethods";
 
 // Map screenshots converted by data-import/syncMapScreenshots.ts: "<mapId>.webp" for a single
 // map, "name-<slug>.webp" for a place as a whole. Not every map has one yet. Read from disk at
@@ -49,11 +49,26 @@ export interface LocationTable {
   method: string;
   slots: LocationSlot[];
 }
+/** One table with a column per time of day, so a Pokémon is listed once instead of three times. */
+export interface TimeTable {
+  columns: string[];
+  rows: (LocationSlot & {
+    /** same order as columns; null = not found at that time. `levels` only if they differ from the row's */
+    cells: ({ chance: number | undefined; levels: string | null } | null)[];
+  })[];
+}
+/** What is behind one button of an area: either a time table or several small tables side by side. */
+export interface MethodGroup {
+  label: string;
+  timeTable: TimeTable | null;
+  cards: { labels: string[]; slots: LocationSlot[] }[];
+}
 export interface LocationBlock {
   mapIds: string[];
   /** screenshot paths below the site root for those of this block's maps that have one */
   images: string[];
   tables: LocationTable[];
+  groups: MethodGroup[];
 }
 export type LocationCategory = "routen" | "staedte" | "besondere";
 export interface WildLocation {
@@ -113,6 +128,66 @@ function resolveSlot(slot: Slot, total: number | null): LocationSlot {
   return { ...base, name: species.name, sprite: species.sprite, path: `/pokemon/${slugify(species.id)}/` };
 }
 
+const TIME_COLUMNS: Record<string, string> = { Morning: "Morgens", Day: "Tags", Night: "Nachts" };
+
+export function formatLevels(slot: { minLevel: number; maxLevel: number }): string {
+  return slot.minLevel === slot.maxLevel ? `${slot.minLevel}` : `${slot.minLevel}–${slot.maxLevel}`;
+}
+
+function buildTimeTable(tables: LocationTable[]): TimeTable {
+  const rows = new Map<string, TimeTable["rows"][number]>();
+  tables.forEach((table, column) => {
+    for (const slot of table.slots) {
+      let row = rows.get(slot.speciesKey);
+      if (!row) rows.set(slot.speciesKey, (row = { ...slot, cells: tables.map(() => null) }));
+      row.minLevel = Math.min(row.minLevel, slot.minLevel);
+      row.maxLevel = Math.max(row.maxLevel, slot.maxLevel);
+      const cell = row.cells[column];
+      // the same Pokémon twice in one table (different levels): the shares add up
+      if (cell) row.cells[column] = { chance: Math.round(((cell.chance ?? 0) + (slot.chance ?? 0)) * 10) / 10, levels: null };
+      else row.cells[column] = { chance: slot.chance, levels: formatLevels(slot) };
+    }
+  });
+  const list = [...rows.values()];
+  for (const row of list) for (const cell of row.cells) if (cell && cell.levels === formatLevels(row)) cell.levels = null;
+  const best = (row: TimeTable["rows"][number]) => Math.max(...row.cells.map((c) => c?.chance ?? 0));
+  list.sort((a, b) => best(b) - best(a) || a.name.localeCompare(b.name, "de"));
+  const columns = tables.map((t) => TIME_COLUMNS[t.method.match(/(Morning|Day|Night)$/)?.[1] ?? ""] ?? "Häufigkeit");
+  return { columns, rows: list };
+}
+
+/** Sorts an area's tables into a few groups. Tables with the same content (most of the special
+ *  rods) become one card carrying all their names. */
+function groupTables(tables: LocationTable[]): MethodGroup[] {
+  const groups = new Map<string, LocationTable[]>();
+  for (const table of tables) {
+    const m = table.method;
+    const key = m.endsWith("Rod") ? "Angeln"
+      : m.startsWith("Headbutt") ? "Kopfnuss"
+      : m.startsWith("Raid") ? "Raid-Höhlen"
+      : m.startsWith("Roaming") ? "Umherstreifend"
+      : encounterMethodLabel(m.replace(/^(Land|Cave|Water)(Morning|Day|Night)$/, "$1"));
+    const list = groups.get(key);
+    if (list) list.push(table);
+    else groups.set(key, [table]);
+  }
+  return [...groups].map(([label, list]) => {
+    const isTime = /^(Land|Cave|Water)(Morning|Day|Night)?$/.test(list[0].method);
+    if (isTime || (list.length === 1 && !/Rod$|^Headbutt|^Raid|^Roaming/.test(list[0].method))) {
+      return { label, timeTable: buildTimeTable(list), cards: [] };
+    }
+    const cards = new Map<string, { labels: string[]; slots: LocationSlot[] }>();
+    for (const table of list) {
+      const key = JSON.stringify(table.slots);
+      const name = encounterMethodLabel(table.method);
+      const card = cards.get(key);
+      if (!card) cards.set(key, { labels: [name], slots: table.slots });
+      else if (!card.labels.includes(name)) card.labels.push(name);
+    }
+    return { label, timeTable: null, cards: [...cards.values()] };
+  });
+}
+
 function buildLocations(): WildLocation[] {
   const byName = new Map<string, MapEncounters[]>();
   for (const map of encountersData as MapEncounters[]) {
@@ -133,13 +208,15 @@ function buildLocations(): WildLocation[] {
         existing.mapIds.push(map.mapId);
         continue;
       }
+      const tables = map.tables.map((t) => {
+        const total = hasEncounterShare(t.method) ? t.slots.reduce((sum, s) => sum + s.chance, 0) : null;
+        return { method: t.method, slots: t.slots.map((s) => resolveSlot(s, total)) };
+      });
       blocks.set(key, {
         mapIds: [map.mapId],
         images: [],
-        tables: map.tables.map((t) => {
-          const total = hasEncounterShare(t.method) ? t.slots.reduce((sum, s) => sum + s.chance, 0) : null;
-          return { method: t.method, slots: t.slots.map((s) => resolveSlot(s, total)) };
-        }),
+        tables,
+        groups: groupTables(tables),
       });
     }
     // slugify() drops umlauts, so two different names could collide - number those

@@ -95,6 +95,7 @@ export async function syncMapScreenshots(sourceDir: string, publicDir: string): 
   // second pass: find the map by size among those still without a picture
   const bySize: string[] = [];
   const asPlace: string[] = [];
+  const superseded: string[] = [];
   const unused: string[] = [];
   for (const file of stillOpen) {
     const base = file.replace(/\.png$/i, "");
@@ -110,6 +111,9 @@ export async function syncMapScreenshots(sourceDir: string, publicDir: string): 
     if (candidates.length === 1) {
       wanted.set(`${candidates[0][0]}.webp`, file);
       bySize.push(`${file} -> Karte ${candidates[0][0]}`);
+    } else if ([...placeOfMap].some(([id, place]) => slugify(place) === slugify(base) && wanted.has(`${id}.webp`))) {
+      // the place has at least one exact picture by now - the general one would never be shown
+      superseded.push(file);
     } else if ([...placeOfMap.values()].some((place) => slugify(place) === slugify(base))) {
       wanted.set(`name-${slugify(base)}.webp`, file);
       asPlace.push(candidates.length > 1 ? `${file} (${candidates.length} gleich große Karten)` : file);
@@ -138,6 +142,7 @@ export async function syncMapScreenshots(sourceDir: string, publicDir: string): 
   if (byName.length > 0) lines.push(`    über den Kartennamen zugeordnet: ${byName.join("; ")}`);
   if (bySize.length > 0) lines.push(`    über die Größe zugeordnet: ${bySize.join("; ")}`);
   if (asPlace.length > 0) lines.push(`    als Bild des ganzen Orts: ${asPlace.join("; ")}`);
+  if (superseded.length > 0) lines.push(`    durch Bilder mit Karten-ID ersetzt: ${superseded.join(", ")}`);
   if (unused.length > 0) lines.push(`    ohne passenden Fundort: ${unused.join(", ")}`);
   return lines.join("\n");
 }

@@ -10,6 +10,9 @@ const METHOD_LABELS: Record<string, string> = {
   CaveDay: "Höhle (tagsüber)",
   CaveNight: "Höhle (nachts)",
   Water: "Surfer",
+  WaterMorning: "Surfer (morgens)",
+  WaterDay: "Surfer (tagsüber)",
+  WaterNight: "Surfer (nachts)",
   RockSmash: "Zertrümmerer",
   // Names match the actual in-game fishing rod items (items.txt: OLDROD/GOODROD/SUPERROD/
   // GOLDROD/MEGAROD/POWERROD/TREASUREROD/SLEEPROD/DOUBLEROD), not a generic translation.

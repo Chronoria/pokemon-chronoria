@@ -2,14 +2,14 @@
 // One page per place with wild encounters. It works as a normal page, and the Pokémon pages load
 // its #fundort-inhalt block into a pop-up (see components/FundortDialog.astro).
 //
-// A place can consist of several parts with different encounters. Each part shows the
-// screenshots of its maps on top; a part without any screenshot yet gets a plain "Bereich N"
-// heading instead, so the parts can still be told apart.
+// To keep it short only one thing of each kind is visible at a time: one area, of that area one
+// map picture and one method. The buttons are handled by lib/fundortTabs.ts.
 import Layout from "../../layouts/Layout.astro";
 import SortHead from "../../components/SortHead.astro";
 import PageHeader from "../../components/PageHeader.astro";
-import { wildLocations } from "../../lib/locations";
-import { encounterMethodLabel, formatEncounterChance } from "../../lib/encounterMethods";
+import FundortSpecies from "../../components/FundortSpecies.astro";
+import { wildLocations, formatLevels } from "../../lib/locations";
+import { formatEncounterChance } from "../../lib/encounterMethods";
 import { href } from "../../lib/url";
 
 export function getStaticPaths() {
@@ -17,47 +17,96 @@ export function getStaticPaths() {
 }
 
 const { location } = Astro.props;
+const { blocks } = location;
+/** areas that are parts of the same map as this one - the picture is the same for all of them */
+const sharing = blocks.map((b) => blocks.filter((o) => o.mapIds.some((id) => b.mapIds.includes(id))).length);
 ---
 
 <Layout title={`Fundort: ${location.name}`}>
   <PageHeader backHref={href("/fundorte/")} backLabel="← Alle Fundorte" title={location.name} />
-  <div id="fundort-inhalt">
+  <noscript><style is:inline>.fundort-inhalt [hidden] { display: revert !important; }</style></noscript>
+  <div id="fundort-inhalt" class="fundort-inhalt">
     <p class="meta-note">
       {location.speciesCount} wilde Pokémon. Die Häufigkeit gilt jeweils innerhalb einer Methode.
     </p>
-    {location.blocks.map((block, index) => (
-      <section class="fundort-block">
-        {block.images.length > 0 ? (
-          <div class={`fundort-maps${block.images.length === 1 ? " is-single" : ""}`}>
-            {block.images.map((image) => (
-              <a href={href(image)} target="_blank" rel="noopener" title="Karte in voller Größe öffnen">
+    {blocks.length > 1 && (
+      <div class="fundort-tabs" role="group" aria-label="Bereich auswählen">
+        {blocks.map((_, b) => (
+          <button type="button" aria-pressed={b === 0 ? "true" : "false"} aria-controls={`bereich-${b + 1}`}>Bereich {b + 1}</button>
+        ))}
+      </div>
+    )}
+    {blocks.map((block, b) => (
+      <section class:list={["fundort-block", { "has-map": block.images.length > 0 }]} id={`bereich-${b + 1}`} data-panel hidden={b > 0} aria-label={blocks.length > 1 ? `Bereich ${b + 1}` : undefined}>
+        {block.images.length > 0 && (
+          <div class="fundort-map" data-map-viewer>
+            {block.images.map((image, i) => (
+              <a href={href(image)} target="_blank" rel="noopener" title="Karte in voller Größe öffnen" hidden={i > 0}>
                 <img src={href(image)} alt={`Karte: ${location.name}`} loading="lazy" />
               </a>
             ))}
+            {block.images.length > 1 && (
+              <div class="fundort-map-nav">
+                <button type="button" data-step="-1" aria-label="Vorherige Karte">‹</button>
+                <span aria-live="polite">Karte <span data-map-number>1</span> von {block.images.length}</span>
+                <button type="button" data-step="1" aria-label="Nächste Karte">›</button>
+              </div>
+            )}
+            {sharing[b] > 1 && (
+              <p class="meta-note">Diese Karte hat {sharing[b]} Bereiche mit eigenen Pokémon.</p>
+            )}
           </div>
-        ) : location.blocks.length > 1 && (
-          <h2>Bereich {index + 1}</h2>
         )}
-        {block.tables.map((table) => (
-          <>
-            <h3>{encounterMethodLabel(table.method)}</h3>
-            <div class="table-scroll"><table class="fundort-table">
-              <SortHead cols={["Pokémon", "Level", "Häufigkeit"]} />
-              {table.slots.map((slot) => (
-                <tr data-species={slot.speciesKey}>
-                  <td>
-                    <span class="fundort-species">
-                      {slot.sprite && <img src={href(`/sprites/${slot.sprite}`)} alt="" loading="lazy" width="40" height="40" />}
-                      {slot.path ? <a href={href(slot.path)}>{slot.name}</a> : slot.name}
-                    </span>
-                  </td>
-                  <td>{slot.minLevel === slot.maxLevel ? slot.minLevel : `${slot.minLevel}–${slot.maxLevel}`}</td>
-                  <td>{formatEncounterChance(slot.chance)}</td>
-                </tr>
+        <div class="fundort-methods">
+          {block.groups.length > 1 && (
+            <div class="fundort-tabs" role="group" aria-label="Methode auswählen">
+              {block.groups.map((group, g) => (
+                <button type="button" aria-pressed={g === 0 ? "true" : "false"} aria-controls={`bereich-${b + 1}-${g + 1}`}>{group.label}</button>
               ))}
-            </table></div>
-          </>
-        ))}
+            </div>
+          )}
+          {block.groups.map((group, g) => (
+            <div id={`bereich-${b + 1}-${g + 1}`} data-panel hidden={g > 0}>
+              {block.groups.length === 1 && <h3>{group.label}</h3>}
+              {group.timeTable && (
+                <div class="table-scroll"><table class="fundort-table">
+                  <SortHead cols={["Pokémon", "Level", ...group.timeTable.columns]} />
+                  {group.timeTable.rows.map((row) => (
+                    <tr data-species={row.speciesKey}>
+                      <td><FundortSpecies slot={row} /></td>
+                      <td>{formatLevels(row)}</td>
+                      {row.cells.map((cell) => (
+                        <td data-sort={cell ? formatEncounterChance(cell.chance) : "–"}>
+                          {cell ? formatEncounterChance(cell.chance) : "–"}
+                          {cell?.levels && <span class="fundort-levels">Lv. {cell.levels}</span>}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </table></div>
+              )}
+              {group.cards.length > 0 && (
+                <div class="fundort-cards">
+                  {group.cards.map((card) => (
+                    <div>
+                      <h3>{card.labels.join(", ")}</h3>
+                      <div class="table-scroll"><table class="fundort-table">
+                        <SortHead cols={["Pokémon", "Level", "Häufigkeit"]} />
+                        {card.slots.map((slot) => (
+                          <tr data-species={slot.speciesKey}>
+                            <td><FundortSpecies slot={slot} /></td>
+                            <td>{formatLevels(slot)}</td>
+                            <td>{formatEncounterChance(slot.chance)}</td>
+                          </tr>
+                        ))}
+                      </table></div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
       </section>
     ))}
   </div>

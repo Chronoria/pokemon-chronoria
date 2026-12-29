@@ -1,0 +1,15 @@
+---
+// Picture and name of a Pokémon in the tables of the /fundorte/ pages.
+import type { LocationSlot } from "../lib/locations";
+import { href } from "../lib/url";
+
+interface Props {
+  slot: LocationSlot;
+}
+const { slot } = Astro.props;
+---
+
+<span class="fundort-species">
+  {slot.sprite && <img src={href(`/sprites/${slot.sprite}`)} alt="" loading="lazy" width="40" height="40" />}
+  {slot.path ? <a href={href(slot.path)}>{slot.name}</a> : slot.name}
+</span>

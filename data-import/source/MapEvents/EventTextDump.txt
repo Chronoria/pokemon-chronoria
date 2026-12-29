@@ -73890,6 +73890,7 @@ Map ID: 111
 Map Name: Mistral
 Tileset: 025: Erste Stadt Drinnen
 Width: 35, Height: 30
+Auto-Change BGM: SwSh 014 Wedgehurst
 
 #------------------------------------------------------------------------------
 Event ID: 001
@@ -92692,7 +92693,7 @@ Page #1
 Conditions
 None
 
-Graphic: 595
+Graphic: CLEFAIRY
 
 Autonomous Movement
 Type: Fixed
@@ -137321,7 +137322,7 @@ Page #1
 Conditions
 None
 
-Graphic: trainer_TUBER2_F
+Graphic: SWIMMER_KIND2_QUELLE
 
 Autonomous Movement
 Type: Random
@@ -137367,7 +137368,7 @@ Page #1
 Conditions
 None
 
-Graphic: POKEFAN_M4
+Graphic: POKEFAN_M4 - Kopie
 
 Autonomous Movement
 Type: Fixed
@@ -167261,6 +167262,7 @@ Map ID: 200
 Map Name: Turm der Wiederkehr
 Tileset: 155: Turm der Wiederkehr
 Width: 35, Height: 45
+Auto-Change BGM: B2W2 137 Unity Tower
 
 #------------------------------------------------------------------------------
 Event ID: 001
@@ -167789,6 +167791,7 @@ Map ID: 201
 Map Name: Turm der Wiederkehr
 Tileset: 155: Turm der Wiederkehr
 Width: 35, Height: 35
+Auto-Change BGM: B2W2 137 Unity Tower
 
 #------------------------------------------------------------------------------
 Event ID: 001
@@ -168161,6 +168164,7 @@ Map ID: 202
 Map Name: Turm der Wiederkehr
 Tileset: 155: Turm der Wiederkehr
 Width: 35, Height: 35
+Auto-Change BGM: B2W2 137 Unity Tower
 
 #------------------------------------------------------------------------------
 Event ID: 001
@@ -168541,6 +168545,7 @@ Map ID: 203
 Map Name: Turm der Wiederkehr
 Tileset: 155: Turm der Wiederkehr
 Width: 35, Height: 35
+Auto-Change BGM: B2W2 137 Unity Tower
 
 #------------------------------------------------------------------------------
 Event ID: 001
@@ -177286,6 +177291,7 @@ Map ID: 210
 Map Name: Turm der Wiederkehr
 Tileset: 155: Turm der Wiederkehr
 Width: 35, Height: 35
+Auto-Change BGM: B2W2 137 Unity Tower
 
 #------------------------------------------------------------------------------
 Event ID: 001
@@ -190406,7 +190412,7 @@ Page #1
 Conditions
 None
 
-Graphic: PSYCHIC
+Graphic: PSYCHIC_F
 
 Autonomous Movement
 Type: Fixed
@@ -222931,6 +222937,7 @@ Map ID: 276
 Map Name: Route 22
 Tileset: 137: Wasserroute
 Width: 98, Height: 40
+Auto-Change BGM: SwSh 074 Route 6
 
 #------------------------------------------------------------------------------
 Event ID: 001
@@ -239556,6 +239563,7 @@ Map ID: 294
 Map Name: Schiff
 Tileset: 111: Baumhausen
 Width: 90, Height: 15
+Auto-Change BGM: ORAS 089 Abandoned Ship
 
 #------------------------------------------------------------------------------
 Event ID: 001
@@ -240137,6 +240145,7 @@ Map ID: 295
 Map Name: Uvidusgrotte
 Tileset: 084: Terrakium
 Width: 50, Height: 50
+Auto-Change BGM: 1-17 - Battle! (Wild Pokémon - Inlet Grotto)
 
 #------------------------------------------------------------------------------
 Event ID: 001
@@ -240392,6 +240401,7 @@ Map ID: 296
 Map Name: Uvidusgrotte
 Tileset: 084: Terrakium
 Width: 40, Height: 40
+Auto-Change BGM: 1-17 - Battle! (Wild Pokémon - Inlet Grotto)
 
 #------------------------------------------------------------------------------
 Event ID: 001
@@ -240630,6 +240640,7 @@ Map ID: 297
 Map Name: Uvidusgrotte
 Tileset: 084: Terrakium
 Width: 30, Height: 20
+Auto-Change BGM: 1-17 - Battle! (Wild Pokémon - Inlet Grotto)
 
 #------------------------------------------------------------------------------
 Event ID: 001
@@ -418244,12 +418255,14 @@ List of Event Commands:
 
 #------------------------------------------------------------------------------
 Event ID: 002
-Event Name: EV002
-(X,Y): (009,015)
+Event Name: Mart
+(X,Y): (010,015)
 
 Page #1
 Conditions
 None
+
+Graphic: NPCClerk
 
 Autonomous Movement
 Type: Fixed
@@ -418260,6 +418273,85 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
+@>Conditional Branch: Script: $player.badge_count >= 8
+ @>Script: pbPokemonMart([
+ :       :   :POKEBALL, :GREATBALL, :ULTRABALL,
+ :       :   :POTION, :SUPERPOTION,
+ :       :   :HYPERPOTION, :MAXPOTION,
+ :       :   :FULLRESTORE, :REVIVE,
+ :       :   :ANTIDOTE, :PARALYZEHEAL,
+ :       :   :AWAKENING, :BURNHEAL, :ICEHEAL,
+ :       :   :FULLHEAL,
+ :       :   :REPEL, :SUPERREPEL, :MAXREPEL,
+ :       :   :ESCAPEROPE
+ :       : ])
+ @>Exit Event Processing
+ @>
+: Branch End
+@>Conditional Branch: Script: $player.badge_count >= 7
+ @>Script: pbPokemonMart([
+ :       :   :POKEBALL, :GREATBALL, :ULTRABALL,
+ :       :   :POTION, :SUPERPOTION,
+ :       :   :HYPERPOTION, :MAXPOTION,
+ :       :   :REVIVE,
+ :       :   :ANTIDOTE, :PARALYZEHEAL,
+ :       :   :AWAKENING, :BURNHEAL, :ICEHEAL,
+ :       :   :FULLHEAL,
+ :       :   :REPEL, :SUPERREPEL, :MAXREPEL,
+ :       :   :ESCAPEROPE
+ :       : ])
+ @>Exit Event Processing
+ @>
+: Branch End
+@>Conditional Branch: Script: $player.badge_count >= 4
+ @>Script: pbPokemonMart([
+ :       :   :POKEBALL, :GREATBALL, :ULTRABALL,
+ :       :   :POTION, :SUPERPOTION,
+ :       :   :HYPERPOTION,
+ :       :   :REVIVE,
+ :       :   :ANTIDOTE, :PARALYZEHEAL,
+ :       :   :AWAKENING, :BURNHEAL, :ICEHEAL,
+ :       :   :FULLHEAL,
+ :       :   :REPEL, :SUPERREPEL, :MAXREPEL,
+ :       :   :ESCAPEROPE
+ :       : ])
+ @>Exit Event Processing
+ @>
+: Branch End
+@>Conditional Branch: Script: $player.badge_count >= 3
+ @>Script: pbPokemonMart([
+ :       :   :POKEBALL, :GREATBALL,
+ :       :   :POTION, :SUPERPOTION,
+ :       :   :HYPERPOTION,
+ :       :   :REVIVE,
+ :       :   :ANTIDOTE, :PARALYZEHEAL,
+ :       :   :AWAKENING, :BURNHEAL, :ICEHEAL,
+ :       :   :REPEL, :SUPERREPEL,
+ :       :   :ESCAPEROPE
+ :       : ])
+ @>Exit Event Processing
+ @>
+: Branch End
+@>Conditional Branch: Script: $player.badge_count >= 1
+ @>Script: pbPokemonMart([
+ :       :   :POKEBALL, :GREATBALL,
+ :       :   :POTION, :SUPERPOTION,
+ :       :   :ANTIDOTE, :PARALYZEHEAL,
+ :       :   :AWAKENING, :BURNHEAL, :ICEHEAL,
+ :       :   :REPEL,
+ :       :   :ESCAPEROPE
+ :       : ])
+ @>Exit Event Processing
+ @>
+: Branch End
+@>Script: pbPokemonMart([
+:       :   :POKEBALL,
+:       :   :POTION,
+:       :   :ANTIDOTE,
+:       :   :PARALYZEHEAL,
+:       :   :AWAKENING,
+:       :   :ESCAPEROPE
+:       : ])
 @>
 
 #------------------------------------------------------------------------------
@@ -470154,7 +470246,7 @@ Page #1
 Conditions
 None
 
-Graphic: PSYCHIC
+Graphic: PSYCHIC_F
 
 Autonomous Movement
 Type: Fixed
@@ -470178,7 +470270,7 @@ Page #2
 Conditions
 Variable 0098: Geisterclub Mitglied is 4 or above
 
-Graphic: PSYCHIC
+Graphic: PSYCHIC_F
 
 Autonomous Movement
 Type: Fixed
@@ -470218,7 +470310,7 @@ Page #3
 Conditions
 Self Switch A is ON
 
-Graphic: PSYCHIC
+Graphic: PSYCHIC_F
 
 Autonomous Movement
 Type: Fixed
@@ -470265,7 +470357,7 @@ Page #4
 Conditions
 Self Switch B is ON
 
-Graphic: PSYCHIC
+Graphic: PSYCHIC_F
 
 Autonomous Movement
 Type: Fixed
@@ -471341,7 +471433,7 @@ Page #1
 Conditions
 None
 
-Graphic: PSYCHIC
+Graphic: PSYCHIC_F
 
 Autonomous Movement
 Type: Fixed
@@ -471364,7 +471456,7 @@ Page #2
 Conditions
 Variable 0098: Geisterclub Mitglied is 4 or above
 
-Graphic: PSYCHIC
+Graphic: PSYCHIC_F
 
 Autonomous Movement
 Type: Fixed
@@ -471403,7 +471495,7 @@ Page #3
 Conditions
 Self Switch A is ON
 
-Graphic: PSYCHIC
+Graphic: PSYCHIC_F
 
 Autonomous Movement
 Type: Fixed
@@ -471466,7 +471558,7 @@ Page #4
 Conditions
 Self Switch B is ON
 
-Graphic: PSYCHIC
+Graphic: PSYCHIC_F
 
 Autonomous Movement
 Type: Fixed
@@ -479043,7 +479135,7 @@ Page #1
 Conditions
 None
 
-Graphic: PSYCHIC_M3
+Graphic: trainer_PSYCHIC_M3
 
 Autonomous Movement
 Type: Fixed
@@ -479071,7 +479163,7 @@ Page #2
 Conditions
 Self Switch A is ON
 
-Graphic: PSYCHIC_M3
+Graphic: trainer_PSYCHIC_M3
 
 Autonomous Movement
 Type: Fixed
@@ -486291,6 +486383,7 @@ Map ID: 621
 Map Name: Schule
 Tileset: 127: Schule
 Width: 20, Height: 15
+Auto-Change BGM: ORAS 028 Trainer_s School
 
 #------------------------------------------------------------------------------
 Event ID: 001
@@ -488481,7 +488574,7 @@ Page #1
 Conditions
 None
 
-Graphic: PSYCHIC
+Graphic: SCIENTIST_M4
 
 Autonomous Movement
 Type: Fixed
@@ -490716,6 +490809,24 @@ Speed: 3: Slow
 Freq: 3: Low
 Options Enabled
 Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Die Tür ist verschlossen.
+@>
+
+Page #2
+Conditions
+Switch 0434: Nexus Kampf Ende is ON
+
+Graphic: Tür Labor Team 0
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
 Trigger: Player Touch
 
 List of Event Commands:
@@ -490754,7 +490865,7 @@ List of Event Commands:
 @>Wait: 8 frame(s)
 @>
 
-Page #2
+Page #3
 Conditions
 Switch 0022: s:tsOff?("A") is ON
 
@@ -497215,6 +497326,60 @@ Tileset: 135: Schloss
 Width: 30, Height: 22
 Auto-Change BGM: DPPT 061 Veilstone City (Night)
 
+#------------------------------------------------------------------------------
+Event ID: 001
+Event Name: Tür
+(X,Y): (020,011)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Player Touch
+
+List of Event Commands:
+@>Play SE: 'Door exit', 100, 100
+@>Change Screen Color Tone: (-255,-255,-255,0), @6
+@>Wait: 8 frame(s)
+@>Transfer Player:[638: Noxburgh], (004,017), Right, No Fade
+@>Change Screen Color Tone: (0,0,0,0), @6
+@>Wait: 8 frame(s)
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 002
+Event Name: Tür
+(X,Y): (020,012)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Player Touch
+
+List of Event Commands:
+@>Play SE: 'Door exit', 100, 100
+@>Change Screen Color Tone: (-255,-255,-255,0), @6
+@>Wait: 8 frame(s)
+@>Transfer Player:[638: Noxburgh], (004,018), Right, No Fade
+@>Change Screen Color Tone: (0,0,0,0), @6
+@>Wait: 8 frame(s)
+@>
+
+#------------------------------------------------------------------------------
+
 #==============================================================================
 Map ID: 641
 Map Name: Noxburgh
@@ -498164,7 +498329,7 @@ List of Event Commands:
  :    : Drachen zäh und ziemlich schlecht gelaunt.
 @>Text: \xn[Drachenzähmer Ragnar]Diese Laune bekommst 
  :    : du jetzt zu spüren.
-@>Conditional Branch: Script: TrainerBattle.start(:DRAGONTAMER, "Ragnar")
+@>Conditional Branch: Script: TrainerBattle.start(:DRAGONTAMER2, "Ragnar")
  @>Control Self Switch: A =ON
  @>
 : Branch End
@@ -498240,7 +498405,7 @@ List of Event Commands:
  :    : meistern, ist eine Kunst für sich.
 @>Text: \xn[Ass-Trainer Sven]Zeig mir, ob du beides 
  :    : durchschaust.
-@>Conditional Branch: Script: TrainerBattle.start(:DRAGONTAMER, "Ragnar")
+@>Conditional Branch: Script: TrainerBattle.start(:ACETRAINER_M, "Sven")
  @>Control Self Switch: A =ON
  @>
 : Branch End
@@ -498419,12 +498584,12 @@ List of Event Commands:
 @>Text: \xn[Drachenzähmer Ragnar]Du wunderst dich, was 
  :    : ein Drachenzähmer in einer Eis-Arena macht?
 @>Text: \xn[Drachenzähmer Ragnar]Eira hat mir gezeigt, dass 
- :    : Drachen und Eis sich nicht ausschließen.
+ :    : Drachen und EIs sich nicht ausschließen.
 @>Text: \xn[Drachenzähmer Ragnar]Die Kälte macht meine 
  :    : Drachen zäh und ziemlich schlecht gelaunt.
 @>Text: \xn[Drachenzähmer Ragnar]Diese Laune bekommst 
  :    : du jetzt zu spüren.
-@>Conditional Branch: Script: TrainerBattle.start(:DRAGONTAMER, "Ragnar")
+@>Conditional Branch: Script: TrainerBattle.start(:DRAGONTAMER2, "Ragnar")
  @>Control Self Switch: A =ON
  @>
 : Branch End
@@ -498509,6 +498674,34 @@ Event Name: Trainer(2)
 Page #1
 Conditions
 None
+
+Graphic: trainer_ACETRAINER_M
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Event Touch
+
+List of Event Commands:
+@>Script: pbTrainerIntro(:ACETRAINER_M)
+@>Script: pbNoticePlayer(get_self)
+@>Text: \xn[Ass-Trainer Sven]Eis und Drache gleichzeitig zu 
+ :    : meistern, ist eine Kunst für sich.
+@>Text: \xn[Ass-Trainer Sven]Zeig mir, ob du beides 
+ :    : durchschaust.
+@>Conditional Branch: Script: TrainerBattle.start(:ACETRAINER_M, "Sven")
+ @>Control Self Switch: A =ON
+ @>
+: Branch End
+@>Script: pbTrainerEnd
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
 
 Graphic: trainer_ACETRAINER_M
 
@@ -505269,7 +505462,7 @@ List of Event Commands:
 @>Script: pbNoticePlayer(get_self)
 @>Text: \xn[Forscher Linus]Hier soll es eine besondere Form 
  :    : von Raichu geben.
-@>Conditional Branch: Script: TrainerBattle.start(:SCIENTIST__M4, "Linus")
+@>Conditional Branch: Script: TrainerBattle.start(:SCIENTIST_M4, "Linus")
  @>Control Self Switch: A =ON
  @>
 : Branch End
@@ -529430,6 +529623,7 @@ Map ID: 726
 Map Name: Route 23
 Tileset: 151: Dracheninsel3
 Width: 40, Height: 50
+Auto-Change BGM: FF6 104 Locke (Route)
 
 #------------------------------------------------------------------------------
 Event ID: 001
@@ -529827,6 +530021,7 @@ Map ID: 727
 Map Name: Route 23
 Tileset: 151: Dracheninsel3
 Width: 36, Height: 40
+Auto-Change BGM: FF6 104 Locke (Route)
 
 #------------------------------------------------------------------------------
 Event ID: 001
@@ -530060,6 +530255,7 @@ Map ID: 728
 Map Name: Route 23
 Tileset: 151: Dracheninsel3
 Width: 150, Height: 120
+Auto-Change BGM: FF6 104 Locke (Route)
 
 #------------------------------------------------------------------------------
 Event ID: 001
@@ -530146,6 +530342,7 @@ Map ID: 729
 Map Name: Uvidusgrotte
 Tileset: 084: Terrakium
 Width: 38, Height: 34
+Auto-Change BGM: 1-17 - Battle! (Wild Pokémon - Inlet Grotto)
 
 #------------------------------------------------------------------------------
 Event ID: 001
@@ -530293,6 +530490,7 @@ Map ID: 730
 Map Name: Uvidusgrotte
 Tileset: 084: Terrakium
 Width: 70, Height: 60
+Auto-Change BGM: 1-17 - Battle! (Wild Pokémon - Inlet Grotto)
 
 #------------------------------------------------------------------------------
 Event ID: 001
@@ -530457,6 +530655,7 @@ Map ID: 731
 Map Name: Uvidusgrotte
 Tileset: 084: Terrakium
 Width: 34, Height: 34
+Auto-Change BGM: 1-17 - Battle! (Wild Pokémon - Inlet Grotto)
 
 #------------------------------------------------------------------------------
 Event ID: 001

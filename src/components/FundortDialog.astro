@@ -45,6 +45,17 @@ const { current } = Astro.props;
         for (const row of body.querySelectorAll("tr[data-species]")) {
           if (row.getAttribute("data-species") === current) row.classList.add("is-current");
         }
+        // mark every area/method with this Pokémon and open the first one (outer panel first)
+        const panels = [...body.querySelectorAll("[data-panel]")].filter((p) => p.querySelector("tr.is-current"));
+        const opened = new Set();
+        for (const panel of panels) {
+          const tab = body.querySelector(`[aria-controls="${panel.id}"]`);
+          if (!tab) continue;
+          tab.classList.add("has-current");
+          if (opened.has(tab.parentElement)) continue;
+          opened.add(tab.parentElement);
+          tab.click();
+        }
         body.scrollTop = 0;
       } catch (err) {
         if (id !== request) return;

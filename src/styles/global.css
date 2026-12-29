@@ -2007,7 +2007,7 @@ tr:hover td {
   text-underline-offset: 3px;
 }
 .fundort-species {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 0.6rem;
 }
@@ -2019,15 +2019,12 @@ tr:hover td {
   margin-bottom: 1rem;
 }
 .fundort-table td {
-  padding-top: 0.3rem;
-  padding-bottom: 0.3rem;
+  padding-top: 0;
+  padding-bottom: 0;
 }
 .fundort-table tr.is-current td {
   background: rgba(96, 165, 250, 0.16);
   font-weight: 600;
-}
-.fundort-block + .fundort-block {
-  margin-top: 2rem;
 }
 .fundort-dialog {
   width: min(680px, calc(100vw - 2rem));
@@ -2088,34 +2085,156 @@ tr:hover td {
   margin: 1rem 0 0.4rem;
 }
 
-/* map screenshots on the /fundorte/ pages (and in the pop-up) */
-.fundort-maps {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 0.6rem;
-  margin: 0.4rem 0 1rem;
+/* Areas and methods of a place: one of each is visible at a time (lib/fundortTabs.ts) */
+.fundort-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.6rem 0 0.8rem;
 }
-.fundort-maps.is-single {
+.fundort-tabs button,
+.fundort-map-nav button {
+  border: 1px solid var(--border-glass);
+  border-radius: 999px;
+  background: var(--bg-glass);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.35rem 0.85rem;
+  cursor: pointer;
+}
+.fundort-tabs button:hover,
+.fundort-map-nav button:hover {
+  border-color: var(--accent-light);
+}
+.fundort-tabs button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+.fundort-tabs button.has-current::after {
+  content: " ●";
+  font-size: 0.6rem;
+  vertical-align: middle;
+}
+.fundort-inhalt [hidden],
+.fundort-dialog-body [hidden] {
+  display: none;
+}
+.fundort-methods {
+  min-width: 0;
+}
+.fundort-methods > .fundort-tabs {
+  margin-top: 0;
+}
+.fundort-methods h3 {
+  font-size: 0.95rem;
+  margin: 0 0 0.4rem;
+}
+.fundort-table td:not(:first-child) {
+  white-space: nowrap;
+}
+.fundort-levels {
   display: block;
+  color: var(--text-muted);
+  font-size: 0.72rem;
 }
-.fundort-maps a {
+.fundort-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 0.4rem 1rem;
+  align-items: start;
+}
+.fundort-map {
+  margin-bottom: 1rem;
+}
+.fundort-map a {
   display: block;
   border: 1px solid var(--border-glass);
   border-radius: var(--radius-sm);
   overflow: hidden;
   background: rgba(0, 0, 0, 0.25);
 }
-.fundort-maps img {
+.fundort-map a:hover {
+  border-color: var(--accent-light);
+}
+.fundort-map img {
   display: block;
   width: 100%;
-  height: 130px;
+  max-height: 260px;
   object-fit: contain;
-  image-rendering: pixelated;
 }
-.fundort-maps.is-single img {
-  height: auto;
-  max-height: 420px;
+.fundort-map-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
 }
-.fundort-maps a:hover {
-  border-color: var(--accent-light);
+.fundort-map .meta-note {
+  margin: 0.5rem 0 0;
+}
+.fundort-dialog-body .fundort-map img {
+  max-height: 170px;
+}
+.fundort-cards .fundort-table {
+  font-size: 0.85rem;
+}
+.fundort-cards .fundort-table th,
+.fundort-cards .fundort-table td {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+.fundort-cards .fundort-table th {
+  font-size: 0.68rem;
+}
+/* phones: all three times of day next to each other without scrolling sideways */
+@media (max-width: 600px) {
+  .fundort-table {
+    font-size: 0.8rem;
+  }
+  .fundort-table th,
+  .fundort-table td {
+    padding-left: 0.3rem;
+    padding-right: 0.3rem;
+  }
+  .fundort-table th {
+    font-size: 0.62rem;
+    letter-spacing: 0;
+  }
+  .fundort-table .sort-btn {
+    gap: 0.1rem;
+  }
+  /* the arrow only appears on the column that is sorted */
+  .fundort-table th:not([aria-sort]) .sort-btn::after {
+    content: none;
+  }
+  .fundort-species {
+    gap: 0.25rem;
+  }
+  .fundort-species img {
+    width: 32px;
+    height: 32px;
+  }
+}
+/* page (not the pop-up) on wide screens: map on the left, tables next to it */
+@media (min-width: 900px) {
+  .fundort-inhalt > .fundort-block.has-map {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .fundort-inhalt > .fundort-block[hidden] {
+    display: none;
+  }
+  .fundort-inhalt .fundort-map {
+    position: sticky;
+    top: 5rem;
+  }
+  .fundort-inhalt .fundort-map img {
+    max-height: 60vh;
+  }
 }
