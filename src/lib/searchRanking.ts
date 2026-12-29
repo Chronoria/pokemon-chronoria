@@ -1,10 +1,10 @@
 // Order of the results in the homepage search (Pagefind).
 //
-// Pagefind favours short pages, so the shiny page (20 words) always came before the Pokémon's own
-// page (200 words). Detail pages therefore carry a search-only metadata field with their name:
+// Pagefind favours short pages, so a form or an attack could come before the Pokémon's own page.
+// Detail pages therefore carry a search-only metadata field with their name:
 //   <div data-pagefind-meta="hauptseite[data-suchname]" data-suchname={name}>
 // and a match in such a field adds to the score according to these weights.
-// Result: the Pokémon itself, its forms, the shiny page, the shiny forms.
+// Result: the Pokémon itself, then its forms.
 //
 // Hyphens: Pagefind scores a part of a hyphenated word about four times as high as a whole word
 // ("Piepi" in "Mimigma (Piepi-Form)" beat Piepi itself). The fields therefore hold the names with
@@ -17,8 +17,6 @@ const fieldWeights = {
   hauptseite: 10,
   /** page of a Pokémon form */
   formseite: 4,
-  /** shiny page, name + "Shiny", so that "Toxel Shiny" finds it first */
-  shinyseite: 1.5,
 };
 
 /** Name for the search-only fields and for the search term: "Ho-Oh" -> "Ho Oh" */

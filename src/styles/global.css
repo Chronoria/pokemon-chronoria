@@ -436,6 +436,29 @@ h2 {
     height: 144px;
   }
 }
+.species-picture figure[hidden] {
+  display: none;
+}
+.shiny-toggle {
+  margin-top: 0.6rem;
+  padding: 0.4rem 1.1rem;
+  border: 1px solid var(--border-glass);
+  border-radius: 999px;
+  background: var(--bg-glass);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.shiny-toggle:hover {
+  border-color: var(--accent-light);
+}
+.shiny-toggle[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
 .steckbrief th {
   width: 38%;
   vertical-align: top;

@@ -12,7 +12,6 @@ const nav = [
   { href: href("/"), label: "Start" },
   { href: href("/pokemon/"), label: "Pokémon" },
   { href: href("/formen/"), label: "Formen" },
-  { href: href("/shiny/"), label: "Shiny" },
   { href: href("/attacken/"), label: "Attacken" },
   { href: href("/faehigkeiten/"), label: "Fähigkeiten" },
   { href: href("/items/"), label: "Items" },
@@ -193,6 +192,8 @@ const primary = new Set(["Pokémon", "Attacken", "Fähigkeiten", "Items", "Fundo
       import "../lib/sortTables";
       // Area/method buttons of the /fundorte/ pages and their pop-up.
       import "../lib/fundortTabs";
+      // Shiny button below the picture of a Pokémon.
+      import "../lib/shinyToggle";
     </script>
 
     <script>

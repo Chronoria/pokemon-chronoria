@@ -7,12 +7,10 @@ import { href } from "../lib/url";
 import { wildLocations, isUnnamedLocation } from "../lib/locations";
 
 const formsCount = pokemon.reduce((sum, p) => sum + p.forms.filter((f) => !f.isFemaleForm).length, 0);
-const shinyCount = pokemon.filter((p) => p.shinySprite).length;
 
 const categories = [
   { href: href("/pokemon/"), label: "Pokémon", count: meta.counts.pokemon },
   { href: href("/formen/"), label: "Formen", count: formsCount },
-  { href: href("/shiny/"), label: "Shiny", count: shinyCount },
   { href: href("/attacken/"), label: "Attacken", count: meta.counts.moves },
   { href: href("/faehigkeiten/"), label: "Fähigkeiten", count: meta.counts.abilities },
   { href: href("/items/"), label: "Items", count: meta.counts.items },

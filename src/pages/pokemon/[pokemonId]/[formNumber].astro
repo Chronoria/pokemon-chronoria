@@ -3,6 +3,7 @@ import { searchName } from "../../../lib/searchRanking";
 import Layout from "../../../layouts/Layout.astro";
 import SortHead from "../../../components/SortHead.astro";
 import TypeBadge from "../../../components/TypeBadge.astro";
+import SpeciesPicture from "../../../components/SpeciesPicture.astro";
 import Steckbrief from "../../../components/Steckbrief.astro";
 import SectionNav from "../../../components/SectionNav.astro";
 import TypeMatchups from "../../../components/TypeMatchups.astro";
@@ -62,29 +63,7 @@ const locationsByPlace = Object.groupBy
 
   {/* data-pagefind-meta: search-only field for the order of the results, see lib/searchRanking.ts */}
   <div class="species-top" data-pagefind-meta="formseite[data-suchname]" data-suchname={searchName(p.name)}>
-    <div class="species-picture">
-      <div class="sprite-pair">
-        {f.sprite && (
-          <figure>
-            <div class="species-sprite-frame">
-              <img class="species-sprite" src={href(`/sprites/${f.sprite}`)} alt={`${p.name} (${formLabel})`} width="288" height="288" />
-            </div>
-            {f.femaleSprite && <figcaption>♂ Männlich</figcaption>}
-          </figure>
-        )}
-        {f.femaleSprite && (
-          <figure>
-            <div class="species-sprite-frame">
-              <img class="species-sprite" src={href(`/sprites/${f.femaleSprite}`)} alt={`${p.name} (${formLabel}, weiblich)`} width="288" height="288" />
-            </div>
-            <figcaption>♀ Weiblich</figcaption>
-          </figure>
-        )}
-      </div>
-      {f.shinySprite && (
-        <p class="meta-note" data-pagefind-ignore><a href={href(`/shiny/${slugify(p.id)}/${f.formNumber}/`)}>✨ Shiny-Version ansehen</a></p>
-      )}
-    </div>
+    <SpeciesPicture data={f} name={`${p.name} (${formLabel})`} />
     <Steckbrief data={f} abilityViews={[f]} />
   </div>
 

@@ -1,0 +1,44 @@
+---
+/** Picture(s) at the top of the Pokémon and form pages, with a button that swaps them for the
+ *  shiny version in place. The click is handled by lib/shinyToggle.ts (loaded by the layout). */
+import { href } from "../lib/url";
+
+interface Props {
+  /** Pokemon or PokemonForm */
+  data: any;
+  /** alt text of the picture, e.g. "Rattfratz" or "Rattfratz (Alola)" */
+  name: string;
+  /** links the picture with its card in the Pokémon list for the page transition */
+  transitionName?: string;
+}
+const { data, name, transitionName } = Astro.props;
+
+const sprite = (file: string) => href(`/sprites/${file}`);
+const shiny = (file: string | null) => (file ? href(`/sprites-shiny/${file}`) : undefined);
+/** "Rattfratz (Alola)" + "weiblich" -> "Rattfratz (Alola, weiblich)" */
+const withNote = (note: string) => (name.endsWith(")") ? `${name.slice(0, -1)}, ${note})` : `${name} (${note})`);
+---
+
+<div class="species-picture" data-shiny-scope>
+  <div class="sprite-pair">
+    {data.sprite && (
+      <figure>
+        <div class="species-sprite-frame">
+          <img class="species-sprite" src={sprite(data.sprite)} data-shiny-src={shiny(data.shinySprite)} alt={name} width="288" height="288" transition:name={transitionName} />
+        </div>
+        {data.femaleSprite && <figcaption>♂ Männlich</figcaption>}
+      </figure>
+    )}
+    {data.femaleSprite && (
+      <figure>
+        <div class="species-sprite-frame">
+          <img class="species-sprite" src={sprite(data.femaleSprite)} data-shiny-src={shiny(data.femaleShinySprite)} alt={withNote("weiblich")} width="288" height="288" />
+        </div>
+        <figcaption>♀ Weiblich</figcaption>
+      </figure>
+    )}
+  </div>
+  {data.shinySprite && (
+    <button type="button" class="shiny-toggle" aria-pressed="false">✨ Shiny</button>
+  )}
+</div>

@@ -2,6 +2,7 @@
 import { searchName } from "../../../lib/searchRanking";
 import Layout from "../../../layouts/Layout.astro";
 import SortHead from "../../../components/SortHead.astro";
+import SpeciesPicture from "../../../components/SpeciesPicture.astro";
 import Steckbrief from "../../../components/Steckbrief.astro";
 import SectionNav from "../../../components/SectionNav.astro";
 import TypeMatchups from "../../../components/TypeMatchups.astro";
@@ -95,29 +96,7 @@ const nextPokemon = pokemon[(dexIndex + 1) % pokemon.length];
   <div id="gender-content" data-active-gender="male">
     {/* data-pagefind-meta: search-only field for the order of the results, see lib/searchRanking.ts */}
     <div class="species-top" data-pagefind-meta="hauptseite[data-suchname]" data-suchname={searchName(p.name)}>
-      <div class="species-picture">
-        <div class="sprite-pair">
-          {p.sprite && (
-            <figure>
-              <div class="species-sprite-frame">
-                <img class="species-sprite" src={href(`/sprites/${p.sprite}`)} alt={p.name} width="288" height="288" transition:name={`pokemon-sprite-${p.id}`} />
-              </div>
-              {p.femaleSprite && <figcaption>♂ Männlich</figcaption>}
-            </figure>
-          )}
-          {p.femaleSprite && (
-            <figure>
-              <div class="species-sprite-frame">
-                <img class="species-sprite" src={href(`/sprites/${p.femaleSprite}`)} alt={`${p.name} (weiblich)`} width="288" height="288" />
-              </div>
-              <figcaption>♀ Weiblich</figcaption>
-            </figure>
-          )}
-        </div>
-        {p.shinySprite && (
-          <p class="meta-note" data-pagefind-ignore><a href={href(`/shiny/${slugify(p.id)}/`)}>✨ Shiny-Version ansehen</a></p>
-        )}
-      </div>
+      <SpeciesPicture data={p} name={p.name} transitionName={`pokemon-sprite-${p.id}`} />
       <Steckbrief data={p} category={p.category.text} abilityViews={genderViews.map((v) => ({ key: genderViews.length > 1 ? v.key : undefined, abilities: v.data.abilities, hiddenAbilities: v.data.hiddenAbilities }))} />
     </div>
 
