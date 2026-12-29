@@ -8,6 +8,7 @@ import SectionNav from "../../../components/SectionNav.astro";
 import TypeMatchups from "../../../components/TypeMatchups.astro";
 import EvolutionTree from "../../../components/EvolutionTree.astro";
 import TypeBadge from "../../../components/TypeBadge.astro";
+import MovePill from "../../../components/MovePill.astro";
 import StatBar from "../../../components/StatBar.astro";
 import { pokemon, moveById, itemById, slugify, pokemonDexNumber } from "../../../lib/data";
 import { encounterMethodLabel, formatEncounterChance } from "../../../lib/encounterMethods";
@@ -205,7 +206,7 @@ const nextPokemon = pokemon[(dexIndex + 1) % pokemon.length];
         {genderViews.map((v) => (
           <div class="pill-list" data-gender={v.key}>
             {v.sortedTutorMoves.length > 0
-              ? v.sortedTutorMoves.map((m: string) => <a class="card" href={href(`/attacken/${slugify(m)}/`)}>{moveName(m)}</a>)
+              ? v.sortedTutorMoves.map((m: string) => <MovePill id={m} />)
               : <p class="section-empty">Keine Tutor-Attacken bekannt.</p>}
           </div>
         ))}
@@ -218,7 +219,7 @@ const nextPokemon = pokemon[(dexIndex + 1) % pokemon.length];
         {genderViews.map((v) => (
           <div class="pill-list" data-gender={v.key}>
             {v.sortedEggMoves.length > 0
-              ? v.sortedEggMoves.map((m: string) => <a class="card" href={href(`/attacken/${slugify(m)}/`)}>{moveName(m)}</a>)
+              ? v.sortedEggMoves.map((m: string) => <MovePill id={m} />)
               : <p class="section-empty">Keine Ei-Attacken bekannt.</p>}
           </div>
         ))}

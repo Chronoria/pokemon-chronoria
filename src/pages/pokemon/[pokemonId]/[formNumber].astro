@@ -3,6 +3,7 @@ import { searchName } from "../../../lib/searchRanking";
 import Layout from "../../../layouts/Layout.astro";
 import SortHead from "../../../components/SortHead.astro";
 import TypeBadge from "../../../components/TypeBadge.astro";
+import MovePill from "../../../components/MovePill.astro";
 import SpeciesPicture from "../../../components/SpeciesPicture.astro";
 import Steckbrief from "../../../components/Steckbrief.astro";
 import SectionNav from "../../../components/SectionNav.astro";
@@ -131,7 +132,7 @@ const locationsByPlace = Object.groupBy
     <>
       <h2 id="tutor-attacken">Tutor-Attacken</h2>
       <div class="pill-list">
-        {sortedTutorMoves.map((m: string) => <a class="card" href={href(`/attacken/${slugify(m)}/`)}>{moveName(m)}</a>)}
+        {sortedTutorMoves.map((m: string) => <MovePill id={m} />)}
       </div>
     </>
   )}
@@ -140,7 +141,7 @@ const locationsByPlace = Object.groupBy
     <>
       <h2 id="ei-attacken">Ei-Attacken</h2>
       <div class="pill-list">
-        {sortedEggMoves.map((m: string) => <a class="card" href={href(`/attacken/${slugify(m)}/`)}>{moveName(m)}</a>)}
+        {sortedEggMoves.map((m: string) => <MovePill id={m} />)}
       </div>
     </>
   )}

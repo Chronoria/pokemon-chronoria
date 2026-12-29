@@ -510,6 +510,8 @@ Cave,21
     1,MIMIKYU_10,30
     1,MIMIKYU_4,30
     1,MIMIKYU_6,30
+    1,MIMIKYU_2,30
+    1,MIMIKYU_8,30
 #-------------------------------
 [289] # Moostiefen
 RockSmash,50

@@ -1757,6 +1757,18 @@ tr:hover td {
   gap: 0.5rem;
 }
 
+/* Move links with a faint tint of the move's type, --move-type comes from MovePill.astro.
+   .card.move-pill: has to beat .card further up */
+.card.move-pill {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--move-type) 24%, transparent),
+    color-mix(in srgb, var(--move-type) 12%, transparent)), var(--bg-glass);
+  border-color: color-mix(in srgb, var(--move-type) 38%, var(--border-glass));
+}
+.card.move-pill:hover,
+.card.move-pill:focus-visible {
+  border-color: color-mix(in srgb, var(--move-type) 75%, var(--text));
+}
+
 .pill-list + .table-scroll {
   margin-top: 1rem;
 }

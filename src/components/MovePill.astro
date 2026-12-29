@@ -1,0 +1,18 @@
+---
+import { moveById, slugify } from "../lib/data";
+import { typeColor } from "../lib/typeColors";
+import { href } from "../lib/url";
+
+/** Link to a move, faintly tinted in the color of the move's type (see .move-pill in global.css). */
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const move = moveById.get(id);
+const color = move && typeColor(move.type);
+---
+
+<a
+  class:list={["card", color && "move-pill"]}
+  style={color && `--move-type:${color};--card-glow:${color}66`}
+  href={href(`/attacken/${slugify(id)}/`)}>{move?.name ?? id}</a>

@@ -19259,6 +19259,22 @@ Trigger: Action Button
 
 List of Event Commands:
 @>Script: pbReceiveItem(:LEMONADE)
+@>Control Self Switch: A =ON
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
@@ -87144,7 +87160,7 @@ List of Event Commands:
 
 #------------------------------------------------------------------------------
 Event ID: 063
-Event Name: EV063
+Event Name: Item
 (X,Y): (024,024)
 
 Page #1
@@ -87159,10 +87175,29 @@ Speed: 3: Slow
 Freq: 3: Low
 Options Enabled
 Move Animation
+Direction Fix
 Trigger: Action Button
 
 List of Event Commands:
-@>Script: pbReceiveItem(:RAIDBAIT,5)
+@>Conditional Branch: Script: pbItemBall(:RAIDBAIT,5)
+ @>Control Self Switch: A =ON
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
@@ -109474,7 +109509,7 @@ List of Event Commands:
 
 #------------------------------------------------------------------------------
 Event ID: 024
-Event Name: EV024
+Event Name: Item
 (X,Y): (021,010)
 
 Page #1
@@ -109489,10 +109524,29 @@ Speed: 3: Slow
 Freq: 3: Low
 Options Enabled
 Move Animation
+Direction Fix
 Trigger: Action Button
 
 List of Event Commands:
-@>Script: pbReceiveItem(:RAIDBAIT)
+@>Conditional Branch: Script: pbItemBall(:RAIDBAIT)
+ @>Control Self Switch: A =ON
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
@@ -115659,7 +115713,7 @@ List of Event Commands:
 
 #------------------------------------------------------------------------------
 Event ID: 099
-Event Name: EV099
+Event Name: Item
 (X,Y): (012,033)
 
 Page #1
@@ -115674,10 +115728,29 @@ Speed: 3: Slow
 Freq: 3: Low
 Options Enabled
 Move Animation
+Direction Fix
 Trigger: Action Button
 
 List of Event Commands:
-@>Script: pbReceiveItem(:RAIDBAIT)
+@>Conditional Branch: Script: pbItemBall(:RAIDBAIT)
+ @>Control Self Switch: A =ON
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
@@ -123581,7 +123654,7 @@ List of Event Commands:
 
 #------------------------------------------------------------------------------
 Event ID: 003
-Event Name: EV003
+Event Name: Item
 (X,Y): (013,022)
 
 Page #1
@@ -123596,10 +123669,29 @@ Speed: 3: Slow
 Freq: 3: Low
 Options Enabled
 Move Animation
+Direction Fix
 Trigger: Action Button
 
 List of Event Commands:
-@>Script: pbReceiveItem(:RAIDBAIT)
+@>Conditional Branch: Script: pbItemBall(:RAIDBAIT)
+ @>Control Self Switch: A =ON
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
@@ -136271,7 +136363,7 @@ List of Event Commands:
 
 #------------------------------------------------------------------------------
 Event ID: 005
-Event Name: EV005
+Event Name: Item
 (X,Y): (032,028)
 
 Page #1
@@ -136286,10 +136378,29 @@ Speed: 3: Slow
 Freq: 3: Low
 Options Enabled
 Move Animation
+Direction Fix
 Trigger: Action Button
 
 List of Event Commands:
-@>Script: pbReceiveItem(:RAIDBAIT)
+@>Conditional Branch: Script: pbItemBall(:RAIDBAIT)
+ @>Control Self Switch: A =ON
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
@@ -161008,7 +161119,7 @@ List of Event Commands:
 
 #------------------------------------------------------------------------------
 Event ID: 046
-Event Name: EV046
+Event Name: Item
 (X,Y): (032,004)
 
 Page #1
@@ -161023,10 +161134,29 @@ Speed: 3: Slow
 Freq: 3: Low
 Options Enabled
 Move Animation
+Direction Fix
 Trigger: Action Button
 
 List of Event Commands:
-@>Script: pbReceiveItem(:RAIDBAIT)
+@>Conditional Branch: Script: pbItemBall(:RAIDBAIT)
+ @>Control Self Switch: A =ON
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
@@ -165069,7 +165199,7 @@ List of Event Commands:
 
 #------------------------------------------------------------------------------
 Event ID: 053
-Event Name: EV053
+Event Name: Item
 (X,Y): (076,044)
 
 Page #1
@@ -165084,10 +165214,29 @@ Speed: 3: Slow
 Freq: 3: Low
 Options Enabled
 Move Animation
+Direction Fix
 Trigger: Action Button
 
 List of Event Commands:
-@>Script: pbReceiveItem(:RAIDBAIT)
+@>Conditional Branch: Script: pbItemBall(:RAIDBAIT)
+ @>Control Self Switch: A =ON
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
@@ -303911,7 +304060,7 @@ List of Event Commands:
 
 #------------------------------------------------------------------------------
 Event ID: 099
-Event Name: EV099
+Event Name: Item
 (X,Y): (070,072)
 
 Page #1
@@ -303926,10 +304075,29 @@ Speed: 3: Slow
 Freq: 3: Low
 Options Enabled
 Move Animation
+Direction Fix
 Trigger: Action Button
 
 List of Event Commands:
-@>Script: pbReceiveItem(:RAIDBAIT)
+@>Conditional Branch: Script: pbItemBall(:RAIDBAIT)
+ @>Control Self Switch: A =ON
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
@@ -375194,7 +375362,7 @@ List of Event Commands:
 
 #------------------------------------------------------------------------------
 Event ID: 038
-Event Name: EV038
+Event Name: Item
 (X,Y): (040,023)
 
 Page #1
@@ -375209,10 +375377,29 @@ Speed: 3: Slow
 Freq: 3: Low
 Options Enabled
 Move Animation
+Direction Fix
 Trigger: Action Button
 
 List of Event Commands:
-@>Script: pbReceiveItem(:RAIDBAIT)
+@>Conditional Branch: Script: pbItemBall(:RAIDBAIT)
+ @>Control Self Switch: A =ON
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
@@ -413515,6 +413702,7 @@ List of Event Commands:
         :    : wartenden Pokémon stellen.
        @>Text: \xn[Sensei Mastrich]Solltest du es fangen, darfst du 
         :    : dir eine der Schriftrollen aussuchen.
+       @>Control Self Switch: B =ON
        @>Set Move Route: This event
         :              : $>Turn Down
        @>
@@ -413573,6 +413761,29 @@ List of Event Commands:
   :              : $>Turn Down
  @>
 : Branch End
+@>
+
+Page #3
+Conditions
+Self Switch B is ON
+
+Graphic: BLACKBELT2
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: \xn[Sensei Mastrich]Mit dem Schlüssel gelangst du zu 
+ :    : unserem geheimen Raum.
+@>Text: \xn[Sensei Mastrich]Dort darfst du dich dem 
+ :    : wartenden Pokémon stellen.
+@>Text: \xn[Sensei Mastrich]Solltest du es fangen, darfst du 
+ :    : dir eine der Schriftrollen aussuchen.
 @>
 
 #------------------------------------------------------------------------------
@@ -497855,13 +498066,14 @@ List of Event Commands:
 @>Script: pbReceiveItem(:STARPIECE)
 @>Text: Du kannst ihr ja sagen, dass ich es dir geschenkt 
  :    : habe.
+@>Control Self Switch: A =ON
 @>Set Move Route: This event
  :              : $>Turn Up
 @>
 
 Page #2
 Conditions
-None
+Self Switch A is ON
 
 Graphic: NPCEmma
 
@@ -501443,7 +501655,7 @@ List of Event Commands:
 
 #------------------------------------------------------------------------------
 Event ID: 039
-Event Name: EV039
+Event Name: Item
 (X,Y): (017,054)
 
 Page #1
@@ -501458,10 +501670,29 @@ Speed: 3: Slow
 Freq: 3: Low
 Options Enabled
 Move Animation
+Direction Fix
 Trigger: Action Button
 
 List of Event Commands:
-@>Script: pbReceiveItem(:RAIDBAIT)
+@>Conditional Branch: Script: pbItemBall(:RAIDBAIT)
+ @>Control Self Switch: A =ON
+ @>
+: Branch End
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
@@ -516823,6 +517054,30 @@ List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
+Event ID: 009
+Event Name: EV009
+(X,Y): (006,005)
+
+Page #1
+Conditions
+None
+
+Graphic: NPC_110
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Westlich liegt Noxburgh, nach Osten gelangst du zum 
+ :    : Pfad der Drachen.
+@>
+
+#------------------------------------------------------------------------------
 
 #==============================================================================
 Map ID: 672
@@ -517103,6 +517358,30 @@ List of Event Commands:
 : When [Abbrechen]
  @>
 : Branch End
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 009
+Event Name: EV009
+(X,Y): (006,005)
+
+Page #1
+Conditions
+None
+
+Graphic: NPC_110
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Östlich liegt Noxburgh, nach Westen gelangst du zur 
+ :    : Route 22.
 @>
 
 #------------------------------------------------------------------------------
@@ -528639,10 +528918,27 @@ Speed: 3: Slow
 Freq: 3: Low
 Options Enabled
 Move Animation
+Direction Fix
 Trigger: Action Button
 
 List of Event Commands:
 @>Script: pbReceiveItem(:BEEDRILLITE)
+@>Control Self Switch: A =ON
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
