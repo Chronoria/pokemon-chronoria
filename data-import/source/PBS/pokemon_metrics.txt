@@ -840,6 +840,12 @@ FrontSprite = 0,34
 ShadowX = 0
 ShadowSize = 2
 #-------------------------------
+[EXEGGCUTE,1]
+BackSprite = 0,64
+FrontSprite = 0,37
+ShadowX = 0
+ShadowSize = 2
+#-------------------------------
 [EXEGGUTOR]
 BackSprite = 0,44
 FrontSprite = 0,15

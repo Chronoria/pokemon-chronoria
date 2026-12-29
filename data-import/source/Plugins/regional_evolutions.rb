@@ -10,7 +10,6 @@
 module ChronoriaRegionalEvolutions
   # Pre-evolution => [held item, form of the evolved species]
   HELD_ITEM_FORMS = {
-    :EXEGGCUTE => [:DRAGONFANG,   1],   # Kokowei (Alola), Blattstein
     :MIMEJR    => [:NEVERMELTICE, 1],   # Pantimos (Galar), kennt Mimikry
     :DEWOTT    => [:BLACKGLASSES, 1],   # Admurai (Hisui), Lv. 36
     :PETILIL   => [:BLACKBELT,    1],   # Dressella (Hisui), Sonnenstein
