@@ -10333,8 +10333,11 @@ Trigger: Action Button
 
 List of Event Commands:
 @>Text: \xn[Ranger]Vor dir siehst du die berühmte Schule für 
- :    : angehende Pokémon-Trainer. Hier haben fast alle 
- :    : irgendwann angefangen.
+ :    : angehende Pokémon-Trainer.
+@>Text: \xn[Ranger]Ich bin zweimal durchgefallen.
+@>Text: \xn[Ranger]Und jetzt schau mich an: Ranger!
+@>Set Move Route: This event
+ :              : $>Turn Left
 @>
 
 #------------------------------------------------------------------------------
@@ -10370,9 +10373,10 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Ich laufe jeden Tag durch die Stadt.
-@>Text: Pokémon sind nicht die einzigen die fit bleiben 
- :    : müssen.
+@>Text: Puh... Noch eine Runde...
+@>Text: Nicht nur Pokémon...
+@>Text: müssen fit bleiben!
+@>Text: Puh!
 @>
 
 #------------------------------------------------------------------------------
@@ -10749,8 +10753,13 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Geduld ist der Schlüssel zum Angeln. Aber auch zum 
- :    : Reisen.
+@>Text: Psst! Nicht so laut, du verscheuchst sie ja!
+@>Text: Seit drei Stunden stehe ich hier. Gefangen habe ich 
+ :    : einen Stiefel.
+@>Text: Geduld, sage ich immer.
+@>Text: Beim Angeln wie beim Reisen.
+@>Set Move Route: This event
+ :              : $>Turn Up
 @>
 
 #------------------------------------------------------------------------------
@@ -10777,7 +10786,13 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Mein Pokémon würde ich niemals kämpfen lassen.
+@>Text: Kämpfen?
+@>Text: Mein Pokémon?
+@>Text: Niemals!
+@>Text: Es hat mich ja auch nie darum gebeten.
+@>Text: Wir backen lieber zusammen Kuchen.
+@>Set Move Route: This event
+ :              : $>Turn Right
 @>
 
 #------------------------------------------------------------------------------
@@ -11535,9 +11550,11 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Jeder sagt, sein erstes Pokémon vergisst man nie. 
-@>Text: Meins hat mich mal aus einem Baum gezogen. Wir 
- :    : waren sofort ein Team!
+@>Text: Mein erstes Pokémon?
+@>Text: Das vergesse ich nie!
+@>Text: Ich hing kopfüber in einem Baum, und es hat mich 
+ :    : einfach rausgezogen.
+@>Text: Wir waren sofort ein Team!
 @>Show Animation: This event, [Smile bubble]
 @>
 
@@ -11817,8 +11834,11 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Ich wünschte ich wäre auch alt genug, um mein 
- :    : erstes Pokémon zu erhalten.
+@>Text: Noch zwei Jahre, drei Monate und elf Tage, dann 
+ :    : bekomme ich auch mein erstes Pokémon!
+@>Text: Aber ich zähle nicht mit oder so.
+@>Set Move Route: This event
+ :              : $>Turn Down
 @>
 
 #------------------------------------------------------------------------------
@@ -11953,17 +11973,18 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Das hier ist ein Honigbaum.
-@>Text: Davon gibt es insgesamt 11 Stück, in ganz Chronoria.
-@>Text: Du kannst Honig an seine Rinde schmieren und so 
- :    : wilde Pokémon anlocken.
+@>Text: Mmmh, riechst du das?
+@>Text: Das hier ist ein Honigbaum!
+@>Text: Elf Stück gibt es davon in ganz Chronoria.
+@>Text: Streich Honig auf die Rinde, und schon kommen wilde 
+ :    : Pokémon.
+@>Text: Hier, nimm!
 @>Script: pbReceiveItem(:HONEY)
-@>Text: Probiere es doch gleich hier aus.
-@>Text: Nachdem du ein Pokémon angelockt hast, dauert es 
- :    : ungefähr 24 Stunden, bis du es erneut versuchen 
- :    : kannst.
-@>Text: Du erkennst sie ganz leicht an ihrer honiggelben 
- :    : Färbung.
+@>Text: Na los, probier es aus!
+@>Text: Danach braucht der Baum aber eine Pause.
+@>Text: Ungefähr 24 Stunden.
+@>Text: Die anderen Bäume erkennst du sofort.
+@>Text: Die sind genauso honiggelb wie der hier!
 @>Set Move Route: This event
  :              : $>Turn Up
 @>Control Self Switch: A =ON
@@ -11984,16 +12005,15 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Das hier ist ein Honigbaum.
-@>Text: Davon gibt es insgesamt 11 Stück, in ganz Chronoria.
-@>Text: Du kannst Honig an seine Rinde schmieren und so 
- :    : wilde Pokémon anlocken.
-@>Text: Man muss nur ein wenig warten.
-@>Text: Nachdem du ein Pokémon angelockt hast, dauert es 
- :    : ungefähr 24 Stunden, bis du es erneut versuchen 
- :    : kannst.
-@>Text: Du erkennst sie ganz leicht an ihrer honiggelben 
- :    : Färbung.
+@>Text: Na, hast du schon was angelockt?
+@>Text: Elf Honigbäume gibt es in ganz Chronoria.
+@>Text: Einfach Honig auf die Rinde streichen...
+@>Text: kurz warten, und zack, sitzt ein wildes Pokémon im 
+ :    : Baum!
+@>Text: Danach braucht der Baum aber eine Pause. Ungefähr 
+ :    : 24 Stunden.
+@>Text: Die anderen erkennst du sofort. Die sind genauso 
+ :    : honiggelb wie der hier!
 @>Set Move Route: This event
  :              : $>Turn Up
 @>
@@ -12049,7 +12069,8 @@ Direction Fix
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Mein Aquana wird hoffentlich gewinnen.
+@>Text: Weiter so, Aquana!
+@>Text: Du schaffst das!
 @>Set Move Route: This event
  :              : $>Turn Down
 @>
@@ -12283,11 +12304,12 @@ List of Event Commands:
 @>Show Animation: This event, [Sad bubble]
 @>Wait: 20 frame(s)
 @>Text: Wer tut denn sowas?
+@>Control Self Switch: A =ON
 @>
 
 Page #2
 Conditions
-None
+Self Switch A is ON
 
 Graphic: Rivale Mutter
 
@@ -18595,8 +18617,11 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Da heute unser Jahrestag ist, bereitet mein 
- :    : Mann heute das Essen zu. Kann's kaum erwarten.
+@>Text: Heute ist unser Jahrestag!
+@>Text: Und mein Mann ist heute dran mit Kochen.
+@>Text: Riechst du schon was?
+@>Text: Nein? Ich auch nicht.
+@>Text: Langsam mache ich mir Sorgen.
 @>
 
 #------------------------------------------------------------------------------
@@ -18622,6 +18647,8 @@ List of Event Commands:
 @>Text: Ich liebe es zu kochen.
 @>Text: Dann kann ich in Ruhe meine Lieblingsserie auf dem 
  :    : Handy schauen.
+@>Text: Huch, jetzt habe ich mich so sehr ablenken lassen, 
+ :    : dass ich noch gar nicht angefangen habe.
 @>Set Move Route: This event
  :              : $>Turn Up
 @>
@@ -18711,7 +18738,8 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Nichts Besonderes.
+@>Text: Der Wecker steht auf "KOCHEN!!!" und hat schon 
+ :    : sieben Mal geklingelt.
 @>
 
 #------------------------------------------------------------------------------
@@ -18732,7 +18760,8 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Nichts Besonderes.
+@>Text: Ein Geschenk: "Für meinen Lieblingskoch".
+@>Text: Es hat die Form eines Feuerlöschers.
 @>
 
 #------------------------------------------------------------------------------
@@ -18773,9 +18802,9 @@ List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
-Event ID: 011
-Event Name: EV011
-(X,Y): (011,013)
+Event ID: 010
+Event Name: EV010 size(2,1)
+(X,Y): (024,016)
 
 Page #1
 Conditions
@@ -18790,12 +18819,38 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Ein paar Klamotten.
+@>Text: Hier sind einige Hochzeitsfotos zu sehen.
+@>Text: Auf den meisten Fotos hat er seine Augen 
+ :    : geschlossen.
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 011
+Event Name: EV011 size(2,1)
+(X,Y): (020,016)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Rossana ist in einem der Manga zu sehen, welches 
+ :    : Fußabdrücke hinterlässt.
+@>Text: Dabei werden bei Rossana im Pokédex gar keine 
+ :    : Fußabdrücke angezeigt.
 @>
 
 #------------------------------------------------------------------------------
 Event ID: 012
-Event Name: EV012
+Event Name: EV012 size(2,1)
 (X,Y): (010,013)
 
 Page #1
@@ -18826,7 +18881,7 @@ Auto-Change BGM: XY 043 Camphrier Town
 #------------------------------------------------------------------------------
 Event ID: 001
 Event Name: Exit
-(X,Y): (018,021)
+(X,Y): (018,022)
 
 Page #1
 Conditions
@@ -19071,6 +19126,7 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
+@>Text: Viele kleine Krümel von den hier gelagerten Keksen.
 @>
 
 #------------------------------------------------------------------------------
@@ -19158,7 +19214,8 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Nichts Besonderes.
+@>Text: Oma hat hier anscheinend ihre 
+ :    : Kreuzworträtselsammlung hinterlegt.
 @>
 
 #------------------------------------------------------------------------------
@@ -19196,6 +19253,28 @@ Trigger: Parallel Process
 
 List of Event Commands:
 @>Change Map Settings:Fog = 'Velmora_033', 140, 255, Normal, 100, 0, 0
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 010
+Event Name: EV010 size(2,1)
+(X,Y): (020,016)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Hier liegen einige alte Konsolen und sogar das erste 
+ :    : Pokémon Spiel.
 @>
 
 #------------------------------------------------------------------------------
@@ -19238,6 +19317,48 @@ Trigger: Action Button
 
 List of Event Commands:
 @>Text: Ein paar Klamotten.
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 013
+Event Name: EV013
+(X,Y): (022,016)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Oma hat Opas Geschichten aufgeschrieben.
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 014
+Event Name: EV014
+(X,Y): (025,016)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Einige Koch- und Backrezepte.
 @>
 
 #------------------------------------------------------------------------------
@@ -22690,7 +22811,7 @@ Auto-Change BGM: XY 043 Camphrier Town
 #------------------------------------------------------------------------------
 Event ID: 001
 Event Name: Exit
-(X,Y): (017,021)
+(X,Y): (017,022)
 
 Page #1
 Conditions
@@ -23170,7 +23291,25 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Nichts Besonderes.
+@>Script: pbReceiveItem(:POKEBALL,10)
+@>Control Self Switch: A =ON
+@>
+
+Page #2
+Conditions
+Self Switch A is ON
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Die Pokébälle, die du dir für deine Reise zurechtgelegt 
+ :    : hast, sind bereits in deinem Besitz.
 @>
 
 #------------------------------------------------------------------------------
@@ -23216,6 +23355,119 @@ List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
+Event ID: 016
+Event Name: EV016 size(2,1)
+(X,Y): (020,016)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Ein altes Foto von Mama...
+@>Text: ist das etwa ihre Laterne?
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 017
+Event Name: EV017
+(X,Y): (008,018)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Das Lieblingsbuch von Mama: "Das Pokémon, 
+ :    : welches sich nicht entwickeln wollte".
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 018
+Event Name: EV018 size(2,1)
+(X,Y): (009,018)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: "Sogenannte K.O.-Attacken sind Attacken, welche 
+ :    : den Gegner mit nur einem Treffer besiegen können, 
+ :    : sofern die Attacke ihr Ziel trifft."
+@>Text: "Es gibt lediglich vier dieser Attacken."
+@>Text: "Eiseskälte, Geofissur, Guillotine und Hornbohrer."
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 019
+Event Name: EV019
+(X,Y): (011,018)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: "Krebscorps ist das einzige Pokémon mit einer 
+ :    : Fangrate von 205."
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 020
+Event Name: EV020
+(X,Y): (024,016)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: "Habitak gehört zu den wenigen Pokémon, die nur 
+ :    : schwarz-weiß sehen können.
+@>
+
+#------------------------------------------------------------------------------
 Event ID: 025
 Event Name: EV025
 (X,Y): (023,010)
@@ -23248,7 +23500,7 @@ Auto-Change BGM: XY 043 Camphrier Town
 #------------------------------------------------------------------------------
 Event ID: 001
 Event Name: Exit
-(X,Y): (017,019)
+(X,Y): (017,020)
 
 Page #1
 Conditions
@@ -23293,10 +23545,13 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Mein Ledian und ich sind beste Freunde.
+@>Text: Mein Ledian und ich sind allerbeste Freunde!
+@>Text: Wir haben sogar einen geheimen Handschlag!
 @>Show Animation: [EV004], [Happy bubble]
-@>Text: Irgendwann will ich auch eine große Reise machen, 
- :    : so wie du!
+@>Text: Und wenn ich groß bin, gehen wir auch auf Reise. 
+ :    : So wie du!
+@>Set Move Route: This event
+ :              : $>Turn Up
 @>
 
 #------------------------------------------------------------------------------
@@ -23466,10 +23721,13 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: \xn[Lydia]Käfer-Pokémon sind einfach die besten.
-@>Text: \xn[Lydia]Wenn du mir den Pokédex-Eintrag 
- :    : von Nincada zeigen 
- :    : kannst, habe ich etwas für dich!
+@>Text: \xn[Lydia]"Iiih", sagen alle.
+@>Text: \xn[Lydia]"Eklig", sagen alle.
+@>Text: \xn[Lydia]Und ich sage: Käfer-Pokémon sind die 
+ :    : BESTEN!
+@>Text: \xn[Lydia]Zeig mir den Pokédex-Eintrag von Nincada, 
+ :    : dann bekommst du was Tolles von mir.
+@>Text: \xn[Lydia]Abgemacht?
 @>Script: activateQuest(:Quest1)
 @>Script: pbSetSelfSwitch(5,"A",true)
 @>Set Move Route: This event
@@ -23493,28 +23751,31 @@ Trigger: Action Button
 
 List of Event Commands:
 @>Conditional Branch: Script: $player.owned?(:NINCADA)
- @>Text: \xn[Lydia]Woah, du hast wirklich ein Nincada 
-  :    : gefangen!
- @>Text: \xn[Lydia]Ich bin beeindruckt!
+ @>Text: \xn[Lydia]Nein. Nein!
+ @>Text: \xn[Lydia]Du hast wirklich ein Nincada gefangen?!
+ @>Text: \xn[Lydia]Schau dir nur diese kleinen Krallen an! Ist 
+  :    : es nicht wunderschön?
  @>Script: completeQuest(:Quest1)
- @>Text: \xn[Lydia]Ich hatte dir eine kleine Belohnung 
-  :    : versprochen.
- @>Text: \xn[Lydia]Wenn Nincada sich zu Ninjask entwickelt, 
-  :    : halte einen Platz in deinem Team frei.
- @>Text: \xn[Lydia]Dann wirst du etwas Spannendes 
-  :    : entdecken!
- @>Text: \xn[Lydia]Außerdem bekommst du das hier von mir:
+ @>Text: \xn[Lydia]Okay, komm näher. Das hier verrate ich 
+  :    : nicht jedem:
+ @>Text: \xn[Lydia]Wenn sich Nincada zu Ninjask entwickelt, 
+  :    : halte einen Platz im Team und einen Pokéball bereit.
+ @>Text: \xn[Lydia]Mehr sage ich nicht. Du wirst Augen 
+  :    : machen!
+ @>Text: \xn[Lydia]Und das hier hatte ich dir versprochen:
  @>Script: pbReceiveItem(:TM49)
- @>Text: \xn[Lydia]Diese Attacke kannst du vielen deiner 
-  :    : Käfer-Pokémon beibringen.
+ @>Text: \xn[Lydia]Das können viele deiner Käfer-Pokémon 
+  :    : lernen.
+ @>Text: \xn[Lydia]Danach sagt keiner mehr "Iiih"!
  @>Script: pbSetSelfSwitch(5,"B",true)
  @>Set Move Route: This event
   :              : $>Turn Left
  @>Control Self Switch: B =ON
  @>
 : Else
- @>Text: \xn[Lydia]Zeige mir den Pokédex-Eintrag von Nincada 
-  :    : und ich verrate dir ein Geheimnis!
+ @>Text: \xn[Lydia]Noch kein Nincada im Pokédex? Such 
+  :    : weiter!
+ @>Text: \xn[Lydia]Dann verrate ich dir auch ein Geheimnis.
  @>Set Move Route: This event
   :              : $>Turn Left
  @>
@@ -23536,10 +23797,10 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: \xn[Lydia]Wenn Nincada sich zu Ninjask entwickelt, 
- :    : halte einen Platz in deinem Team frei.
-@>Text: \xn[Lydia]Dann wirst du etwas spannendes 
- :    : entdecken!
+@>Text: \xn[Lydia]Wenn sich Nincada zu Ninjask entwickelt, 
+ :    : halte einen Platz im Team und einen Pokéball bereit.
+@>Text: \xn[Lydia]Und dann komm sofort her und erzähl mir 
+ :    : alles!
 @>Set Move Route: This event
  :              : $>Turn Left
 @>
@@ -23629,6 +23890,252 @@ Trigger: Parallel Process
 
 List of Event Commands:
 @>Change Map Settings:Fog = 'Velmora_043', 140, 255, Normal, 100, 0, 0
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 012
+Event Name: EV012 size(2,1)
+(X,Y): (031,012)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Fast alles in diesem Schrank ist gelb.
+@>Text: Ganz hinten hängt ein Kostüm mit Flügeln: “Smettbo, 
+ :    : Größe M".
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 013
+Event Name: EV013
+(X,Y): (033,012)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Zwischen den Socken liegt ein leerer Kokon.
+@>Text: Auf dem Zettel steht: “NICHT WEGWERFEN, MAMA!""
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 014
+Event Name: EV014
+(X,Y): (008,008)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Eine Lesebrille und ein Buch: “Hilfe, meine Tochter 
+ :    : sammelt Käfer!"
+@>Text: Das Lesezeichen steckt im letzten Kapitel.
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 015
+Event Name: EV015
+(X,Y): (013,008)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Eine Packung Ohrstöpsel. “Hilft sogar gegen 
+ :    : Zirpurze!"
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 016
+Event Name: EV016
+(X,Y): (008,016)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Fotoalben mit Ledian auf fast jedem Bild, einmal sogar 
+ :    : mitten in der Geburtstagstorte.
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 017
+Event Name: EV017 size(2,1)
+(X,Y): (009,016)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Pokale vom Käfersammler-Contest.
+@>Text: “Platz 4." "Platz 4." "Platz 4."“ Daneben ist schon ein 
+ :    : Platz frei geräumt.
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 018
+Event Name: EV018
+(X,Y): (011,016)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Kochbücher und ein Zettel:
+@>Text: “Wer hat den ganzen Honig gegessen?!"
+@>Text: Darunter ist ein klebriger, kleiner Faustabdruck.
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 019
+Event Name: EV019 size(2,1)
+(X,Y): (020,014)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: je ein Buch über Ledyba und über Nincada, mit 
+ :    : Lydias Notiz:
+@>Text: “Du Armes! Ich finde dich!"
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 020
+Event Name: EV020
+(X,Y): (024,014)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Käfer-Geschirr. Bei der Tasse mit Sichlor ist der 
+ :    : Henkel sauber abgeschnitten.
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 021
+Event Name: EV021 size(2,1)
+(X,Y): (025,014)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: lauter Käferbücher und ganz unten, gut versteckt:
+@>Text: “Feuer-Pokémon sind auch ganz nett."
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 022
+Event Name: EV022
+(X,Y): (029,012)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Der PC ist ausgeschaltet.
 @>
 
 #------------------------------------------------------------------------------
@@ -24414,7 +24921,7 @@ Auto-Change BGM: XY 043 Camphrier Town
 #------------------------------------------------------------------------------
 Event ID: 001
 Event Name: Exit
-(X,Y): (017,019)
+(X,Y): (017,020)
 
 Page #1
 Conditions
@@ -24457,7 +24964,8 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Nichts Brauchbares.
+@>Text: Ein angefangener, zerknüllter Brief an Elisa und 
+ :    : Matteo.
 @>
 
 #------------------------------------------------------------------------------
@@ -24507,7 +25015,7 @@ List of Event Commands:
 #------------------------------------------------------------------------------
 Event ID: 005
 Event Name: Vater Rivale
-(X,Y): (013,009)
+(X,Y): (011,010)
 
 Page #1
 Conditions
@@ -24525,8 +25033,13 @@ Direction Fix
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Sie ist doch gerade erst 16... 
-@>Text: und jetzt alleine in dieser großen Welt unterwegs...
+@>Text: Sechzehn.
+@>Text: Sie ist doch gerade erst sechzehn...
+@>Text: Gestern habe ich ihr gefühlt noch die Schuhe 
+ :    : zugebunden.
+@>Text: Und jetzt zieht sie durch die weite Welt.
+@>Set Move Route: This event
+ :              : $>Turn Up
 @>
 
 #------------------------------------------------------------------------------
@@ -24549,8 +25062,11 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Elisa ist noch so jung, pass mir bloß gut auf sie auf, 
- :    : ja?!
+@>Text: Elisa sagt immer, sie braucht niemanden.
+@>Text: Und dann ruft sie an, weil sie etwas nicht findet.
+@>Text: Pass gut auf sie auf, ja?
+@>Text: Aber sag ihr nicht, dass ich dich darum gebeten 
+ :    : habe.
 @>Set Move Route: This event
  :              : $>Turn Up
 @>
@@ -24640,7 +25156,8 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Nichts Besonderes.
+@>Text: Eine Namensliste für Elisas erstes Pokémon.
+@>Text: Alle sind durchgestrichen.
 @>
 
 #------------------------------------------------------------------------------
@@ -24661,7 +25178,8 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Nichts Besonderes.
+@>Text: Ein Kalender, in dem jede Woche "Kinder anrufen" 
+ :    : steht.
 @>
 
 #------------------------------------------------------------------------------
@@ -24682,7 +25200,7 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Nichts Besonderes.
+@>Text: "Loslassen für Väter Teil 1".
 @>
 
 #------------------------------------------------------------------------------
@@ -24720,6 +25238,173 @@ Trigger: Parallel Process
 
 List of Event Commands:
 @>Change Map Settings:Fog = 'Velmora_048', 140, 255, Normal, 100, 0, 0
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 013
+Event Name: EV013
+(X,Y): (029,012)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Der PC ist ausgeschaltet.
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 014
+Event Name: EV014
+(X,Y): (008,016)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Fotoalben von Matteo und Elisa.
+@>Text: Auf einem Foto hält Elisa einen Papp-Pokal mit der 
+ :    : Aufschrift "1. Platz im Nerven".
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 015
+Event Name: EV015 size(2,1)
+(X,Y): (009,016)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Verschiedene Pokémon-Figuren.
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 016
+Event Name: EV016
+(X,Y): (020,014)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Ein Comic über Superhelden.
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 017
+Event Name: EV017
+(X,Y): (011,016)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: Neben Fukano, Yorkleff, Wuffels und Hefel, gehört 
+ :    : Voldi derselben Kategorie an, nämlich Welpen-
+ :    : Pokémon.
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 018
+Event Name: EV018
+(X,Y): (024,014)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: "Feelinara, Eisenbündel und Stahlos sind die einzigen 
+ :    : Pokémon, die ihren eigenen Typen im Namen tragen."
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 019
+Event Name: EV019 size(2,1)
+(X,Y): (025,014)
+
+Page #1
+Conditions
+None
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Text: "Bei den Starter-Pokémon der 6. Generation ist 
+ :    : sowohl der Erst-,
+@>Text: als auch der Zweittyp den beiden Typen eines der 
+ :    : beiden anderen Starter-Pokémon überlegen bzw. 
+ :    : unterlegen."
+@>Text: "So ist beispielsweise Fennexis zusätzlich zu seinem 
+ :    : Ersttyp Feuer mit seinem Zweittyp Psycho gegenüber 
+ :    : Brigaron (Pflanze und Kampf) im Vorteil."
+@>Text: "Brigaron hingegen ist zusätzlich zu seinem Ersttyp 
+ :    : Pflanze mit seinem Zweittyp Kampf Quajutsu 
+ :    : (Wasser und Unlicht) überlegen, 
+@>Text: während Quajutsu wiederum mit seiner 
+ :    : Typkombination den beiden Typen von Fennexis 
+ :    : gegenüber im Vorteil ist."
+@>Text: "Dies ist unter den Starter-Pokémon bisher 
+ :    : einzigartig."
 @>
 
 #------------------------------------------------------------------------------
@@ -33919,6 +34604,7 @@ List of Event Commands:
  :    : Ich wünsche dir viel Spaß!
 @>Set Move Route: This event
  :              : $>Turn Down
+@>Control Self Switch: A =ON
 @>
 
 Page #2
@@ -35606,7 +36292,7 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Möchtest du eine Medallie zum testen haben?
+@>Text: Möchtest du eine Medaille zum Testen haben?
 @>Show Choices: Ja, Nein
 (When Cancel: Choice 2)
 : When [Ja]
@@ -45017,12 +45703,12 @@ List of Event Commands:
  :    : Reise vor dir haben.
 @>Text: \xn[Ron]Ich habe da genau das richtige für dich.
 @>Script: pbReceiveItem(:MEDALBOX)
-@>Text: \xn[Ron]Die Medallienbox ist im Menü auswählbar.
+@>Text: \xn[Ron]Die Medaillenbox ist im Menü auswählbar.
 @>Text: \xn[Ron]Dort kannst du alle deine bereits erhaltenen 
- :    : Medallien anschauen.
-@>Text: \xn[Ron]Du kannst die Medallien in fast jedem 
+ :    : Medaillen anschauen.
+@>Text: \xn[Ron]Du kannst die Medaillen in fast jedem 
  :    : Pokécenter abholen.
-@>Text: \xn[Ron]Zeige dort einfach die Medallienbox bei einem 
+@>Text: \xn[Ron]Zeige dort einfach die Medaillenbox bei einem 
  :    : meiner Mitarbeiter vor.
 @>Text: \xn[Ron]Ausnahmsweise werde ich das heute 
  :    : übernehmen.
@@ -45087,6 +45773,29 @@ Trigger: Parallel Process
 
 List of Event Commands:
 @>Change Map Settings:Fog = 'Velmora_043', 140, 255, Normal, 100, 0, 0
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 027
+Event Name: EV027
+(X,Y): (023,017)
+
+Page #1
+Conditions
+None
+
+Graphic: NPC_Frau 4
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Script: pbOrdensErinnerung("Rosalie")
 @>
 
 #------------------------------------------------------------------------------
@@ -56435,8 +57144,7 @@ Trigger: Action Button
 List of Event Commands:
 @>Text: Irgendetwas suche ich.
 @>Text: Ich habe nur vergessen was.
-@>Text: Hälst du dies bis ich meine Brille 
- :    : gefunden habe.
+@>Text: Hältst du dies bis ich meine Brille gefunden habe.
 @>Conditional Branch: Script: pbReceiveItem(:BLACKGLASSES)
  @>Control Self Switch: A =ON
  @>
@@ -57496,7 +58204,7 @@ List of Event Commands:
   @>Text: \xn[Wolfgang]Was ich damit vorhabe?
   @>Text: \xn[Wolfgang]Das wird wohl für immer mein 
    :    : Geheimnis bleiben.
-  @>Text: \xn[Wolfgang]Aber für deine Mühe erhälst du das 
+  @>Text: \xn[Wolfgang]Aber für deine Mühe erhältst du das 
    :    : hier.
   @>Script: pbReceiveItem(:TOXICORB)
   @>Script: completeQuest(:Quest18)
@@ -57528,7 +58236,7 @@ List of Event Commands:
    @>Text: \xn[Wolfgang]Was ich damit vorhabe?
    @>Text: \xn[Wolfgang]Das wird wohl für immer mein 
     :    : Geheimnis bleiben.
-   @>Text: \xn[Wolfgang]Aber für deine Mühe erhälst du das 
+   @>Text: \xn[Wolfgang]Aber für deine Mühe erhältst du das 
     :    : hier.
    @>Script: pbReceiveItem(:TOXICORB)
    @>Script: completeQuest(:Quest18)
@@ -57560,7 +58268,7 @@ List of Event Commands:
     @>Text: \xn[Wolfgang]Was ich damit vorhabe?
     @>Text: \xn[Wolfgang]Das wird wohl für immer mein 
      :    : Geheimnis bleiben.
-    @>Text: \xn[Wolfgang]Aber für deine Mühe erhälst du das 
+    @>Text: \xn[Wolfgang]Aber für deine Mühe erhältst du das 
      :    : hier.
     @>Script: pbReceiveItem(:TOXICORB)
     @>Script: completeQuest(:Quest18)
@@ -57592,7 +58300,7 @@ List of Event Commands:
      @>Text: \xn[Wolfgang]Was ich damit vorhabe?
      @>Text: \xn[Wolfgang]Das wird wohl für immer mein 
       :    : Geheimnis bleiben.
-     @>Text: \xn[Wolfgang]Aber für deine Mühe erhälst du das 
+     @>Text: \xn[Wolfgang]Aber für deine Mühe erhältst du das 
       :    : hier.
      @>Script: pbReceiveItem(:TOXICORB)
      @>Script: completeQuest(:Quest18)
@@ -57624,7 +58332,7 @@ List of Event Commands:
       @>Text: \xn[Wolfgang]Was ich damit vorhabe?
       @>Text: \xn[Wolfgang]Das wird wohl für immer mein 
        :    : Geheimnis bleiben.
-      @>Text: \xn[Wolfgang]Aber für deine Mühe erhälst du das 
+      @>Text: \xn[Wolfgang]Aber für deine Mühe erhältst du das 
        :    : hier.
       @>Script: pbReceiveItem(:TOXICORB)
       @>Script: completeQuest(:Quest18)
@@ -57656,7 +58364,7 @@ List of Event Commands:
        @>Text: \xn[Wolfgang]Was ich damit vorhabe?
        @>Text: \xn[Wolfgang]Das wird wohl für immer mein 
         :    : Geheimnis bleiben.
-       @>Text: \xn[Wolfgang]Aber für deine Mühe erhälst du das 
+       @>Text: \xn[Wolfgang]Aber für deine Mühe erhältst du das 
         :    : hier.
        @>Script: pbReceiveItem(:TOXICORB)
        @>Script: completeQuest(:Quest18)
@@ -59227,7 +59935,7 @@ List of Event Commands:
  :    : Sohnes zurück gebracht hast.
 @>Show Animation: This event, [Happy bubble]
 @>Wait: 24 frame(s)
-@>Text: Das erhälst du als kleines Dankeschön.
+@>Text: Das erhältst du als kleines Dankeschön.
 @>Conditional Branch: Script: pbReceiveItem(:SAFETYGOGGLES)
  @>Control Self Switch: A =ON
  @>
@@ -60907,8 +61615,7 @@ List of Event Commands:
 @>Text: \xn[Emil]Meine Frau mag keine Schlangen-Pokémon, 
  :    : deswegen darf ich keins haben.
 @>Text: \xn[Emil]Wenn du mir den Pokédex-Eintrag 
- :    : von Arbok zeigen 
- :    : kannst, habe ich etwas für dich!
+ :    : von Arbok zeigen kannst, habe ich etwas für dich!
 @>Script: activateQuest(:Quest26)
 @>Script: pbSetSelfSwitch(5,"A",true)
 @>Control Self Switch: A =ON
@@ -60942,7 +61649,7 @@ List of Event Commands:
  @>
 : Else
  @>Text: \xn[Emil]Zeige mir den Pokédex-Eintrag von Arbok
-  :    : und du erhälst eine Belohnung!
+  :    : und du erhältst eine Belohnung!
  @>
 : Branch End
 @>
@@ -68116,7 +68823,7 @@ List of Event Commands:
  @>Show Animation: This event, [Exclaim bubble]
  @>Wait: 12 frame(s)
  @>Text: \xn[Camp-Leiterin]Das Pichu scheint dich zu mögen.
- @>Text: \xn[Camp-Leiterin]Was hälst du davon, wenn du das 
+ @>Text: \xn[Camp-Leiterin]Was hältst du davon, wenn du das 
   :    : Pichu aufnimmst?
  @>Text: \xn[Camp-Leiterin]Es wird bei dir sicherlich gut
   :    : aufgehoben sein.
@@ -82864,7 +83571,7 @@ List of Event Commands:
   @>Text: \xn[Prof. Aurelia]Das ist lieb, ich bin sehr dankbar für 
    :    : deine Unterstützung!
   @>Script: completeQuest(:Quest17)
-  @>Text: \xn[Prof. Aurelia]Als Dankeschön erhälst du unseren 
+  @>Text: \xn[Prof. Aurelia]Als Dankeschön erhältst du unseren 
    :    : besten Honig.
   @>Script: pbReceiveItem(:MAXHONEY)
   @>Script: pbSetSelfSwitch(9,"B",true)
@@ -82891,7 +83598,7 @@ List of Event Commands:
    @>Text: \xn[Prof. Aurelia]Das ist lieb, ich bin sehr dankbar für 
     :    : deine Unterstützung!
    @>Script: completeQuest(:Quest17)
-   @>Text: \xn[Prof. Aurelia]Als Dankeschön erhälst du unseren 
+   @>Text: \xn[Prof. Aurelia]Als Dankeschön erhältst du unseren 
     :    : besten Honig.
    @>Script: pbReceiveItem(:MAXHONEY)
    @>Control Switches: [0197: Honweisel] = ON
@@ -82917,7 +83624,7 @@ List of Event Commands:
     @>Text: \xn[Prof. Aurelia]Das ist lieb, ich bin sehr dankbar für 
      :    : deine Unterstützung!
     @>Script: completeQuest(:Quest17)
-    @>Text: \xn[Prof. Aurelia]Als Dankeschön erhälst du unseren 
+    @>Text: \xn[Prof. Aurelia]Als Dankeschön erhältst du unseren 
      :    : besten Honig.
     @>Script: pbReceiveItem(:MAXHONEY)
     @>Control Switches: [0197: Honweisel] = ON
@@ -82943,7 +83650,7 @@ List of Event Commands:
      @>Text: \xn[Prof. Aurelia]Das ist lieb, ich bin sehr dankbar für 
       :    : deine Unterstützung!
      @>Script: completeQuest(:Quest17)
-     @>Text: \xn[Prof. Aurelia]Als Dankeschön erhälst du unseren 
+     @>Text: \xn[Prof. Aurelia]Als Dankeschön erhältst du unseren 
       :    : besten Honig.
      @>Script: pbReceiveItem(:MAXHONEY)
      @>Control Switches: [0197: Honweisel] = ON
@@ -82969,7 +83676,7 @@ List of Event Commands:
       @>Text: \xn[Prof. Aurelia]Das ist lieb, ich bin sehr dankbar für 
        :    : deine Unterstützung!
       @>Script: completeQuest(:Quest17)
-      @>Text: \xn[Prof. Aurelia]Als Dankeschön erhälst du unseren 
+      @>Text: \xn[Prof. Aurelia]Als Dankeschön erhältst du unseren 
        :    : besten Honig.
       @>Script: pbReceiveItem(:MAXHONEY)
       @>Control Switches: [0197: Honweisel] = ON
@@ -82995,7 +83702,7 @@ List of Event Commands:
        @>Text: \xn[Prof. Aurelia]Das ist lieb, ich bin sehr dankbar für 
         :    : deine Unterstützung!
        @>Script: completeQuest(:Quest17)
-       @>Text: \xn[Prof. Aurelia]Als Dankeschön erhälst du unseren 
+       @>Text: \xn[Prof. Aurelia]Als Dankeschön erhältst du unseren 
         :    : besten Honig.
        @>Script: pbReceiveItem(:MAXHONEY)
        @>Control Switches: [0197: Honweisel] = ON
@@ -129682,12 +130389,12 @@ List of Event Commands:
   @>Text: \xn[Arenaleiter Isaac]Und du bist nicht 
    :    : untergegangen.
   @>Text: \xn[Arenaleiter Isaac]Das verdient Respekt.
-  @>Text: \me[Badge get]Du erhälts den See-Orden.
+  @>Text: \me[Badge get]Du erhältst den Sturm-Orden.
    :    : \wtnp[110]
-  @>Script: $stats.set_time_to_badge(0)
+  @>Script: $stats.set_time_to_badge(1)
   :       : $player.badges[1] = true
   @>Text: \xn[Arenaleiter Isaac]Das ist der offizielle 
-   :    : Sturmorden.
+   :    : Sturm-Orden.
   @>Text: \xn[Arenaleiter Isaac]Hiermit erkenne ich deine Stärke 
    :    : an.
   @>Text: \xn[Arenaleiter Isaac]Dir ist bestimmt der Felsen vor 
@@ -150773,9 +151480,9 @@ List of Event Commands:
  :    : geschafft.
 @>Text: \xn[Marvin]Normalerweise mache ich das nicht aber 
  :    : das hier hast du dir hier mehr als verdient.
-@>Text: \me[Badge get]Du erhälst den Potenzial-Orden.
+@>Text: \me[Badge get]Du erhältst den Potenzial-Orden.
  :    : \wtnp[110]
-@>Script: $stats.set_time_to_badge(0)
+@>Script: $stats.set_time_to_badge(3)
 :       : $player.badges[3] = true
 @>Control Switches: [0007: Defeated Gym 4] = ON
 @>Control Variables: [0198] = 51
@@ -150784,7 +151491,7 @@ List of Event Commands:
  :    : Ephiron.
 @>Text: \xn[Arenaleiter Marvin]Sobald hier im Kraftwerk alles 
  :    : seinen gewohnten Gang geht, findest du mich dort.
-@>Text: \xn[Arenaleiter Marvin]Mit dem Orden erhälst du 
+@>Text: \xn[Arenaleiter Marvin]Mit dem Orden erhältst du 
  :    : Zutritt zum Schiff in Solhaven.
 @>Text: \xn[Arenaleiter Marvin]Das Schiff wird allerdings so 
  :    : schnell nicht starten, solange die Region weiter in 
@@ -158640,7 +159347,7 @@ List of Event Commands:
  :              : $>Turn Left
 @>Script: $game_temp.vs_transition_bg
 @>Script: $game_temp.vs_transition_bg = 
-:       : "Muramura"
+:       : "Masskito"
 @>Script: setBattleRule("cannotRun")
 :       : setBattleRule("outcome", 48)
 :       : setBattleRule("disablePokeBalls")
@@ -162491,6 +163198,8 @@ Trigger: Action Button
 List of Event Commands:
 @>Control Switches: [0032: Fateful encounters] = ON
 @>Play SE: 'MANAPHY', 80, 100
+@>Script: setBattleRule("databoxStyle", 
+:       : [:Basic, "{1}"])
 @>Script: $game_temp.vs_transition_bg
 @>Script: $game_temp.vs_transition_bg = 
 :       : "Manaphy"
@@ -168171,6 +168880,9 @@ List of Event Commands:
  @>Wait: 10 frame(s)
  @>Play SE: 'RAIKOU', 100, 100
  @>Wait: 10 frame(s)
+ @>Script: $game_temp.vs_transition_bg
+ @>Script: $game_temp.vs_transition_bg = 
+ :       : "Raikou"
  @>Conditional Branch: Script: chronoria_tower_spirit(:RAIKOU)
   @>Play ME: 'Key item get', 100, 100
   @>Text: \PN erhält die \c[1]Seele des Donners\c[0]!
@@ -168344,6 +169056,9 @@ List of Event Commands:
  @>Wait: 10 frame(s)
  @>Play SE: 'ENTEI', 100, 100
  @>Wait: 10 frame(s)
+ @>Script: $game_temp.vs_transition_bg
+ @>Script: $game_temp.vs_transition_bg = 
+ :       : "Entei"
  @>Conditional Branch: Script: chronoria_tower_spirit(:ENTEI)
   @>Play ME: 'Key item get', 100, 100
   @>Text: \PN erhält die \c[1]Seele des Feuers\c[0]!
@@ -168776,6 +169491,9 @@ List of Event Commands:
  @>Wait: 10 frame(s)
  @>Play SE: 'SUICUNE', 100, 100
  @>Wait: 10 frame(s)
+ @>Script: $game_temp.vs_transition_bg
+ @>Script: $game_temp.vs_transition_bg = 
+ :       : "Suicune"
  @>Conditional Branch: Script: chronoria_tower_spirit(:SUICUNE)
   @>Play ME: 'Key item get', 100, 100
   @>Text: \PN erhält die \c[1]Seele des Wassers\c[0]!
@@ -169493,6 +170211,8 @@ List of Event Commands:
 @>Script: $game_temp.vs_transition_bg
 @>Script: $game_temp.vs_transition_bg = 
 :       : "Diancie"
+@>Script: setBattleRule("databoxStyle", 
+:       : [:Basic, "{1}"])
 @>Script: setBattleRule("outcome", 48)
 :       : setBattleRule("cannotRun")
 :       : pkmn = Pokemon.new(:DIANCIE, 50)
@@ -189239,9 +189959,9 @@ List of Event Commands:
   @>Set Move Route: [EV016]
    :              : $>Graphic: (None)
   @>Set Event Location: [EV016],(049,001), Right
-  @>Text: \me[Badge get]Du erhälts den Shaymin-Orden.
+  @>Text: \me[Badge get]Du erhältst den Shaymin-Orden.
    :    : \wtnp[110]
-  @>Script: $stats.set_time_to_badge(0)
+  @>Script: $stats.set_time_to_badge(2)
   :       : $player.badges[2] = true
   @>Text: \xn[Sakura]Shaymin war gerührt von der Geste der 
    :    : Einwohner.
@@ -193666,7 +194386,7 @@ List of Event Commands:
 @>Text: \xn[???]Mein Name ist Kairos.
 @>Text: \xn[Captain Kairos]Also, wie gesagt, ich wäre bereit, 
  :    : dich an dein Ziel zu bringen.
-@>Text: \xn[Captain Kairos]Was hälst du davon?
+@>Text: \xn[Captain Kairos]Was hältst du davon?
 @>Show Choices: Ja, Gern
 (When Cancel: Choice 2)
 : When [Ja]
@@ -197371,7 +198091,7 @@ List of Event Commands:
  @>Wait: 24 frame(s)
  @>Script: completeQuest(:Quest24)
  @>Text: \xn[Steve]Da du der erste bist...
- @>Text: \xn[Steve]erhälst du...
+ @>Text: \xn[Steve]erhältst du...
  @>Text: \xn[Steve]diese wunderbare...
  @>Text: \xn[Steve]fabrikneue...
  @>Text: \xn[Steve]Schatz-Angel!
@@ -246595,7 +247315,7 @@ Trigger: Action Button
 
 List of Event Commands:
 @>Text: Endlich ist mein Mann wieder zu Hause.
-@>Text: Das hier erhälst du als Dankeschön.
+@>Text: Das hier erhältst du als Dankeschön.
 @>Script: pbReceiveItem(:EXPERTBELT)
 @>Control Self Switch: A =ON
 @>
@@ -270601,11 +271321,11 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Willkommen in der Schule für angehende Pokémon-
- :    : Trainer.
-@>Text: Falls dir etwas unklar sein sollte...
-@>Text: hier kannst du dein Wissen immer wieder 
- :    : auffrischen.
+@>Text: Willkommen in unserer Schule!
+@>Text: Obwohl, du kennst hier ja jeden Winkel.
+@>Text:  Wenn dir etwas nicht mehr einfällt, frag ruhig.
+@>Text: Dafür sind wir da!
+@>Text: Und unter uns: Ich muss auch ständig nachschlagen.
 @>
 
 #------------------------------------------------------------------------------
@@ -270770,8 +271490,9 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Du erinnerst dich, wie du für die Prüfungen gepaukt 
- :    : hast.
+@>Text: Mit einigen dieser Bücher hast du für die Prüfungen 
+ :    : gepaukt.
+@>Text: In einem der Bücher ist noch dein Kakaofleck.
 @>
 
 #------------------------------------------------------------------------------
@@ -270813,7 +271534,8 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Viele dieser Bücher kennst du nur zu gut.
+@>Text: Viele dieser Bücher kennst du fast auswendig.
+@>Text: Leider auch die langweiligen.
 @>
 
 #------------------------------------------------------------------------------
@@ -270960,9 +271682,10 @@ Trigger: Action Button
 
 List of Event Commands:
 @>Text: Ein Buch über versteckte Items.
-@>Text: "Versteckte Items können in Häusern nur 
- :    : Kühlschränken, Mülleimern und Kommoden sein."
-@>Text: "Draußen ist alles möglich."
+@>Text: "In Häusern lohnt sich ein Blick in Kühlschränke, 
+ :    : Mülleimer und Kommoden."
+@>Text: "Draußen kann überall etwas versteckt sein oder 
+ :    : jemand etwas verloren haben."
 @>
 
 #------------------------------------------------------------------------------
@@ -270985,20 +271708,20 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Auf "C" öffnest du das Menü.
-@>Text: Dort kannst du auf dein aktuelles Team zugreifen 
- :    : oder auch auf den Pokédex.
-@>Text: Dort werden im Spielverlauf weitere Symbole 
- :    : erscheinen.
+@>Text: Mit "C" öffnest du das Menü.
+@>Text: Du glaubst nicht, wie oft ich das gefragt werde!
+@>Text: Da findest du dein Team, den Pokédex und so weiter.
+@>Text: Je weiter du reist, desto mehr Symbole kommen 
+ :    : dazu.
 @>Show Picture: 1, 'menu_encounters', Center (150,150), (200%,200%), 255, Normal
-@>Text: Hier werden alle wilden Pokémon angezeigt, die sich 
- :    : in deiner Nähe befinden.
+@>Text: Und das hier ist mein Liebling: Es zeigt dir alle wilden 
+ :    : Pokémon in deiner Nähe!
 @>Erase Picture: 1
-@>Text: So bist du immer auf dem Laufenden, ob du bereits 
- :    : alle Pokémon gesehen oder sogar gefangen hast.
-@>Text: Darüber hinaus sind hier noch Optionen verfügbar, 
- :    : um das Spielerlebnis nach deinen Bedürfnissen 
- :    : anzupassen.
+@>Text: So siehst du sofort, welche dir noch fehlen. Mir 
+ :    : fehlen... ähm...
+@>Text: einige.
+@>Text: Und in den Optionen stellst du dir alles so ein, wie du 
+ :    : es magst.
 @>
 
 #------------------------------------------------------------------------------
@@ -271021,10 +271744,10 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Unter "Menü", "Pokémon", "Info" kannst du dir die 
- :    : Attacken deines Pokémon ansehen.
-@>Text: Du kannst sie auch nach Belieben sortieren und 
- :    : bereits verlernte Attacken wieder erlernen lassen.
+@>Text: Unter "Menü", "Pokémon", "Info" siehst du die 
+ :    : Attacken deines Pokémon.
+@>Text: Da kannst du sie sortieren und verlernte wieder 
+ :    : erlernen.
 @>
 
 #------------------------------------------------------------------------------
@@ -271047,13 +271770,13 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Wenn du ein "Basis-Item" besitzt, kannst du dieses 
- :    : "registrieren".
-@>Text: So kannst du beispielsweise eine Laterne 
- :    : registrieren,
-@>Text: damit du in der Höhle nur noch "D" drücken musst, um 
- :    : sie zu aktivieren.
-@>Text: Oder beim Angeln auch sehr hilfreich.
+@>Text: Kennst du das? Stockdunkle Höhle, und du wühlst im 
+ :    : Beutel nach der Laterne?
+@>Text: Dann "registrier" sie doch! Danach drückst du nur 
+ :    : noch "D", und es wird hell.
+@>Text: Das geht auch mit anderen Basis-Items.
+@>Text: Mit der Angel zum Beispiel. Seitdem entwischt mir 
+ :    : kein Karpador mehr!
 @>
 
 #------------------------------------------------------------------------------
@@ -271076,17 +271799,14 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Früher gab es mal sogenannte VMs.
-@>Text: Diese Maschinen haben Attacken beinhaltet, die nicht 
- :    : mehr verlernt werden konnten.
-@>Text: Dafür konnte man, wenn man das Pokémon mit der 
- :    : Attacke im Team hatte,
-@>Text: Bäume zerschneiden, surfen oder auch fliegen.
-@>Text: Die Zeiten sind vorbei.
-@>Text: Inzwischen werden Items verteilt, damit nicht jedes 
- :    : Mal Attackenslots für die VMs verschwendet 
- :    : werden.
-@>Text: Und die Attacken sind auch wieder verlernbar.
+@>Text: TMs sind das Beste überhaupt!
+@>Text: Damit bringst du deinem Pokémon neue Attacken bei.
+@>Text: Stell dir vor: Dein Gegner glaubt, er ist im Vorteil...
+@>Text: und dann kommst du mit einer Attacke, mit der er nie 
+ :    : gerechnet hätte! Bäm!
+@>Text: Und du kannst jede TM so oft benutzen, wie du willst.
+@>Text: Und falls du es bereust, holst du dir die alte Attacke in 
+ :    : der Info zurück.
 @>Show Animation: This event, [Happy bubble]
 @>Wait: 24 frame(s)
 @>Set Move Route: This event
@@ -271117,30 +271837,31 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Bei mir erfährst du alles über Wesen.
-@>Text: Was möchtest du?
-@>Show Choices: Mehr über Wesen erfahren, Weiter gehen
+@>Text: Pokémon haben Charakter, genau wie wir!
+@>Text: Man nennt das "Wesen".
+@>Text: Soll ich dir mehr darüber erzählen?
+@>Show Choices: Mehr erfahren, Weitergehen
 (When Cancel: Choice 2)
-: When [Mehr über Wesen erfahren]
- @>Text: Wesen beeinflussen die Werte von Pokémon.
- @>Text: Jedes Wesen erhöht einen Wert um 10%, senkt dafür 
-  :    : aber auch einen Wert um ebenfalls 10%.
- @>Text: Ein Beispiel: Das "ruhige" Wesen erhöht den Sp.-
-  :    : Angriff und senkt die Initiative.
- @>Text: Es gibt aber auch neutrale Wesen, wie z.B. das 
-  :    : "ernste" Wesen.
- @>Text: Senkt und erhöht gleichzeitig die Initiative, sodass der 
-  :    : Wert ausgeglichen bleibt.
- @>Text: Welches Wesen dein Pokémon besitzt, kannst du in 
-  :    : der Info auf Seite 2 des jeweiligen Pokémon 
-  :    : nachlesen.
- @>Text: Außerdem ist der Wert, der um 10% erhöht wird, 
-  :    : grün markiert
- @>Text: und der Wert, der um 10% gesenkt wird, rot markiert.
- @>Text: Bei neutralen Wesen erscheint keine Markierung.
+: When [Mehr erfahren]
+ @>Text: Das Wesen wirkt sich auf die Werte deines Pokémon 
+  :    : aus.
+ @>Text: Meistens wird ein Wert um 10 % stärker und dafür 
+  :    : ein anderer um 10 % schwächer.
+ @>Text: Meins ist zum Beispiel "Ruhig".
+ @>Text: Super Spezial-Angriff! Aber bis es mal in die Gänge 
+  :    : kommt...
+ @>Text: Seine Initiative leidet nämlich darunter.
+ @>Text: Und dann gibt es noch die Neutralen, zum Beispiel 
+  :    : "Ernst".
+ @>Text: Da bleiben alle Werte, wie sie sind.
+ @>Text: Welches Wesen dein Pokémon hat, steht in der Info 
+  :    : auf Seite 2.
+ @>Text: Grün heißt: Der Wert ist erhöht. Rot heißt: Er ist 
+  :    : gesenkt.
+ @>Text: Und wenn gar nichts bunt ist, ist das Wesen neutral.
  @>
-: When [Weiter gehen]
- @>Text: Ciao!
+: When [Weitergehen]
+ @>Text: Na gut. Aber du verpasst was!
  @>
 : Branch End
 @>
@@ -271165,35 +271886,37 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Hi, ich bin Expertin für EVs.
-@>Text: Falls du etwas mehr über sie erfahren möchtest, sag 
- :    : einfach Bescheid.
-@>Show Choices: Na Logo, Jetzt nicht
+@>Text: Hi! Ich bin hier die Expertin für EVs.
+@>Text: Die anderen schlafen dabei immer ein.
+@>Text: Willst du mehr darüber wissen? Bitte sag Ja!
+@>Show Choices: Na klar, Jetzt nicht
 (When Cancel: Choice 2)
-: When [Na Logo]
- @>Text: Im Gegensatz zu den IVs lassen sich EVs der 
-  :    : Pokémon beeinflussen und verändern.
- @>Text: Am Anfang hat jedes Pokémon 0 EVs auf jedem 
-  :    : seiner Werte (Angriff, ...). 
- @>Text: Mit jedem Pokémon, dass es besiegt, erhält es 
-  :    : unterschiedlich viele Erfahrungs-Variablen.
- @>Text: Wenn dein Pokémon z.B. ein Bisasam besiegt, erhält 
-  :    : es immer 1 EV auf den Spezial-Angriff.
- @>Text: Bei einem Bisaflor sind es schon 2 EVs auf den 
-  :    : Spezial-Angriff und 1 auf die Spezial-Verteidigung.
- @>Text: Zusätzlich gibt es auch noch Vitamine wie Protein 
-  :    : oder Zink, welche die einzelnen Werte steigern 
-  :    : können.
- @>Text: Das Maximun für jeden Wert beträgt hier 255.
- @>Text: Wobei alle 4 EVs der tatsächliche Wert um 1 steigt 
-  :    : (max. also 63 Punkte).
- @>Text: Man kann nicht jeden EV auf 255 boosten.
- @>Text: 510 Punkte können hier insgesamt auf die 6 Werte 
-  :    : verteilt werden.
- @>Text: Diese EVs sind alle jederzeit über das Team-Menü 
-  :    : abrufbar.
+: When [Na klar]
+ @>Text: Wirklich?!
+ @>Text: Okay! Also: EVs bekommt dein Pokémon durch 
+  :    : Training.
+ @>Text: IVs sind angeboren. Aber die EVs, die hast du selbst 
+  :    : in der Hand!
+ @>Text: Am Anfang steht alles auf null.
+ @>Text: Mit jedem Sieg kommen welche dazu. Wie viele und 
+  :    : wofür, hängt vom Gegner ab.
+ @>Text: Ein Bisasam bringt dir 1 EV für den Spezial-Angriff.
+ @>Text: Ein Bisaflor sogar 2! Und noch 1 für die Spezial-
+  :    : Verteidigung obendrauf.
+ @>Text: Oder du nimmst Vitamine wie Protein oder Zink. 
+  :    : Schmecken scheußlich, wirken super!
+ @>Text: Pro Wert gehen höchstens 252 EVs.
+ @>Text: Auf Level 100 sind 4 EVs ein ganzer Punkt. Das 
+  :    : macht bis zu 63 Punkte mehr!
+ @>Text: Und jetzt kommt der Haken:
+ @>Text: Insgesamt schafft ein Pokémon nur 510 EVs. Du 
+  :    : musst dich also entscheiden!
+ @>Text: Nachschauen kannst du das jederzeit in der Info 
+  :    : deines Pokémon.
  @>Conditional Branch: Switch [0171: Item erhalten Schule] == OFF
-  @>Text: Dafür, dass du mir so lange zugehört hast:
+  @>Text: Du bist ja noch wach! Das hat vor dir keiner 
+   :    : geschafft.
+  @>Text: Hier, das hast du dir verdient!
   @>Script: pbReceiveItem(:CALCIUM)
   @>Control Switches: [0171: Item erhalten Schule] = ON
   @>
@@ -271202,7 +271925,8 @@ List of Event Commands:
  : Branch End
  @>
 : When [Jetzt nicht]
- @>Text: Tschöö!
+ @>Text: Schade... Dann erzähle ich es eben wieder der 
+  :    : Zimmerpflanze.
  @>
 : Branch End
 @>
@@ -271238,8 +271962,10 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Ich lerne gerade für einen Test.
-@>Text: Mir hilft es, wenn ich dabei auf und ab gehe.
+@>Text: Feuer schlägt Pflanze, Pflanze schlägt Wasser, 
+ :    : Wasser schlägt... äh...
+@>Text: Bring mich nicht raus! Ich hab gleich einen Test, und 
+ :    : beim Laufen merke ich mir alles besser!
 @>
 
 #------------------------------------------------------------------------------
@@ -271262,13 +271988,16 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Aktuelles Thema sind Fossil-Pokémon.
-@>Text: Manche sind eigentlich ausgestorben, aber man 
- :    : konnte sie irgendwie aus Fossilien reinka...reink... 
- :    : wiederbeleben.
-@>Text: Manche Fossil-Pokémon habe ich aber auch schon in 
- :    : der Wildnis gesehen.
-@>Text: Ich blicke da überhaupt nicht durch.
+@>Text: Fossil-Pokémon! Die sind seit Ewigkeiten 
+ :    : ausgestorben!
+@>Text: Und dann hat man sie einfach aus einem Stein 
+ :    : re...
+@>Text: reink...
+@>Text: wieder lebendig gemacht!
+@>Text: Aber neulich lief mir so eins über den Weg.
+@>Text: In der Wildnis! Ganz gemütlich!
+@>Text: Ausgestorben, nicht ausgestorben... Ich blicke da 
+ :    : überhaupt nicht durch!
 @>Set Move Route: This event
  :              : $>Turn Up
 @>
@@ -271293,8 +272022,11 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Pokémon leben hier in Einklang mit den Menschen.
-@>Text: Das versuchen wir den Schülern hier beizubringen.
+@>Text: Am ersten Tag wollen alle nur wissen, wie man 
+ :    : gewinnt.
+@>Text: Und am letzten teilen sie ihr Pausenbrot mit ihrem 
+ :    : Pokémon.
+@>Text: Dafür mache ich das hier.
 @>Set Move Route: This event
  :              : $>Turn Down
 @>
@@ -271381,8 +272113,8 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Trainer Tipps: Stärken und Schwächen jedes 
- :    : Pokémon Typen.
+@>Text: Trainer-Tipps: Stärken und Schwächen aller 
+ :    : Pokémon-Typen.
 @>Script: pbTypeMatchUI
 @>
 
@@ -271448,15 +272180,19 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Eine der Möglichkeiten, wie Pokémon-Trainer ihre 
- :    : Pokémon stärker machen, ist der Einsatz von TMs.
-@>Text: Wenn man TMs geschickt einsetzt, kann dein 
- :    : Pokémon seinen Gegner sogar besiegen,
-@>Text: selbst wenn es vom Typ her im Nachteil ist.
-@>Text: Du kannst TMs so oft benutzen, wie du willst.
-@>Text: Super praktisch!
-@>Text: Und wenn dir eine Attacke nicht gefällt, kannst du 
- :    : bereits vergessene Attacken wieder beibringen.
+@>Text: Meine Oma erzählt immer von den VMs.
+@>Text: Kennst du die noch?
+@>Text: Das waren Attacken, die dein Pokémon nie wieder 
+ :    : verlernen konnte. Nie wieder!
+@>Text: Klar, dafür konnte es Bäume zerschneiden, surfen 
+ :    : oder fliegen...
+@>Text: aber ein Attackenplatz war für immer futsch. Gemein, 
+ :    : oder?
+@>Text: Zum Glück ist das vorbei!
+@>Text: Heute gibt es dafür Items, und dein Pokémon behält 
+ :    : alle seine Plätze.
+@>Text: Und verlernen kann es auch alles wieder. Oma ist 
+ :    : richtig neidisch!
 @>Set Move Route: This event
  :              : $>Turn Up
 @>
@@ -271481,55 +272217,49 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Ich erzähle dir die Grundlagen der Pokémon Werte, 
- :    : wenn du möchtest.
+@>Text: Soll ich dir die Werte der Pokémon erklären?
+@>Text: Ich übe gerade für mein Referat!
 @>Show Choices: Gerne, Später
 (When Cancel: Choice 2)
 : When [Gerne]
- @>Text: Jede Pokémon-Spezies besitzt unterschiedliche 
+ @>Text: Ähem. Jede Pokémon-Art hat ihre eigenen 
   :    : Basiswerte.
- @>Text: Fängst du mehrere Pokémon einer Spezies, haben 
-  :    : diese immer die gleichen Basiswerte.
- @>Text: Ich rede hier von LP, wie viel Schaden das Pokémon 
-  :    : einstecken kann.
- @>Text: Von Angriff, die Stärke bei physischen Attacken.
- @>Text: Von Verteidigung, den Widerstand gegen physische 
-  :    : Attacken.
- @>Text: Dem Spezial Angriff, also die Stärke spezieller 
-  :    : Attacken.
- @>Text: Der Spezial Verteidigung, dem Widerstand gegen 
-  :    : spezielle Attacken.
- @>Text: Und schlussendlich der Initiative, die entscheidet, 
-  :    : wer zuerst angreift.
- @>Text: Ganz einfaches Beispiel:
- @>Text: Bronzel hat eine Initiative Basiswert von 23.
- @>Text: Ein Pikachu dagegen, kann einen Basiswert von 
-  :    : 90 aufweisen.
- @>Text: Pikachus Initiative-Basiswert ist höher, also greift 
-  :    : Pikachu im Kampf zuerst an.
- @>Text: Höherer Angriffs Basiswert bedeutet also auch mehr 
-  :    : physischer Schaden, der durch Attacken angerichtet 
-  :    : wird.
- @>Text: Das ist die Grundlage jeder Berechnung im Kampf.
- @>Text: Hinzu kommen einige weitere Faktoren, wie das 
-  :    : Level, die IV-Werte, EV-Werte und das Wesen.
- @>Text: Je höher das Level, desto mehr wird jeder Wert 
-  :    : erhöht.
- @>Text: IVs sind unveränderbar und sind sozusagen die 
-  :    : Gene, des Pokémon.
- @>Text: EVs sind die Belohnungen für Fleiß und Anstrengung, 
-  :    : nach hartem Training.
+ @>Text: Fängst du zehn Pikachu, haben alle zehn dieselben. 
+  :    : Hach, zehn Pikachu...
+ @>Text: Äh, wo war ich? Genau: Die LP sagen, wie viel ein 
+  :    : Pokémon einstecken kann.
+ @>Text: Der Angriff zählt für physische Attacken. Also 
+  :    : Beißen, Kratzen, Draufhauen.
+ @>Text: Und die Verteidigung schützt davor.
+ @>Text: Der Spezial-Angriff zählt für spezielle Attacken. 
+  :    : Flammen, Blitze, so was.
+ @>Text: Und davor schützt?
+ @>Text: Richtig, die Spezial-Verteidigung!
+ @>Text: Und die Initiative entscheidet, wer zuerst dran ist.
+ @>Text: Ein Beispiel!
+ @>Text: Bronzel hat bei der Initiative einen Basiswert von 23.
+ @>Text: Pikachu hat 90. Neunzig!
+ @>Text: Bei gleichem Level hat Pikachu also schon 
+  :    : angegriffen, bevor Bronzel überhaupt wach ist.
+ @>Text: Und mit dem Angriff ist es genauso: höherer 
+  :    : Basiswert, mehr Wumms.
+ @>Text: Dazu kommen noch vier Dinge: Level, IVs, EVs und 
+  :    : das Wesen.
+ @>Text: Das Level ist einfach. Je höher, desto stärker.
+ @>Text: Die IVs sind sozusagen die Gene. Die sind 
+  :    : angeboren.
+ @>Text: Und die EVs gibt es nur für hartes Training.
  @>Text: Kein Training, keine EVs.
- @>Text: Und Schlussendlich noch das Wesen, welches 
-  :    : jeweils einen Wert um 10% erhöht und einen anderen 
-  :    : verringert.
- @>Text: Das waren jetzt nur die Kurzfassungen.
- @>Text: Solltest du noch mehr zu den einzelnen Themen 
-  :    : wissen wollen, frag einfach meine Kollegen.
- @>Text: Alle diese Werte, von denen ich dir berichtet habe, 
-  :    : findest du in der Info deines Pokémon.
- @>Text: Schau dort einfach mal rein, vielleicht wird dann 
-  :    : schon einiges klarer.
+ @>Text: Wer faul ist, bekommt keine. Genau wie bei den 
+  :    : Noten hier...
+ @>Text: Und das Wesen macht meistens einen Wert stärker 
+  :    : und dafür einen anderen schwächer.
+ @>Text: Puh! Geschafft! War das verständlich?
+ @>Text: Falls nicht: Für EVs und Wesen haben wir hier zwei 
+  :    : echte Profis.
+ @>Text: Und alle Werte findest du in der Info deines Pokémon.
+ @>Text: Schau ruhig mal rein. Und drück mir die Daumen fürs 
+  :    : Referat!
  @>Set Move Route: This event
   :              : $>Turn Left
  @>
@@ -271558,8 +272288,8 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Trainer Tipps: Stärken und Schwächen jedes 
- :    : Pokémon Typen.
+@>Text: Trainer-Tipps: Stärken und Schwächen aller 
+ :    : Pokémon-Typen.
 @>Script: pbTypeMatchUI
 @>
 
@@ -272038,6 +272768,9 @@ List of Event Commands:
 @>Text: Ich habe mein Pokémon immer dabei! Es weicht 
  :    : niemals von meiner Seite.
 @>Text: Sogar in der Schule.
+@>Text: Wir machen sogar gemeinsam Hausaufgaben.
+@>Text: Aber sie lässt mich nie abschreiben, ganz schön 
+ :    : streng!
 @>Show Animation: [Blitza], [Exclaim bubble]
 @>Play SE: 'JOLTEON', 100, 100
 @>Set Move Route: This event
@@ -272091,13 +272824,15 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Die Mega-Entwicklung ist unglaublich stark.
-@>Text: Damit deine Pokémon sich Mega-Entwicklen können, 
- :    : brauchst du ein Mega-Armband und dein Pokémon 
- :    : seinen Mega-Stein.
-@>Text: Im Kampf kann jeweils nur ein Pokémon deines Teams 
- :    : die Mega-Entwicklung ausführen.
-@>Text: Wähle also weise, wem du einen Mega-Stein gibst.
+@>Text: Die Mega-Entwicklung!
+@>Text: Ich bekomme schon Gänsehaut, wenn ich nur davon 
+ :    : rede.
+@>Text: Du brauchst ein Mega-Armband, und dein Pokémon 
+ :    : muss seinen Mega-Stein tragen.
+@>Text: Aber pro Kampf kann das nur ein einziges Pokémon 
+ :    : aus deinem Team.
+@>Text: Überleg dir also gut, wem du einen Mega-Stein gibst. 
+ :    : Sonst ist noch jemand beleidigt!
 @>Set Move Route: This event
  :              : $>Turn Up
 @>
@@ -272122,8 +272857,8 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Wenn du F1 drückst, kannst du die Steuerung 
- :    : anpassen.
+@>Text: Schau bei der Wiki-Seite vorbei, falls du 
+ :    : recherchieren möchtest.
 @>Set Move Route: This event
  :              : $>Turn Up
 @>
@@ -272148,8 +272883,10 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Falls du eine Quest findest, erscheint diese im 
+@>Text: Wenn du eine Quest findest, steht sie danach im 
  :    : Pause-Menü.
+@>Text: Ohne die Liste würde ich alles vergessen.
+@>Text: Was wollte ich hier oben eigentlich?
 @>Set Move Route: This event
  :              : $>Turn Down
 @>
@@ -272175,23 +272912,26 @@ Trigger: Action Button
 
 List of Event Commands:
 @>Text: \xn[Lea]Oh, hallo!
-@>Text: \xn[Lea]Schön, dass du vorbeikommst.
-@>Text: \xn[Lea]Weißt du, ich beschäftige mich schon seit 
- :    : Wochen mit Entwicklungsitems.
-@>Text: \xn[Lea]Es ist schon faszinierend, wie viele Pokémon 
- :    : nur durch ein bestimmtes Item ihre wahre Form 
- :    : erreichen können.
-@>Text: \xn[Lea]Mein Sichlor hier zum Beispiel...
-@>Text: \xn[Lea]es könnte sich mit einem Metallmantel zu 
- :    : Scherox entwickeln.
-@>Text: \xn[Lea]Aber leider habe ich keinen Metallmantel.
-@>Text: \xn[Lea]Ich habe schon viele Shops und auch die 
- :    : Gegend durchsucht.
-@>Text: \xn[Lea]Aber ohne Erfolg.
-@>Text: \xn[Lea]Würdest du mir vielleicht helfen und einen für 
- :    : mich finden?
-@>Text: \xn[Lea]Das würde mir wirklich unglaublich viel 
- :    : bedeuten.
+@>Text: \xn[Lea]Du kommst genau richtig!
+@>Text: \xn[Lea]Interessierst du dich für Entwicklungs-Items?
+@>Text: \xn[Lea]Ich rede seit Wochen von nichts anderem!
+@>Text: \xn[Lea]Meine Freundinnen verdrehen schon die 
+ :    : Augen, wenn ich nur damit anfange.
+@>Text: \xn[Lea]Aber überleg doch mal: ein einziges Item, und 
+ :    : dein Pokémon wird zu etwas völlig Neuem!
+@>Text: \xn[Lea]Siehst du mein Sichlor hier?
+@>Text: \xn[Lea]Mit einem Metallmantel könnte es ein Scherox 
+ :    : werden.
+@>Text: \xn[Lea]Ein SCHEROX!
+@>Text: \xn[Lea]Ich habe sogar schon davon geträumt, 
+ :    : zweimal!
+@>Text: \xn[Lea]Aber ich finde einfach keinen.
+@>Text: \xn[Lea]Ich war in jedem Laden und bin durch jedes 
+ :    : Gebüsch gekrochen.
+@>Text: \xn[Lea]Falls du unterwegs einen Metallmantel 
+ :    : findest... denkst du dann an uns?
+@>Text: \xn[Lea]Das wäre das Allergrößte!
+@>Text: \xn[Lea]Für mich und für Sichlor!
 @>Script: activateQuest(:Quest83)
 @>Script: pbSetSelfSwitch(27,"A",true)
 @>Set Move Route: This event
@@ -272215,26 +272955,32 @@ Trigger: Action Button
 
 List of Event Commands:
 @>Conditional Branch: Script: $bag.has?(:METALCOAT)
- @>Text: \xn[Lea]Warte...
- @>Text: \xn[Lea]ist das...?!
- @>Text: \xn[Lea]Das ist ja wirklich ein Metallmantel!
- @>Text: \xn[Lea]Ich kann es kaum glauben, du hast 
-  :    : tatsächlich einen gefunden!
- @>Text: \xn[Lea]Würdest du mir den Metallmantel überlassen?
- @>Text: \xn[Lea]Damit könnte mein Sichlor endlich zu Scherox 
-  :    : werden, wovon ich schon so lange träume.
+ @>Text: \xn[Lea]Warte, warte, warte.
+ @>Text: \xn[Lea]Ist das etwa...?
+ @>Text: \xn[Lea]EIN METALLMANTEL!
+ @>Text: \xn[Lea]Ein echter! Du hast wirklich einen gefunden!
+ @>Text: \xn[Lea]Ähm... also...
+ @>Text: \xn[Lea]Würdest du ihn mir überlassen?
+ @>Text: \xn[Lea]Bitte, bitte, bitte!
  @>Show Choices: Ja, Nein
  (When Cancel: Choice 2)
  : When [Ja]
-  @>Text: \xn[Lea]Juhu, vielen, vielen Dank!
-  @>Text: \xn[Lea]Ich könnte vor Freude im Kreis hüpfen!
+  @>Script: $bag.remove(:METALCOAT)
+  @>Text: \xn[Lea]JAAA! Danke, danke, danke!
+  @>Set Move Route: This event
+   :              : $>Jump: +0,+0
+  @>Wait: 6 frame(s)
+  @>Text: \xn[Lea]Oh Mann, meine Hände zittern richtig!
   @>Set Move Route: This event
    :              : $>Turn Down
   @>Set Move Route: [Sichlor / Scherox]
    :              : $>Turn Up
-  @>Text: \xn[Lea]Sichlor, hast du das gehört?
-  @>Text: \xn[Lea]Heute ist endlich der große Tag!
-  @>Text: \xn[Lea]Bist du bereit für den nächsten Schritt?
+  @>Text: \xn[Lea]Sichlor! Hast du das gehört?
+  @>Text: \xn[Lea]Heute ist es so weit!
+  @>Text: \xn[Lea]Jeden Abend haben wir uns das ausgemalt, 
+   :    : weißt du noch?
+  @>Text: \xn[Lea]Okay. Tief durchatmen.
+  @>Text: \xn[Lea]Bist du bereit? Ich nämlich nicht!
   @>Show Animation: [Sichlor / Scherox], [Aura]
   @>Wait: 30 frame(s)
   @>Script: pbSetSelfSwitch(28,"A",true)
@@ -272250,25 +272996,34 @@ List of Event Commands:
   @>Wait: 20 frame(s)
   @>Show Animation: This event, [Heart Emote]
   @>Wait: 20 frame(s)
-  @>Text: \xn[Lea]Wahnsinn! 
-  @>Text: \xn[Lea]Schau es dir an!
-  @>Text: \xn[Lea]Es hat wirklich funktioniert, ich habe jetzt ein 
-   :    : Scherox!
-  @>Text: \xn[Lea]Von jetzt an wird die blöde Katharina aus 
-   :    : der Klasse blöd gucken, mit ihren Gestein-Pokémon.
-  @>Text: \xn[Lea]Sie wird keine schönen Schultage mehr 
-   :    : haben.
+  @>Text: \xn[Lea]Oh, wow. Schau dich nur an! Du glänzt ja 
+   :    : richtig!
+  @>Text: \xn[Lea]Ich habe ein Scherox.
+  @>Text: \xn[Lea]ICH HABE EIN SCHEROX!
+  @>Set Move Route: This event
+   :              : $>Jump: +0,+0
+  @>Wait: 6 frame(s)
   @>Set Move Route: This event
    :              : $>Turn toward Player
-  @>Text: \xn[Lea]Natürlich erhälst du eine Gegenleistung von 
-   :    : mir.
-  @>Text: \xn[Lea]Das hier ist für dich.
+  @>Text: \xn[Lea]Ich glaube, ich muss weinen.
+  @>Text: \xn[Lea]Nein, ich weine schon!
+  @>Text: \xn[Lea]Das muss ich sofort Katharina zeigen!
+  @>Text: \xn[Lea]Ihre Gestein-Pokémon haben uns jedes Mal 
+   :    : plattgemacht.
+  @>Text: \xn[Lea]Jetzt kann ich mich endlich revanchieren.
+  @>Text: \xn[Lea]Oh! Und du!
+  @>Text: \xn[Lea]Dich hätte ich vor lauter Freude fast 
+   :    : vergessen!
+  @>Text: \xn[Lea]Hier, der gehört jetzt dir. Keine Widerrede!
   @>Script: pbReceiveItem(:NATURECHANGER)
+  @>Text: \xn[Lea]Das ist ein Seelenspiegel.
   @>Text: \xn[Lea]Damit kannst du das Wesen deiner Pokémon 
-   :    : nach Belieben ändern.
-  @>Text: \xn[Lea]Praktisch, oder?!
-  @>Text: \xn[Lea]Vielleicht hilft es dir mehr, als es mir geholfen 
-   :    : hat.
+   :    : ändern, wie du willst.
+  @>Text: \xn[Lea]Ich brauche ihn nicht.
+  @>Text: \xn[Lea]An Scherox würde ich nie im Leben etwas 
+   :    : ändern!
+  @>Text: \xn[Lea]Danke. Wirklich.
+  @>Text: \xn[Lea]Das vergesse ich dir nie.
   @>Script: completeQuest(:Quest83)
   @>Script: pbSetSelfSwitch(27,"B",true)
   @>Set Move Route: This event
@@ -272278,20 +273033,19 @@ List of Event Commands:
   @>Control Self Switch: B =ON
   @>
  : When [Nein]
-  @>Text: \xn[Lea]Schade, aber vielleicht überlegst du es dir ja 
-   :    : nochmal.
+  @>Text: \xn[Lea]Oh...
+  @>Text: \xn[Lea]Nein, schon gut.
+  @>Text: \xn[Lea]Er gehört ja dir.
+  @>Text: \xn[Lea]Aber falls du es dir anders überlegst: Wir 
+   :    : laufen nicht weg!
   @>
  : Branch End
  @>
 : Else
- @>Text: \xn[Lea]Ich wollte schon immer mein Sichlor zu einem
-  :    : Scherox entwickeln.
- @>Text: \xn[Lea]Das ist ohne Metallmantel geht das leider 
-  :    : nicht.
- @>Text: \xn[Lea]Falls du zufällig mal einen übrig haben 
-  :    : solltest...
- @>Text: \xn[Lea]ich würde ihn wirklich sehr zu schätzen 
-  :    : wissen.
+ @>Text: \xn[Lea]Und? Hast du einen Metallmantel gefunden?
+ @>Text: \xn[Lea]Nein? Nicht schlimm!
+ @>Text: \xn[Lea]Sichlor übt solange schon mal, gefährlich zu 
+  :    : gucken.
  @>Set Move Route: This event
   :              : $>Turn Right
  @>
@@ -272313,11 +273067,12 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: \xn[Lea]Seit Scherox an meiner Seite ist, fühle ich 
- :    : mich direkt viel stärker.
-@>Text: \xn[Lea]Ich glaube, es könnte mein Lieblingspokémon 
- :    : werden.
-@>Text: \xn[Lea]Hast du schon einen Favoriten gefunden?
+@>Text: \xn[Lea]Scherox und ich waren heute schon dreimal 
+ :    : spazieren. Damit es auch wirklich jeder sieht!
+@>Text: \xn[Lea]Und Katharina? Hat kein Wort gesagt. Kein 
+ :    : einziges! Hihi!
+@>Text: \xn[Lea]Hast du auch ein Pokémon, das dir wichtiger 
+ :    : ist als alle anderen?
 @>
 
 #------------------------------------------------------------------------------
@@ -272424,20 +273179,19 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Bei mir kannst du einstellen, ob die Menü-Option 
- :    : "Tastenbelegung" im Menü angezeigt werden soll.
+@>Text: Soll der Punkt "Tastenbelegung" bei dir im Menü 
+ :    : stehen? Ich kann das umstellen.
 @>Text: Empfohlen werden dort die Standard-Einstellungen.
-@>Show Choices: Anzeigen, Weg damit
+@>Show Choices: Anzeigen, Ausblenden
 (When Cancel: Choice 2)
 : When [Anzeigen]
  @>Control Switches: [0386: Menü Tastenbelegung] = ON
- @>Text: "Tastenbelegung" steht im Menü als Option zur 
-  :    : Auswahl.
+ @>Text: Erledigt! "Tastenbelegung" steht jetzt im Menü.
  @>
-: When [Weg damit]
+: When [Ausblenden]
  @>Control Switches: [0386: Menü Tastenbelegung] = OFF
- @>Text: "Tastenbelegung" wird im Menü nicht weiter 
-  :    : angezeigt.
+ @>Text: Und weg damit! "Tastenbelegung" ist jetzt 
+  :    : ausgeblendet.
  @>
 : Branch End
 @>Set Move Route: This event
@@ -272616,12 +273370,12 @@ Trigger: Action Button
 
 List of Event Commands:
 @>Text: Ein Buch über Entwicklungen.
-@>Text: "Viele Pokémon können sich entwickeln, sobald sie 
- :    : ein bestimmtes Level erreicht haben."
-@>Text: "Andere wiederum benötigen einen bestimmten Stein 
- :    : oder einen hohen Freundschaftswert."
-@>Text: "Bei anderen ist die Tageszeit entscheidend oder das 
- :    : Wetter."
+@>Text: "Viele Pokémon entwickeln sich, sobald sie ein 
+ :    : bestimmtes Level erreichen."
+@>Text: "Andere brauchen einen besonderen Stein oder eine 
+ :    : enge Bindung zu ihrem Trainer."
+@>Text: "Bei manchen kommt es sogar auf die Tageszeit oder 
+ :    : das Wetter an."
 @>
 
 #------------------------------------------------------------------------------
@@ -272752,7 +273506,9 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Bücher über Pokémon-Typen.
+@>Text: Ein Buch über Pokémon-Typen.
+@>Text: "Ein Pokémon hat einen oder zwei Typen. Magnetilo 
+ :    : ist zum Beispiel Elektro und Stahl."
 @>
 
 #------------------------------------------------------------------------------
@@ -272773,7 +273529,10 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Bücher über Pokémon-Typen.
+@>Text: Ein Buch über seltene Typen.
+@>Text: "Kann ein Pokémon jeden Typ in sich tragen? Siehe 
+ :    : Seite 212."
+@>Text: Seite 212 wurde herausgerissen.
 @>
 
 #------------------------------------------------------------------------------
@@ -272794,7 +273553,9 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Bücher über Typen-Wirkungen.
+@>Text: Ein Buch über Typen-Wirkungen.
+@>Text: "Wasser löscht Feuer, Feuer verbrennt Pflanze, und 
+ :    : Pflanze trinkt Wasser."
 @>
 
 #------------------------------------------------------------------------------
@@ -272815,7 +273576,11 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Bücher über Typen-Wirkungen.
+@>Text: Ein Buch mit dem Titel "Warum hat das nicht 
+ :    : gewirkt?!"
+@>Text: "Elektro-Attacken wirken nicht gegen Boden, 
+ :    : Normal-Attacken nicht gegen Geist."
+@>Text: "Und Drachen-Attacken prallen an Feen einfach ab."
 @>
 
 #------------------------------------------------------------------------------
@@ -272836,7 +273601,9 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Bücher über Entwicklungen von Pokémon.
+@>Text: Ein Buch über Entwicklungen durch Levelaufstieg.
+@>Text:  "Aus Karpador wird auf Level 20 ein Garados. Also 
+ :    : bitte nicht über Karpador lachen."
 @>
 
 #------------------------------------------------------------------------------
@@ -272857,7 +273624,10 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Bücher über Entwicklungen von Pokémon.
+@>Text: Ein dickes Buch, in dem es nur um Evoli geht.
+@>Text:  "Acht Entwicklungen sind bekannt. Kaum ein 
+ :    : Pokémon hat so viele Wege vor sich."
+@>Text: Jemand hat überall kleine Pfoten an den Rand gemalt.
 @>
 
 #------------------------------------------------------------------------------
@@ -272878,7 +273648,9 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Bücher über Attacken, die Schaden verursachen.
+@>Text: Ein Buch über Wetter-Attacken.
+@>Text: "Sonnentag ruft die Sonne, Regentanz den Regen. 
+ :    : Normalerweise hält das fünf Runden."
 @>
 
 #------------------------------------------------------------------------------
@@ -272899,7 +273671,10 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Bücher über Attacken, die Schaden verursachen.
+@>Text: Zwischen den Seiten dieses Buches rieselt Sand 
+ :    : heraus.
+@>Text: "Sandsturm und Hagelsturm können einen Kampf 
+ :    : wenden. Und jede Frisur ruinieren."
 @>
 
 #------------------------------------------------------------------------------
@@ -272920,7 +273695,9 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Bücher über Attacken, die den Status verändern..
+@>Text: Ein Buch über physische Attacken.
+@>Text: "Tackle, Ruckzuckhieb, Erdbeben: Hier zählt der 
+ :    : Angriff deines Pokémon."
 @>
 
 #------------------------------------------------------------------------------
@@ -272941,7 +273718,10 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Bücher über Attacken, die den Status verändern..
+@>Text: Ein Buch über spezielle Attacken.
+@>Text: "Flammenwurf, Donner, Solarstrahl: Hier zählt der 
+ :    : Spezial-Angriff deines Pokémon."
+@>Text: Die Ecken sind angekokelt.
 @>
 
 #------------------------------------------------------------------------------
@@ -272962,7 +273742,9 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Bücher über Attacken, die das Wetter verändern.
+@>Text: Ein Buch über Statusprobleme.
+@>Text: "Donnerwelle paralysiert das Ziel, Irrlicht verbrennt 
+ :    : es, und Hypnose lässt es einschlafen."
 @>
 
 #------------------------------------------------------------------------------
@@ -272983,7 +273765,9 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Bücher über Attacken, die das Wetter verändern.
+@>Text: Ein Buch über Attacken, die Werte verändern.
+@>Text: "Schwerttanz erhöht den eigenen Angriff stark. 
+ :    : Heuler senkt den Angriff des Gegners."
 @>
 
 #------------------------------------------------------------------------------
@@ -273004,7 +273788,9 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Bücher über Wetter-Effekte.
+@>Text: Ein Buch über Entwicklungssteine.
+@>Text: "Mit einem Donnerstein wird aus Pikachu ein Raichu. 
+ :    : Bitte vorher Pikachu fragen."
 @>
 
 #------------------------------------------------------------------------------
@@ -273025,7 +273811,11 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Bücher über Wetter-Effekte.
+@>Text: Ein Buch über besondere Entwicklungs-Items.
+@>Text: "Ein Metallmantel macht aus Onix ein Stahlos und aus 
+ :    : Sichlor ein Scherox."
+@>Text: Auf der Seite klebt ein Zettel: "Gehört Lea! Nicht 
+ :    : ausleihen!"
 @>
 
 #------------------------------------------------------------------------------
@@ -273046,7 +273836,9 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Bücher über Fähigkeiten von Pokémon.
+@>Text: Ein Buch über legendäre Pokémon.
+@>Text: "Ho-Ohs Federn schimmern in sieben Farben. Es soll 
+ :    : am Fuß eines Regenbogens leben."
 @>
 
 #------------------------------------------------------------------------------
@@ -273067,7 +273859,10 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Bücher über Fähigkeiten von Pokémon.
+@>Text: Ein altes Buch über Celebi.
+@>Text: "Es reist durch die Zeit. Wo es erscheint, soll eine 
+ :    : gute Zukunft warten."
+@>Text: Am Rand steht mit Bleistift: "Und wenn nicht?"
 @>
 
 #------------------------------------------------------------------------------
@@ -273088,7 +273883,9 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Bücher über das Wesen von Pokémon.
+@>Text: Ein Buch über das Wesen von Pokémon.
+@>Text: "Ein hartes Wesen stärkt den Angriff, ein mäßiges 
+ :    : den Spezial-Angriff."
 @>
 
 #------------------------------------------------------------------------------
@@ -273109,7 +273906,10 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Bücher über das Wesen von Pokémon.
+@>Text: Ein Ratgeber: "Mein Pokémon ist genauso stur wie 
+ :    : ich".
+@>Text: "Ein frohes Wesen macht schneller, ein ruhiges 
+ :    : langsamer. Knuddeln hilft bei beiden."
 @>
 
 #------------------------------------------------------------------------------
@@ -273130,7 +273930,9 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Bücher über Items zum Heilen von Pokémon.
+@>Text: Ein Buch über Tränke.
+@>Text: "Ein Trank füllt 20 LP auf, ein Supertrank 60. Er ist 
+ :    : allerdings etwas bitter."
 @>
 
 #------------------------------------------------------------------------------
@@ -273151,7 +273953,11 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Bücher über Items zum Heilen von Pokémon.
+@>Text: Ein Erste-Hilfe-Buch für Trainer.
+@>Text: "Gegengift hilft bei Vergiftung, Paraheiler bei Paralyse 
+ :    : und Hyperheiler bei allem."
+@>Text: "Ein Beleber bringt ein besiegtes Pokémon mit halben 
+ :    : LP zurück."
 @>
 
 #------------------------------------------------------------------------------
@@ -273172,7 +273978,9 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Bücher über Items, die Pokémon trägen können.
+@>Text: Ein Buch über Items, die Pokémon tragen können.
+@>Text: "Mit Überresten bekommt dein Pokémon nach jeder 
+ :    : Runde ein paar LP zurück."
 @>
 
 #------------------------------------------------------------------------------
@@ -273193,7 +274001,11 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Bücher über Items, die Pokémon trägen können.
+@>Text: Noch ein Buch über Items zum Tragen.
+@>Text: "Eine Sinelbeere heilt 10 LP, mitten im Kampf. Danach 
+ :    : ist sie natürlich aufgegessen."
+@>Text: "Und mit einem Ewigstein entwickelt sich dein 
+ :    : Pokémon nicht weiter."
 @>
 
 #------------------------------------------------------------------------------
@@ -273214,7 +274026,9 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Bücher über Entwicklungs-Items.
+@>Text: Ein Buch über nützliche Fähigkeiten.
+@>Text: "Bedroher senkt den Angriff des Gegners. Statik 
+ :    : kann bei Berührung paralysieren."
 @>
 
 #------------------------------------------------------------------------------
@@ -273235,7 +274049,11 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Bücher über Entwicklungs-Items.
+@>Text: Ein Buch über ungewöhnliche Fähigkeiten.
+@>Text: "Ninjatoms Wunderwache lässt nur sehr effektive 
+ :    : Treffer durch."
+@>Text: "Bummelz greift dank Schnarchnase nur jede zweite 
+ :    : Runde an. Es stört sich nicht daran."
 @>
 
 #------------------------------------------------------------------------------
@@ -273256,7 +274074,9 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Bücher über legendäre Pokémon.
+@>Text: Ein Buch über Sonne und Regen.
+@>Text: "Sonne stärkt Feuer-Attacken und schwächt 
+ :    : Wasser-Attacken. Bei Regen ist es umgekehrt."
 @>
 
 #------------------------------------------------------------------------------
@@ -273277,7 +274097,11 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Bücher über legendäre Pokémon.
+@>Text: Ein Buch über Sand und Schnee.
+@>Text: "Im Sandsturm nehmen alle Schaden, außer Gestein, 
+ :    : Boden und Stahl."
+@>Text: "Und im Schnee steigt die Verteidigung von Eis-
+ :    : Pokémon."
 @>
 
 #------------------------------------------------------------------------------
@@ -273298,9 +274122,9 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: Die Daten zeigen, dass Deoxys mit einem bestimmte 
- :    : Meteoriten verbunden ist
-@>Text: und er mit diesem seine Form wechseln kann.
+@>Text: Die Daten zeigen, dass Deoxys mit bestimmten 
+ :    : Meteoriten verbunden ist.
+@>Text: Durch sie kann es seine Form wechseln.
 @>
 
 #------------------------------------------------------------------------------
@@ -277336,7 +278160,7 @@ List of Event Commands:
  :    : deiner Begeisterung für Käfer lernen.
 @>Script: pbEarnMedal(:OBERKAEFERLING)
 @>Play SE: 'Voltorb Flip level up', 100, 100
-@>Text: \xn[Oberkäferling Detwin]Denk daran, deine Medallien 
+@>Text: \xn[Oberkäferling Detwin]Denk daran, deine Medaillen 
  :    : im Pokécenter abzuholen.
 @>Control Self Switch: B =ON
 @>
@@ -277789,7 +278613,7 @@ List of Event Commands:
  @>Text: \xn[Käfer-Experte Laurena]Das ist ja der Hammer!
  @>Text: \xn[Käfer-Experte Laurena]Ariduna ist wieder 
   :    : Ameisenfrei.
- @>Text: \xn[Käfer-Experte Laurena]Hier, das erhälst du für 
+ @>Text: \xn[Käfer-Experte Laurena]Hier, das erhältst du für 
   :    : deine Mühe.
  @>Script: pbReceiveItem(:HERACRONITE)
  @>Control Variables: [0124: Anzahl Mega-Steine] += 1
@@ -279055,7 +279879,7 @@ List of Event Commands:
  :    : nur bei Levelaufstieg,...
 @>Text: \xn[Käferprofi Frieda]während das jeweils andere 
  :    : Pokémon im Team ist.
-@>Text: \xn[Käferprofi Frieda]Was hälst du davon?
+@>Text: \xn[Käferprofi Frieda]Was hältst du davon?
 @>Script: activateQuest(:Quest30)
 @>Script: pbSetSelfSwitch(13,"A",true)
 @>Control Self Switch: A =ON
@@ -280193,7 +281017,7 @@ List of Event Commands:
   :    : wissen gibt, haben wir verschiedene Ränge etabliert.
  @>Show Animation: This event, [Exclaim bubble]
  @>Wait: 12 frame(s)
- @>Text: \xn[Käfersammler Eberhard]Was hälst du davon, 
+ @>Text: \xn[Käfersammler Eberhard]Was hältst du davon, 
   :    : wenn du dich unseren Aufgaben stellst?
  @>Text: \xn[Käfersammler Eberhard]Ich habe auch schon 
   :    : direkt die erste Aufgabe für dich.
@@ -280222,7 +281046,7 @@ List of Event Commands:
   @>Text: \xn[Käfersammler Eberhard]Unsere erfahreneren 
    :    : Mitglieder halten Aufgaben für dich bereit.
   @>Text: \xn[Käfersammler Eberhard]Je mehr Aufgaben du 
-   :    : erledigst, desto bessere Belohnungen erhälst du.
+   :    : erledigst, desto bessere Belohnungen erhältst du.
   @>Text: \xn[Käfersammler Eberhard]Außerdem kann man 
    :    : damit richtig gut vor Freunden angeben.
   @>Text: \xn[Käfersammler Eberhard]Hier in unserem Club 
@@ -280280,7 +281104,7 @@ List of Event Commands:
  @>Text: \xn[Käfersammler Eberhard]Unsere erfahreneren 
   :    : Mitglieder halten Aufgaben für dich bereit.
  @>Text: \xn[Käfersammler Eberhard]Je mehr Aufgaben du 
-  :    : erledigst, desto bessere Belohnungen erhälst du.
+  :    : erledigst, desto bessere Belohnungen erhältst du.
  @>Text: \xn[Käfersammler Eberhard]Außerdem kann man 
   :    : damit richtig gut vor Freunden angeben.
  @>Text: \xn[Käfersammler Eberhard]Hier in unserem Club 
@@ -280324,7 +281148,7 @@ List of Event Commands:
 @>Text: \xn[Käfersammler Eberhard]Unsere erfahreneren 
  :    : Mitglieder halten Aufgaben für dich bereit.
 @>Text: \xn[Käfersammler Eberhard]Je mehr Aufgaben du 
- :    : erledigst, desto bessere Belohnungen erhälst du.
+ :    : erledigst, desto bessere Belohnungen erhältst du.
 @>Text: \xn[Käfersammler Eberhard]Außerdem kann man 
  :    : damit richtig gut vor Freunden angeben.
 @>Text: \xn[Käfersammler Eberhard]Hier in unserem Club 
@@ -288696,7 +289520,7 @@ List of Event Commands:
  :    : kämpfen wir.
 @>Conditional Branch: Script: TrainerBattle.start(:YOUNGSTER, "Ben")
  @>Text: \xn[Knirps Ben]Dafür, dass du mich besiegen 
-  :    : konntest, erhälst du das hier als Belohnung.
+  :    : konntest, erhältst du das hier als Belohnung.
  @>Script: pbReceiveItem(:POTION)
  @>Control Self Switch: A =ON
  @>
@@ -298527,6 +299351,29 @@ List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
+Event ID: 024
+Event Name: EV024
+(X,Y): (023,017)
+
+Page #1
+Conditions
+None
+
+Graphic: NPC_Frau 4
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Script: pbOrdensErinnerung("Rosalie")
+@>
+
+#------------------------------------------------------------------------------
 
 #==============================================================================
 Map ID: 380
@@ -299706,6 +300553,29 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 024
+Event Name: EV024
+(X,Y): (023,017)
+
+Page #1
+Conditions
+None
+
+Graphic: NPC_Frau 4
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Script: pbOrdensErinnerung("Rosalie")
 @>
 
 #------------------------------------------------------------------------------
@@ -315565,7 +316435,7 @@ List of Event Commands:
 @>Script: pbReceiveItem(:EGGINCUBATOR)
 @>Conditional Branch: Script: pbGenerateEgg(:DREEPY)
  @>Play ME: 'Egg get', 90, 100
- @>Text: Du erhälst ein Ei.
+ @>Text: Du erhältst ein Ei.
  @>Control Self Switch: A =ON
  @>
 : Else
@@ -315769,7 +316639,7 @@ List of Event Commands:
  :    : Nebeneffekt.
 @>Text: Du kannst die Räucherwerke bestimmten Pokémon 
  :    : zum Tragen geben.
-@>Text: Bei der Zucht erhälst du dann das jeweilige Baby-
+@>Text: Bei der Zucht erhältst du dann das jeweilige Baby-
  :    : Pokémon.
 @>Text: Möchtest du genaueres wissen?
 @>Show Choices: Ja, Nein
@@ -316853,6 +317723,8 @@ List of Event Commands:
 @>Script: $game_temp.vs_transition_bg
 @>Script: $game_temp.vs_transition_bg = 
 :       : "Zarude"
+@>Script: setBattleRule("databoxStyle", 
+:       : [:Basic, "{1}"])
 @>Script: setBattleRule("cannotRun")
 :       : pkmn = Pokemon.new(:ZARUDE, 50)
 :       : pkmn.learn_move(:THROATCHOP)
@@ -318529,6 +319401,29 @@ List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
+Event ID: 024
+Event Name: EV024
+(X,Y): (023,017)
+
+Page #1
+Conditions
+None
+
+Graphic: NPC_Frau 4
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Script: pbOrdensErinnerung("Rosalie")
+@>
+
+#------------------------------------------------------------------------------
 
 #==============================================================================
 Map ID: 396
@@ -319502,6 +320397,29 @@ List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
+Event ID: 022
+Event Name: EV022
+(X,Y): (023,017)
+
+Page #1
+Conditions
+None
+
+Graphic: NPC_Frau 4
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Script: pbOrdensErinnerung("Rosalie")
+@>
+
+#------------------------------------------------------------------------------
 
 #==============================================================================
 Map ID: 397
@@ -320429,6 +321347,29 @@ List of Event Commands:
 @>Wait: 10 frame(s)
 @>Set Move Route: This event
  :              : $>Turn Left
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 021
+Event Name: EV021
+(X,Y): (023,017)
+
+Page #1
+Conditions
+None
+
+Graphic: NPC_Frau 4
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Script: pbOrdensErinnerung("Rosalie")
 @>
 
 #------------------------------------------------------------------------------
@@ -327947,6 +328888,29 @@ List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
+Event ID: 022
+Event Name: EV022
+(X,Y): (023,017)
+
+Page #1
+Conditions
+None
+
+Graphic: NPC_Frau 4
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Script: pbOrdensErinnerung("Rosalie")
+@>
+
+#------------------------------------------------------------------------------
 
 #==============================================================================
 Map ID: 405
@@ -328964,6 +329928,8 @@ List of Event Commands:
 @>Script: $game_temp.vs_transition_bg = 
 :       : "Terrakium"
 @>Change Battle BGM: 'DPPT 114 Battle! (Legendary Pokemon)', 100, 100
+@>Script: setBattleRule("databoxStyle", 
+:       : [:Basic, "{1}"])
 @>Script: pkmn = Pokemon.new(:TERRAKION, 50)
 :       : pkmn.learn_move(:HIGHHORSEPOWER)
 :       : pkmn.calc_stats
@@ -355256,7 +356222,7 @@ List of Event Commands:
    :    : gewachsen sein könntest.
   @>Text: \me[Badge get]\xn[Arenaleiter Flint]Du erhältst den 
    :    : Vulkanorden.\wtnp[110]
-  @>Script: $stats.set_time_to_badge(0)
+  @>Script: $stats.set_time_to_badge(4)
   :       : $player.badges[4] = true
   @>Text: \xn[Arenaleiter Flint]Damit kannst du bei einem deiner 
    :    : Pokémon die Fähigkeit ändern, falls es eine andere 
@@ -371491,6 +372457,8 @@ List of Event Commands:
 @>Script: $game_temp.vs_transition_bg = 
 :       : "Viridium"
 @>Change Battle BGM: 'DPPT 114 Battle! (Legendary Pokemon)', 100, 100
+@>Script: setBattleRule("databoxStyle", 
+:       : [:Basic, "{1}"])
 @>Script: pkmn = Pokemon.new(:VIRIZION, 50)
 :       : pkmn.learn_move(:ENERGYBALL)
 :       : pkmn.calc_stats
@@ -376806,6 +377774,8 @@ List of Event Commands:
 @>Script: $game_temp.vs_transition_bg = 
 :       : "Cobalion"
 @>Change Battle BGM: 'DPPT 114 Battle! (Legendary Pokemon)', 100, 100
+@>Script: setBattleRule("databoxStyle", 
+:       : [:Basic, "{1}"])
 @>Script: pkmn = Pokemon.new(:COBALION, 50)
 :       : pkmn.learn_move(:REVERSAL)
 :       : pkmn.calc_stats
@@ -388662,7 +389632,7 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: \xn[Team 0 Rüpel]Du hälst nur auf, mehr nicht.
+@>Text: \xn[Team 0 Rüpel]Du hältst nur auf, mehr nicht.
 @>
 
 Page #3
@@ -392095,6 +393065,9 @@ List of Event Commands:
 @>Set Move Route: [EV005.sl]
  :              : $>Move Down
 @>Wait: 15 frame(s)
+@>Script: $game_temp.vs_transition_bg
+@>Script: $game_temp.vs_transition_bg = 
+:       : "Zekrom"
 @>Script: $PokemonGlobal.nextBattleBGM = 
 :       : "BW 236b Battle! (Zekrom)"
 @>Script: setBattleRule("midbattleScript", 
@@ -393691,11 +394664,10 @@ Move Animation
 Trigger: Action Button
 
 List of Event Commands:
-@>Text: \xn[Vogelfänger Anan]Ich habe soviele coole 
- :    : Dinge erlebt seitdem ich Mitglied des 
- :    : Vogelfänger-Clubs bin.
+@>Text: \xn[Vogelfänger Anan]Ich habe soviele coole Dinge 
+ :    : erlebt seitdem ich Mitglied des Vogelfänger-Clubs bin.
 @>Text: \xn[Vogelfänger Anan]Wenn du Lust auf Abenteuer 
- :    : hast solltest du uns unbedingt beitreten.
+ :    : hast, solltest du uns unbedingt beitreten.
 @>Wait: 8 frame(s)
 @>Set Move Route: This event
  :              : $>Turn Left
@@ -394355,739 +395327,6 @@ List of Event Commands:
 @>Wait: 8 frame(s)
 @>Set Move Route: This event
  :              : $>Turn Left
-@>
-
-#------------------------------------------------------------------------------
-Event ID: 014
-Event Name: HB1
-(X,Y): (035,027)
-
-Page #1
-Conditions
-None
-
-Graphic: POKEFAN_M
-
-Autonomous Movement
-Type: Fixed
-Speed: 3: Slow
-Freq: 3: Low
-Options Enabled
-Move Animation
-Trigger: Action Button
-
-List of Event Commands:
-@>Text: \xn[Wolfgang]Hi, mein Name ist Wolfgang.
-@>Text: \xn[Wolfgang]Ich sammle ganze besondere Düfte.
-@>Text: \xn[Wolfgang]Wenn du möchtest, kannst du mir bei 
- :    : meinem Vorhaben helfen.
-@>Script: activateQuest(:Quest18)
-@>Text: \xn[Wolfgang]Ich habe gehört, dass es in der Arena 
- :    : von Lunafeld ein Sleima mit einem extravaganten
- :    : Duft gibt.
-@>Text: \xn[Wolfgang]Wenn du mir dieses Sleima bringen 
- :    : kannst, habe ich etwas für dich.
-@>Script: pbSetSelfSwitch(3,"A",true)
-@>Control Self Switch: A =ON
-@>
-
-Page #2
-Conditions
-Self Switch A is ON
-
-Graphic: POKEFAN_M
-
-Autonomous Movement
-Type: Fixed
-Speed: 3: Slow
-Freq: 3: Low
-Options Enabled
-Move Animation
-Trigger: Action Button
-
-List of Event Commands:
-@>Text: \xn[Wolfgang]Wenn du mir das Sleima aus der Arena 
- :    : in Lunafeld bringen kannst, habe ich etwas für dich.
-@>Conditional Branch: Script: $player.party[0].species == :GRIMER
- @>Text: \xn[Wolfgang]Oh, da ist ja genau das Sleima, das ich 
-  :    : brauche.
- @>Text: \xn[Wolfgang]Würdest du mich einmal schnell den 
-  :    : Duft extrahieren lassen?
- @>Show Choices: Ja, Nein
- (When Cancel: Choice 2)
- : When [Ja]
-  @>Set Move Route: This event
-   :              : $>Turn away from Player
-   :              : $>Wait: 20 frame(s)
-   :              : $>Turn toward Player
-  @>Wait for Move's Completion
-  @>Text: \xn[Wolfgang]Hammer, vielen Dank!
-  @>Text: \xn[Wolfgang]Das ist für dich.
-  @>Script: pbReceiveItem(:TM06)
-  @>Wait: 20 frame(s)
-  @>Text: \xn[Wolfgang]Toxin trifft immer, wenn der Anwender 
-   :    : ein Gift-Pokémon ist.
-  @>Text: \xn[Wolfgang]Wo du schonmal hier bist, ich könnte 
-   :    : wieder deine Hilfe gebrauchen.
-  @>Text: \xn[Wolfgang]Skunkapuh ist für seinen 
-   :    : markanten Duft bekannt.
-  @>Text: \xn[Wolfgang]Es soll auf Route 4 zu finden sein.
-  @>Text: \xn[Wolfgang]Wenn du mir das Skunkapuh bringen 
-   :    : kannst, habe ich wieder eine Belohnung für dich.
-  @>Script: advanceQuestToStage(:Quest18, 2)
-  @>Control Self Switch: B =ON
-  @>
- : When [Nein]
-  @>Text: \xn[Wolfgang]Wenn du es dir anders überlegst, du 
-   :    : findest mich hier.
-  @>
- : Branch End
- @>
-: Else
- @>Conditional Branch: Script: $player.party[1].species == :GRIMER
-  @>Text: \xn[Wolfgang]Oh, da ist ja genau das Sleima, das ich 
-   :    : brauche.
-  @>Text: \xn[Wolfgang]Würdest du mich einmal schnell den 
-   :    : Duft extrahieren lassen?
-  @>Show Choices: Ja, Nein
-  (When Cancel: Choice 2)
-  : When [Ja]
-   @>Set Move Route: This event
-    :              : $>Turn away from Player
-    :              : $>Wait: 20 frame(s)
-    :              : $>Turn toward Player
-   @>Wait for Move's Completion
-   @>Text: \xn[Wolfgang]Hammer, vielen Dank!
-   @>Text: \xn[Wolfgang]Das ist für dich.
-   @>Script: pbReceiveItem(:TM06)
-   @>Wait: 20 frame(s)
-   @>Text: \xn[Wolfgang]Wo du schonmal hier bist, ich könnte 
-    :    : wieder deine Hilfe gebrauchen.
-   @>Text: \xn[Wolfgang]Skunkapuh ist für seinen 
-    :    : markanten Duft bekannt.
-   @>Text: \xn[Wolfgang]Es soll auf Route 4 zu finden sein.
-   @>Text: \xn[Wolfgang]Wenn du mir das Skunkapuh bringen 
-    :    : kannst, habe ich wieder eine Belohnung für dich.
-   @>Script: advanceQuestToStage(:Quest18, 2)
-   @>Control Self Switch: B =ON
-   @>
-  : When [Nein]
-   @>Text: \xn[Wolfgang]Wenn du es dir anders überlegst, du 
-    :    : findest mich hier.
-   @>
-  : Branch End
-  @>
- : Else
-  @>Conditional Branch: Script: $player.party[2].species == :GRIMER
-   @>Text: \xn[Wolfgang]Oh, da ist ja genau das Sleima, das ich 
-    :    : brauche.
-   @>Text: \xn[Wolfgang]Würdest du mich einmal schnell den 
-    :    : Duft extrahieren lassen?
-   @>Show Choices: Ja, Nein
-   (When Cancel: Choice 2)
-   : When [Ja]
-    @>Set Move Route: This event
-     :              : $>Turn away from Player
-     :              : $>Wait: 20 frame(s)
-     :              : $>Turn toward Player
-    @>Wait for Move's Completion
-    @>Text: \xn[Wolfgang]Hammer, vielen Dank!
-    @>Text: \xn[Wolfgang]Das ist für dich.
-    @>Script: pbReceiveItem(:TM06)
-    @>Wait: 20 frame(s)
-    @>Text: \xn[Wolfgang]Wo du schonmal hier bist, ich könnte 
-     :    : wieder deine Hilfe gebrauchen.
-    @>Text: \xn[Wolfgang]Skunkapuh ist für seinen 
-     :    : markanten Duft bekannt.
-    @>Text: \xn[Wolfgang]Es soll auf Route 4 zu finden sein.
-    @>Text: \xn[Wolfgang]Wenn du mir das Skunkapuh bringen 
-     :    : kannst, habe ich wieder eine Belohnung für dich.
-    @>Script: advanceQuestToStage(:Quest18, 2)
-    @>Control Self Switch: B =ON
-    @>
-   : When [Nein]
-    @>Text: \xn[Wolfgang]Wenn du es dir anders überlegst, du 
-     :    : findest mich hier.
-    @>
-   : Branch End
-   @>
-  : Else
-   @>Conditional Branch: Script: $player.party[3].species == :GRIMER
-    @>Text: \xn[Wolfgang]Oh, da ist ja genau das Sleima, das ich 
-     :    : brauche.
-    @>Text: \xn[Wolfgang]Würdest du mich einmal schnell den 
-     :    : Duft extrahieren lassen?
-    @>Show Choices: Ja, Nein
-    (When Cancel: Choice 2)
-    : When [Ja]
-     @>Set Move Route: This event
-      :              : $>Turn away from Player
-      :              : $>Wait: 20 frame(s)
-      :              : $>Turn toward Player
-     @>Wait for Move's Completion
-     @>Text: \xn[Wolfgang]Hammer, vielen Dank!
-     @>Text: \xn[Wolfgang]Das ist für dich.
-     @>Script: pbReceiveItem(:TM06)
-     @>Wait: 20 frame(s)
-     @>Text: \xn[Wolfgang]Wo du schonmal hier bist, ich könnte 
-      :    : wieder deine Hilfe gebrauchen.
-     @>Text: \xn[Wolfgang]Skunkapuh ist für seinen 
-      :    : markanten Duft bekannt.
-     @>Text: \xn[Wolfgang]Es soll auf Route 4 zu finden sein.
-     @>Text: \xn[Wolfgang]Wenn du mir das Skunkapuh bringen 
-      :    : kannst, habe ich wieder eine Belohnung für dich.
-     @>Script: advanceQuestToStage(:Quest18, 2)
-     @>Control Self Switch: B =ON
-     @>
-    : When [Nein]
-     @>Text: \xn[Wolfgang]Wenn du es dir anders überlegst, du 
-      :    : findest mich hier.
-     @>
-    : Branch End
-    @>
-   : Else
-    @>Conditional Branch: Script: $player.party[4].species == :GRIMER
-     @>Text: \xn[Wolfgang]Oh, da ist ja genau das Sleima, das ich 
-      :    : brauche.
-     @>Text: \xn[Wolfgang]Würdest du mich einmal schnell den 
-      :    : Duft extrahieren lassen?
-     @>Show Choices: Ja, Nein
-     (When Cancel: Choice 2)
-     : When [Ja]
-      @>Set Move Route: This event
-       :              : $>Turn away from Player
-       :              : $>Wait: 20 frame(s)
-       :              : $>Turn toward Player
-      @>Wait for Move's Completion
-      @>Text: \xn[Wolfgang]Hammer, vielen Dank!
-      @>Text: \xn[Wolfgang]Das ist für dich.
-      @>Script: pbReceiveItem(:TM06)
-      @>Wait: 20 frame(s)
-      @>Text: \xn[Wolfgang]Wo du schonmal hier bist, ich könnte 
-       :    : wieder deine Hilfe gebrauchen.
-      @>Text: \xn[Wolfgang]Skunkapuh ist für seinen 
-       :    : markanten Duft bekannt.
-      @>Text: \xn[Wolfgang]Es soll auf Route 4 zu finden sein.
-      @>Text: \xn[Wolfgang]Wenn du mir das Skunkapuh bringen 
-       :    : kannst, habe ich wieder eine Belohnung für dich.
-      @>Script: advanceQuestToStage(:Quest18, 2)
-      @>Control Self Switch: B =ON
-      @>
-     : When [Nein]
-      @>Text: \xn[Wolfgang]Wenn du es dir anders überlegst, du 
-       :    : findest mich hier.
-      @>
-     : Branch End
-     @>
-    : Else
-     @>Conditional Branch: Script: $player.party[5].species == :GRIMER
-      @>Text: \xn[Wolfgang]Oh, da ist ja genau das Sleima, das ich 
-       :    : brauche.
-      @>Text: \xn[Wolfgang]Würdest du mich einmal schnell den 
-       :    : Duft extrahieren lassen?
-      @>Show Choices: Ja, Nein
-      (When Cancel: Choice 2)
-      : When [Ja]
-       @>Set Move Route: This event
-        :              : $>Turn away from Player
-        :              : $>Wait: 20 frame(s)
-        :              : $>Turn toward Player
-       @>Wait for Move's Completion
-       @>Text: \xn[Wolfgang]Hammer, vielen Dank!
-       @>Text: \xn[Wolfgang]Das ist für dich.
-       @>Script: pbReceiveItem(:TM06)
-       @>Wait: 20 frame(s)
-       @>Text: \xn[Wolfgang]Wo du schonmal hier bist, ich könnte 
-        :    : wieder deine Hilfe gebrauchen.
-       @>Text: \xn[Wolfgang]Skunkapuh ist für seinen 
-        :    : markanten Duft bekannt.
-       @>Text: \xn[Wolfgang]Es soll auf Route 4 zu finden sein.
-       @>Text: \xn[Wolfgang]Wenn du mir das Skunkapuh bringen 
-        :    : kannst, habe ich wieder eine Belohnung für dich.
-       @>Script: advanceQuestToStage(:Quest18, 2)
-       @>Control Self Switch: B =ON
-       @>
-      : When [Nein]
-       @>Text: \xn[Wolfgang]Wenn du es dir anders überlegst, du 
-        :    : findest mich hier.
-       @>
-      : Branch End
-      @>
-     : Else
-      @>
-     : Branch End
-     @>
-    : Branch End
-    @>
-   : Branch End
-   @>
-  : Branch End
-  @>
- : Branch End
- @>
-: Branch End
-@>
-
-Page #3
-Conditions
-Self Switch B is ON
-
-Graphic: POKEFAN_M
-
-Autonomous Movement
-Type: Fixed
-Speed: 3: Slow
-Freq: 3: Low
-Options Enabled
-Move Animation
-Trigger: Action Button
-
-List of Event Commands:
-@>Text: \xn[Wolfgang]Wenn du mir das Skunkapuh bringen 
- :    : kannst, habe ich wieder eine Belohnung für dich.
-@>Conditional Branch: Script: $player.party[0].species == :STUNKY
- @>Text: \xn[Wolfgang]Da ist ja das Skunkapuh.
- @>Text: \xn[Wolfgang]Würdest du mir das Pokémon kurz für 
-  :    : seinen Duft überlassen?
- @>Show Choices: Ja, Nein
- (When Cancel: Choice 2)
- : When [Ja]
-  @>Set Move Route: This event
-   :              : $>Turn away from Player
-   :              : $>Wait: 20 frame(s)
-   :              : $>Turn toward Player
-  @>Wait for Move's Completion
-  @>Text: \xn[Wolfgang]Genial!
-  @>Text: \xn[Wolfgang]Das hast du dir verdient.
-  @>Script: pbReceiveItem(:ABILITYSHIELD)
-  @>Text: \xn[Wolfgang]Meine Sammlung ist fast vollständig.
-  @>Text: \xn[Wolfgang]Ein letztes Mal werde ich dich nun um 
-   :    : deine Unterstützung bitten.
-  @>Text: \xn[Wolfgang]Das ultimative Dufterlebnis soll man mit 
-   :    : Deponitox haben.
-  @>Text: \xn[Wolfgang]Würdest du mir eins zeigen?
-  @>Script: advanceQuestToStage(:Quest18, 3)
-  @>Control Self Switch: C =ON
-  @>
- : When [Nein]
-  @>Text: \xn[Wolfgang]Wenn du es dir anders überlegst, du 
-   :    : findest mich hier.
-  @>
- : Branch End
- @>
-: Else
- @>Conditional Branch: Script: $player.party[1].species == :STUNKY
-  @>Text: \xn[Wolfgang]Da ist ja das Skunkapuh.
-  @>Text: \xn[Wolfgang]Würdest du mir das Pokémon kurz für 
-   :    : seinen Duft überlassen?
-  @>Show Choices: Ja, Nein
-  (When Cancel: Choice 2)
-  : When [Ja]
-   @>Set Move Route: This event
-    :              : $>Turn away from Player
-    :              : $>Wait: 20 frame(s)
-    :              : $>Turn toward Player
-   @>Wait for Move's Completion
-   @>Text: \xn[Wolfgang]Genial!
-   @>Text: \xn[Wolfgang]Das hast du dir verdient.
-   @>Script: pbReceiveItem(:POISONBARB)
-   @>Text: \xn[Wolfgang]Meine Sammlung ist fast vollständig.
-   @>Text: \xn[Wolfgang]Ein letztes Mal werde ich dich nun um 
-    :    : deine Unterstützung bitten.
-   @>Text: \xn[Wolfgang]Das ultimative Dufterlebnis soll man mit 
-    :    : Deponitox haben.
-   @>Text: \xn[Wolfgang]Würdest du mir eins zeigen?
-   @>Script: advanceQuestToStage(:Quest18, 3)
-   @>Control Self Switch: C =ON
-   @>
-  : When [Nein]
-   @>Text: \xn[Wolfgang]Wenn du es dir anders überlegst, du 
-    :    : findest mich hier.
-   @>
-  : Branch End
-  @>
- : Else
-  @>Conditional Branch: Script: $player.party[2].species == :STUNKY
-   @>Text: \xn[Wolfgang]Da ist ja das Skunkapuh.
-   @>Text: \xn[Wolfgang]Würdest du mir das Pokémon kurz für 
-    :    : seinen Duft überlassen?
-   @>Show Choices: Ja, Nein
-   (When Cancel: Choice 2)
-   : When [Ja]
-    @>Set Move Route: This event
-     :              : $>Turn away from Player
-     :              : $>Wait: 20 frame(s)
-     :              : $>Turn toward Player
-    @>Wait for Move's Completion
-    @>Text: \xn[Wolfgang]Genial!
-    @>Text: \xn[Wolfgang]Das hast du dir verdient.
-    @>Script: pbReceiveItem(:POISONBARB)
-    @>Text: \xn[Wolfgang]Meine Sammlung ist fast vollständig.
-    @>Text: \xn[Wolfgang]Ein letztes Mal werde ich dich nun um 
-     :    : deine Unterstützung bitten.
-    @>Text: \xn[Wolfgang]Das ultimative Dufterlebnis soll man mit 
-     :    : Deponitox haben.
-    @>Text: \xn[Wolfgang]Würdest du mir eins zeigen?
-    @>Script: advanceQuestToStage(:Quest18, 3)
-    @>Control Self Switch: C =ON
-    @>
-   : When [Nein]
-    @>Text: \xn[Wolfgang]Wenn du es dir anders überlegst, du 
-     :    : findest mich hier.
-    @>
-   : Branch End
-   @>
-  : Else
-   @>Conditional Branch: Script: $player.party[3].species == :STUNKY
-    @>Text: \xn[Wolfgang]Da ist ja das Skunkapuh.
-    @>Text: \xn[Wolfgang]Würdest du mir das Pokémon kurz für 
-     :    : seinen Duft überlassen?
-    @>Show Choices: Ja, Nein
-    (When Cancel: Choice 2)
-    : When [Ja]
-     @>Set Move Route: This event
-      :              : $>Turn away from Player
-      :              : $>Wait: 20 frame(s)
-      :              : $>Turn toward Player
-     @>Wait for Move's Completion
-     @>Text: \xn[Wolfgang]Genial!
-     @>Text: \xn[Wolfgang]Das hast du dir verdient.
-     @>Script: pbReceiveItem(:POISONBARB)
-     @>Text: \xn[Wolfgang]Meine Sammlung ist fast vollständig.
-     @>Text: \xn[Wolfgang]Ein letztes Mal werde ich dich nun um 
-      :    : deine Unterstützung bitten.
-     @>Text: \xn[Wolfgang]Das ultimative Dufterlebnis soll man mit 
-      :    : Deponitox haben.
-     @>Text: \xn[Wolfgang]Würdest du mir eins zeigen?
-     @>Script: advanceQuestToStage(:Quest18, 3)
-     @>Control Self Switch: C =ON
-     @>
-    : When [Nein]
-     @>Text: \xn[Wolfgang]Wenn du es dir anders überlegst, du 
-      :    : findest mich hier.
-     @>
-    : Branch End
-    @>
-   : Else
-    @>Conditional Branch: Script: $player.party[4].species == :STUNKY
-     @>Text: \xn[Wolfgang]Da ist ja das Skunkapuh.
-     @>Text: \xn[Wolfgang]Würdest du mir das Pokémon kurz für 
-      :    : seinen Duft überlassen?
-     @>Show Choices: Ja, Nein
-     (When Cancel: Choice 2)
-     : When [Ja]
-      @>Set Move Route: This event
-       :              : $>Turn away from Player
-       :              : $>Wait: 20 frame(s)
-       :              : $>Turn toward Player
-      @>Wait for Move's Completion
-      @>Text: \xn[Wolfgang]Genial!
-      @>Text: \xn[Wolfgang]Das hast du dir verdient.
-      @>Script: pbReceiveItem(:POISONBARB)
-      @>Text: \xn[Wolfgang]Meine Sammlung ist fast vollständig.
-      @>Text: \xn[Wolfgang]Ein letztes Mal werde ich dich nun um 
-       :    : deine Unterstützung bitten.
-      @>Text: \xn[Wolfgang]Das ultimative Dufterlebnis soll man mit 
-       :    : Deponitox haben.
-      @>Text: \xn[Wolfgang]Würdest du mir eins zeigen?
-      @>Script: advanceQuestToStage(:Quest18, 3)
-      @>Control Self Switch: C =ON
-      @>
-     : When [Nein]
-      @>Text: \xn[Wolfgang]Wenn du es dir anders überlegst, du 
-       :    : findest mich hier.
-      @>
-     : Branch End
-     @>
-    : Else
-     @>Conditional Branch: Script: $player.party[5].species == :STUNKY
-      @>Text: \xn[Wolfgang]Da ist ja das Skunkapuh.
-      @>Text: \xn[Wolfgang]Würdest du mir das Pokémon kurz für 
-       :    : seinen Duft überlassen?
-      @>Show Choices: Ja, Nein
-      (When Cancel: Choice 2)
-      : When [Ja]
-       @>Set Move Route: This event
-        :              : $>Turn away from Player
-        :              : $>Wait: 20 frame(s)
-        :              : $>Turn toward Player
-       @>Wait for Move's Completion
-       @>Text: \xn[Wolfgang]Genial!
-       @>Text: \xn[Wolfgang]Das hast du dir verdient.
-       @>Script: pbReceiveItem(:POISONBARB)
-       @>Text: \xn[Wolfgang]Meine Sammlung ist fast vollständig.
-       @>Text: \xn[Wolfgang]Ein letztes Mal werde ich dich nun um 
-        :    : deine Unterstützung bitten.
-       @>Text: \xn[Wolfgang]Das ultimative Dufterlebnis soll man mit 
-        :    : Deponitox haben.
-       @>Text: \xn[Wolfgang]Würdest du mir eins zeigen?
-       @>Script: advanceQuestToStage(:Quest18, 3)
-       @>Control Self Switch: C =ON
-       @>
-      : When [Nein]
-       @>Text: \xn[Wolfgang]Wenn du es dir anders überlegst, du 
-        :    : findest mich hier.
-       @>
-      : Branch End
-      @>
-     : Else
-      @>
-     : Branch End
-     @>
-    : Branch End
-    @>
-   : Branch End
-   @>
-  : Branch End
-  @>
- : Branch End
- @>
-: Branch End
-@>
-
-Page #4
-Conditions
-Self Switch C is ON
-
-Graphic: POKEFAN_M
-
-Autonomous Movement
-Type: Fixed
-Speed: 3: Slow
-Freq: 3: Low
-Options Enabled
-Move Animation
-Trigger: Action Button
-
-List of Event Commands:
-@>Text: \xn[Wolfgang]Mit dem Duft eines Deponitox wäre ich 
- :    : wunschlos glücklich.
-@>Conditional Branch: Script: $player.party[0].species == :GARBODOR
- @>Text: \xn[Wolfgang]Das ist genau das Pokémon, das ich 
-  :    : gesucht habe.
- @>Text: \xn[Wolfgang]Darf ich kurz?
- @>Show Choices: Ja, Nein
- (When Cancel: Choice 2)
- : When [Ja]
-  @>Set Move Route: This event
-   :              : $>Turn away from Player
-   :              : $>Wait: 20 frame(s)
-   :              : $>Turn toward Player
-  @>Wait for Move's Completion
-  @>Text: \xn[Wolfgang]Ein Traum!
-  @>Text: \xn[Wolfgang]Dank dir konnte ich meine 
-   :    : Duftsammlung vervollständigen.
-  @>Text: \xn[Wolfgang]Was ich damit vorhabe?
-  @>Text: \xn[Wolfgang]Das wird wohl für immer mein 
-   :    : Geheimnis bleiben.
-  @>Text: \xn[Wolfgang]Aber für deine Mühe erhälst du das 
-   :    : hier.
-  @>Script: pbReceiveItem(:TOXICORB)
-  @>Script: completeQuest(:Quest18)
-  @>Script: pbSetSelfSwitch(3,"B",true)
-  @>Control Self Switch: D =ON
-  @>
- : When [Nein]
-  @>Text: \xn[Wolfgang]Wenn du es dir anders überlegst, du 
-   :    : findest mich hier.
-  @>
- : Branch End
- @>
-: Else
- @>Conditional Branch: Script: $player.party[1].species == :GARBODOR
-  @>Text: \xn[Wolfgang]Das ist genau das Pokémon, das ich 
-   :    : gesucht habe.
-  @>Text: \xn[Wolfgang]Darf ich kurz?
-  @>Show Choices: Ja, Nein
-  (When Cancel: Choice 2)
-  : When [Ja]
-   @>Set Move Route: This event
-    :              : $>Turn away from Player
-    :              : $>Wait: 20 frame(s)
-    :              : $>Turn toward Player
-   @>Wait for Move's Completion
-   @>Text: \xn[Wolfgang]Ein Traum!
-   @>Text: \xn[Wolfgang]Dank dir konnte ich meine 
-    :    : Duftsammlung vervollständigen.
-   @>Text: \xn[Wolfgang]Was ich damit vorhabe?
-   @>Text: \xn[Wolfgang]Das wird wohl für immer mein 
-    :    : Geheimnis bleiben.
-   @>Text: \xn[Wolfgang]Aber für deine Mühe erhälst du das 
-    :    : hier.
-   @>Script: pbReceiveItem(:TOXICORB)
-   @>Script: completeQuest(:Quest18)
-   @>Script: pbSetSelfSwitch(3,"B",true)
-   @>Control Self Switch: D =ON
-   @>
-  : When [Nein]
-   @>Text: \xn[Wolfgang]Wenn du es dir anders überlegst, du 
-    :    : findest mich hier.
-   @>
-  : Branch End
-  @>
- : Else
-  @>Conditional Branch: Script: $player.party[2].species == :GARBODOR
-   @>Text: \xn[Wolfgang]Das ist genau das Pokémon, das ich 
-    :    : gesucht habe.
-   @>Text: \xn[Wolfgang]Darf ich kurz?
-   @>Show Choices: Ja, Nein
-   (When Cancel: Choice 2)
-   : When [Ja]
-    @>Set Move Route: This event
-     :              : $>Turn away from Player
-     :              : $>Wait: 20 frame(s)
-     :              : $>Turn toward Player
-    @>Wait for Move's Completion
-    @>Text: \xn[Wolfgang]Ein Traum!
-    @>Text: \xn[Wolfgang]Dank dir konnte ich meine 
-     :    : Duftsammlung vervollständigen.
-    @>Text: \xn[Wolfgang]Was ich damit vorhabe?
-    @>Text: \xn[Wolfgang]Das wird wohl für immer mein 
-     :    : Geheimnis bleiben.
-    @>Text: \xn[Wolfgang]Aber für deine Mühe erhälst du das 
-     :    : hier.
-    @>Script: pbReceiveItem(:TOXICORB)
-    @>Script: completeQuest(:Quest18)
-    @>Script: pbSetSelfSwitch(3,"B",true)
-    @>Control Self Switch: D =ON
-    @>
-   : When [Nein]
-    @>Text: \xn[Wolfgang]Wenn du es dir anders überlegst, du 
-     :    : findest mich hier.
-    @>
-   : Branch End
-   @>
-  : Else
-   @>Conditional Branch: Script: $player.party[3].species == :GARBODOR
-    @>Text: \xn[Wolfgang]Das ist genau das Pokémon, das ich 
-     :    : gesucht habe.
-    @>Text: \xn[Wolfgang]Darf ich kurz?
-    @>Show Choices: Ja, Nein
-    (When Cancel: Choice 2)
-    : When [Ja]
-     @>Set Move Route: This event
-      :              : $>Turn away from Player
-      :              : $>Wait: 20 frame(s)
-      :              : $>Turn toward Player
-     @>Wait for Move's Completion
-     @>Text: \xn[Wolfgang]Ein Traum!
-     @>Text: \xn[Wolfgang]Dank dir konnte ich meine 
-      :    : Duftsammlung vervollständigen.
-     @>Text: \xn[Wolfgang]Was ich damit vorhabe?
-     @>Text: \xn[Wolfgang]Das wird wohl für immer mein 
-      :    : Geheimnis bleiben.
-     @>Text: \xn[Wolfgang]Aber für deine Mühe erhälst du das 
-      :    : hier.
-     @>Script: pbReceiveItem(:TOXICORB)
-     @>Script: completeQuest(:Quest18)
-     @>Script: pbSetSelfSwitch(3,"B",true)
-     @>Control Self Switch: D =ON
-     @>
-    : When [Nein]
-     @>Text: \xn[Wolfgang]Wenn du es dir anders überlegst, du 
-      :    : findest mich hier.
-     @>
-    : Branch End
-    @>
-   : Else
-    @>Conditional Branch: Script: $player.party[4].species == :GARBODOR
-     @>Text: \xn[Wolfgang]Das ist genau das Pokémon, das ich 
-      :    : gesucht habe.
-     @>Text: \xn[Wolfgang]Darf ich kurz?
-     @>Show Choices: Ja, Nein
-     (When Cancel: Choice 2)
-     : When [Ja]
-      @>Set Move Route: This event
-       :              : $>Turn away from Player
-       :              : $>Wait: 20 frame(s)
-       :              : $>Turn toward Player
-      @>Wait for Move's Completion
-      @>Text: \xn[Wolfgang]Ein Traum!
-      @>Text: \xn[Wolfgang]Dank dir konnte ich meine 
-       :    : Duftsammlung vervollständigen.
-      @>Text: \xn[Wolfgang]Was ich damit vorhabe?
-      @>Text: \xn[Wolfgang]Das wird wohl für immer mein 
-       :    : Geheimnis bleiben.
-      @>Text: \xn[Wolfgang]Aber für deine Mühe erhälst du das 
-       :    : hier.
-      @>Script: pbReceiveItem(:TOXICORB)
-      @>Script: completeQuest(:Quest18)
-      @>Script: pbSetSelfSwitch(3,"B",true)
-      @>Control Self Switch: D =ON
-      @>
-     : When [Nein]
-      @>Text: \xn[Wolfgang]Wenn du es dir anders überlegst, du 
-       :    : findest mich hier.
-      @>
-     : Branch End
-     @>
-    : Else
-     @>Conditional Branch: Script: $player.party[5].species == :GARBODOR
-      @>Text: \xn[Wolfgang]Das ist genau das Pokémon, das ich 
-       :    : gesucht habe.
-      @>Text: \xn[Wolfgang]Darf ich kurz?
-      @>Show Choices: Ja, Nein
-      (When Cancel: Choice 2)
-      : When [Ja]
-       @>Set Move Route: This event
-        :              : $>Turn away from Player
-        :              : $>Wait: 20 frame(s)
-        :              : $>Turn toward Player
-       @>Wait for Move's Completion
-       @>Text: \xn[Wolfgang]Ein Traum!
-       @>Text: \xn[Wolfgang]Dank dir konnte ich meine 
-        :    : Duftsammlung vervollständigen.
-       @>Text: \xn[Wolfgang]Was ich damit vorhabe?
-       @>Text: \xn[Wolfgang]Das wird wohl für immer mein 
-        :    : Geheimnis bleiben.
-       @>Text: \xn[Wolfgang]Aber für deine Mühe erhälst du das 
-        :    : hier.
-       @>Script: pbReceiveItem(:TOXICORB)
-       @>Script: completeQuest(:Quest18)
-       @>Script: pbSetSelfSwitch(3,"B",true)
-       @>Control Self Switch: D =ON
-       @>
-      : When [Nein]
-       @>Text: \xn[Wolfgang]Wenn du es dir anders überlegst, du 
-        :    : findest mich hier.
-       @>
-      : Branch End
-      @>
-     : Else
-      @>
-     : Branch End
-     @>
-    : Branch End
-    @>
-   : Branch End
-   @>
-  : Branch End
-  @>
- : Branch End
- @>
-: Branch End
-@>
-
-Page #5
-Conditions
-Self Switch D is ON
-
-Graphic: POKEFAN_M
-
-Autonomous Movement
-Type: Random
-Speed: 3: Slow
-Freq: 3: Low
-Options Enabled
-Move Animation
-Trigger: Action Button
-
-List of Event Commands:
-@>Text: \xn[Wolfgang]Dank dir konnte ich meine 
- :    : Duftsammlung vervollständigen.
-@>Text: \xn[Wolfgang]Was ich damit vorhabe?
-@>Text: \xn[Wolfgang]Das wird wohl für immer mein 
- :    : Geheimnis bleiben.
 @>
 
 #------------------------------------------------------------------------------
@@ -417024,6 +417263,8 @@ List of Event Commands:
  @>Script: $game_temp.vs_transition_bg
  @>Script: $game_temp.vs_transition_bg = 
  :       : "Dakuma"
+ @>Script: setBattleRule("databoxStyle", 
+ :       : [:Basic, "{1}"])
  @>Script: setBattleRule("outcome",48)
  @>Script: pkmn = Pokemon.new(:KUBFU, 50)
  :       : pkmn.calc_stats
@@ -419562,6 +419803,29 @@ List of Event Commands:
 :       : specific_medals_check
 @>Script: receive_all_NPC
 @>Restore BGM/BGS
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 019
+Event Name: EV019
+(X,Y): (023,017)
+
+Page #1
+Conditions
+None
+
+Graphic: NPC_Frau 4
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Script: pbOrdensErinnerung("Rosalie")
 @>
 
 #------------------------------------------------------------------------------
@@ -469595,6 +469859,29 @@ List of Event Commands:
 @>
 
 #------------------------------------------------------------------------------
+Event ID: 017
+Event Name: EV017
+(X,Y): (014,009)
+
+Page #1
+Conditions
+None
+
+Graphic: NPC_Frau 4
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Script: pbOrdensErinnerung("Rosalie")
+@>
+
+#------------------------------------------------------------------------------
 
 #==============================================================================
 Map ID: 569
@@ -469848,7 +470135,7 @@ List of Event Commands:
  @>Text: \xn[Geisterjäger Casper]Solltest du in der Lage sein 
   :    : sie zu erfüllen, steigst du im Rang auf.
  @>Text: \xn[Geisterjäger Casper]Für jeden unserer Ränge 
-  :    : erhälst du eine Medallie.
+  :    : erhältst du eine Medaille.
  @>Text: \xn[Geisterjäger Casper]Jetzt bleibt mir nur noch zu 
   :    : sagen:
  @>Text: \xn[Geisterjäger Casper]Willkommen im Geisterclub.
@@ -469921,7 +470208,7 @@ List of Event Commands:
  @>Text: \xn[Geisterjäger Casper]Solltest du in der Lage sein 
   :    : sie zu erfüllen, steigst du im Rang auf.
  @>Text: \xn[Geisterjäger Casper]Für jeden unserer Ränge 
-  :    : erhälst du eine Medallie.
+  :    : erhältst du eine Medaille.
  @>Text: \xn[Geisterjäger Casper]Jetzt bleibt mir nur noch zu 
   :    : sagen:
  @>Text: \xn[Geisterjäger Casper]Willkommen im 
@@ -470232,11 +470519,10 @@ List of Event Commands:
  :    : Clubs.
 @>Text: \xn[Geisterjäger Casper]Wie ich sehe, konntest du 
  :    : ohne meine Hilfe das Passwort knacken.
-@>Text: \xn[Geisterjäger Casper]Was hälst du davon, wenn 
+@>Text: \xn[Geisterjäger Casper]Was hältst du davon, wenn 
  :    : du unserem Club beitrittst?
 @>Text: \xn[Geisterjäger Casper]Wir können Leute 
  :    : gebrauchen, die um die Ecke denken.
-@>Text: \xn[Geisterjäger Casper]Was hälst du davon?
 @>Show Choices: Klar, Später
 (When Cancel: Choice 2)
 : When [Klar]
@@ -470249,7 +470535,7 @@ List of Event Commands:
  @>Text: \xn[Geisterjäger Casper]Solltest du in der Lage sein 
   :    : sie zu erfüllen, steigst du im Rang auf.
  @>Text: \xn[Geisterjäger Casper]Für jeden unserer Ränge 
-  :    : erhälst du eine Medallie.
+  :    : erhältst du eine Medaille.
  @>Text: \xn[Geisterjäger Casper]Jetzt bleibt mir nur noch zu 
   :    : sagen:
  @>Text: \xn[Geisterjäger Casper]Willkommen im Geisterclub.
@@ -470742,7 +471028,7 @@ List of Event Commands:
  :    : über den Tellerrand zu blicken.
 @>Text: \xn[Geisterjäger Elara]Fange ein Weherba und bringe 
  :    : es her.
-@>Text: \xn[Geisterjäger Elara]Bist du erfolgreich, erhälst du 
+@>Text: \xn[Geisterjäger Elara]Bist du erfolgreich, erhältst du 
  :    : eine kleine Belohnung von mir.
 @>Script: activateQuest(:Quest54)
 @>Script: pbSetSelfSwitch(6,"A",true)
@@ -480146,9 +480432,9 @@ List of Event Commands:
    :              : $>Move Down
    :              : $>Move Down
   @>Wait: 20 frame(s)
-  @>Text: \me[Badge get]\xn[Bodhi]Du erhälst den 
+  @>Text: \me[Badge get]\xn[Bodhi]Du erhältst den 
    :    : Klartrugorden.\wtnp[110]
-  @>Script: $stats.set_time_to_badge(0)
+  @>Script: $stats.set_time_to_badge(5)
   :       : $player.badges[5] = true
   @>Control Switches: [0009: Defeated Gym 6] = ON
   @>Set Move Route: [Bodhi]
@@ -488100,6 +488386,9 @@ Stop Animation
 Trigger: Action Button
 
 List of Event Commands:
+@>Script: $game_temp.vs_transition_bg
+@>Script: $game_temp.vs_transition_bg = 
+:       : "Baojian"
 @>Script: setBattleRule("databoxStyle",
 :       : [:Basic, "{1}"])
 @>Control Switches: [0032: Fateful encounters] = ON
@@ -496081,7 +496370,7 @@ List of Event Commands:
  @>Text: Die Meloetta sind ganz begeistert von dir.
  @>Set Move Route: This event
   :              : $>Turn Down
- @>Text: Das erhälst du als Belohnung.
+ @>Text: Das erhältst du als Belohnung.
  @>Script: pbReceiveItem(:TM58)
  @>Text: Vielleicht schaffen wir mit unserem Tanz eines Tages 
   :    : auch den Durchbruch.
@@ -499755,7 +500044,7 @@ List of Event Commands:
   @>Text: \xn[Arenaleiterin Eira]Den hier hast du dir verdient.
   @>Text: \me[Badge get]\xn[Arenaleiterin Eira]Du erhältst den 
    :    : Nordlichtorden.\wtnp[110]
-  @>Script: $stats.set_time_to_badge(0)
+  @>Script: $stats.set_time_to_badge(6)
   :       : $player.badges[6] = true
   @>Text: \xn[Arenaleiterin Eira]Und als kleines Geschenk und 
    :    : Entschuldigung erhältst du noch das hier.
@@ -509094,7 +509383,7 @@ List of Event Commands:
       :    : gegangen.
      @>Text: \xn[Marvin]Die Stadt und auch ich haben dir einiges 
       :    : zu verdanken!
-     @>Text: \xn[Marvin]Was hälst du davon, wenn wir erstmal 
+     @>Text: \xn[Marvin]Was hältst du davon, wenn wir erstmal 
       :    : hier raus gehen?
      @>Text: \xn[Marvin]Wie müssen berichten, was hier 
       :    : vorgefallen ist.
@@ -518145,6 +518434,29 @@ Trigger: Action Button
 List of Event Commands:
 @>Play SE: 'Paper-Sound-Effect', 100, 100
 @>Script: pbShowMap
+@>
+
+#------------------------------------------------------------------------------
+Event ID: 015
+Event Name: EV015
+(X,Y): (023,017)
+
+Page #1
+Conditions
+None
+
+Graphic: NPC_Frau 4
+
+Autonomous Movement
+Type: Fixed
+Speed: 3: Slow
+Freq: 3: Low
+Options Enabled
+Move Animation
+Trigger: Action Button
+
+List of Event Commands:
+@>Script: pbOrdensErinnerung("Rosalie")
 @>
 
 #------------------------------------------------------------------------------
@@ -529815,6 +530127,8 @@ Trigger: Action Button
 List of Event Commands:
 @>Play SE: 'VESPIQUEN', 100, 100
 @>Wait: 20 frame(s)
+@>Script: setBattleRule("databoxStyle", 
+:       : [:Basic, "{1}"])
 @>Script: setBattleRule("cannotRun")
 :       : setBattleRule("outcome", 48)
 :       : setBattleRule("neverCapture")

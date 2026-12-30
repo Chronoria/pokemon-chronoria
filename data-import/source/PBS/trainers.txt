@@ -1281,7 +1281,7 @@ Pokemon = PERSIAN,36
     Nature = TIMID
 #-------------------------------
 [RIVAL1_Elisa,Elisa]
-LoseText = Wie konnte das passieren?
+LoseText = Nein! Wir waren so nah dran! ...Du warst trotzdem super, Felori.
 Pokemon = SPRIGATITO,5
     Moves = SCRATCH,TAILWHIP
     AbilityIndex = 0
@@ -1290,7 +1290,7 @@ Pokemon = SPRIGATITO,5
     Ball = POKEBALL
 #-------------------------------
 [RIVAL1_Elisa,Elisa,1]
-LoseText = Wie konnte das passieren?
+LoseText = Nein! Wir waren so nah dran! ...Du warst trotzdem super, Feurigel.
 Pokemon = CYNDAQUIL,5
     Moves = TACKLE,LEER
     AbilityIndex = 0
@@ -1300,7 +1300,7 @@ Pokemon = CYNDAQUIL,5
     Ball = POKEBALL
 #-------------------------------
 [RIVAL1_Elisa,Elisa,2]
-LoseText = Wie konnte das passieren?
+LoseText = Nein! Wir waren so nah dran! ...Du warst trotzdem super, Robball.
 Pokemon = POPPLIO,5
     Moves = POUND,GROWL
     AbilityIndex = 0

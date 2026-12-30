@@ -2,113 +2,113 @@
 [ROOKIEMEDALIST]
 Name = Sammler?
 Icon = ROOKIEMEDALIST
-Description = Für alle, die bereits 5 Medallien sammeln konnten.
-Tip = Je mehr Medallien, desto besser!
+Description = Für alle, die bereits 5 Medaillen sammeln konnten.
+Tip = Je mehr Medaillen, desto besser!
 #2-----------------------------------
 [SECONDMEDALIST]
 Name = Anfänger-Sammler
 Icon = SECONDMEDALIST
-Description = Für alle, die bereits 10 Medallien sammeln konnten.
-Tip = Je mehr Medallien, desto besser!
+Description = Für alle, die bereits 10 Medaillen sammeln konnten.
+Tip = Je mehr Medaillen, desto besser!
 #3-----------------------------------
 [ELITEMEDALIST]
 Name = Profi-Sammler
 Icon = ELITEMEDALIST
-Description = Für alle, die bereits 20 Medallien sammeln konnten.
-Tip = Du kannst sicher noch mehr Medallien sammeln!
+Description = Für alle, die bereits 20 Medaillen sammeln konnten.
+Tip = Du kannst sicher noch mehr Medaillen sammeln!
 #4-----------------------------------
 [MASTERMEDALIST]
 Name = Elite-Sammler
 Icon = MASTERMEDALIST
-Description = Für alle, die bereits 30 Medallien sammeln konnten.
-Tip = Gibt es überhaupt noch mehr Medallien? Na klar!
+Description = Für alle, die bereits 30 Medaillen sammeln konnten.
+Tip = Gibt es überhaupt noch mehr Medaillen? Na klar!
 #5-----------------------------------
 [LEGENDMEDALIST]
 Name = Legende
 Icon = LEGENDMEDALIST
 Rarity = Legendary
-Description = Für alle, die bereits 40 Medallien sammeln konnten.
-Tip = Du hast alle Medallien gesammelt! Eine wahre Legende!
+Description = Für alle, die bereits 40 Medaillen sammeln konnten.
+Tip = Du hast alle Medaillen gesammelt! Eine wahre Legende!
 #6-----------------------------------
 [DASABENTEUERBEGINNT]
 Name = Das Abenteuer beginnt
 Icon = DASABENTEUERBEGINNT
-Description = Eine Medallie für 10 gefangene Pokémon.
+Description = Eine Medaille für 10 gefangene Pokémon.
 Tip = Fange 10 verschiedene Pokémon.
 #7-----------------------------------
 [ERSTESCHRITTE]
 Name = Erste Schritte
 Icon = ERSTESCHRITTE
-Description = Eine Medallie für 25 gefangene Pokémon.
+Description = Eine Medaille für 25 gefangene Pokémon.
 Tip = Fange 25 verschiedene Pokémon.
 #8-----------------------------------
 [SAMMELALBUM]
 Name = Sammelalbum
 Icon = SAMMELALBUM
-Description = Eine Medallie für 50 gefangene Pokémon.
+Description = Eine Medaille für 50 gefangene Pokémon.
 Tip = Fange 50 verschiedene Pokémon.
 #9-----------------------------------
 [WELTENBUMMLER]
 Name = Weltenbummler
 Icon = WELTENBUMMLER
-Description = Eine Medallie für 100 gefangene Pokémon.
+Description = Eine Medaille für 100 gefangene Pokémon.
 Tip = Fange 100 verschiedene Pokémon.
 #10-----------------------------------
 [ERSTERMEILENSTEIN]
 Name = Erster Meilenstein
 Icon = ERSTERMEILENSTEIN
-Description = Eine Medallie für 150 gefangene Pokémon.
+Description = Eine Medaille für 150 gefangene Pokémon.
 Tip = Fange 150 verschiedene Pokémon.
 #11-----------------------------------
 [ESSINDNIEGENUG]
 Name = Es sind nie genug.
 Icon = ESSINDNIEGENUG
-Description = Eine Medallie für 200 gefangene Pokémon.
+Description = Eine Medaille für 200 gefangene Pokémon.
 Tip = Fange 200 verschiedene Pokémon.
 #12-----------------------------------
 [FASTEINVIERTEL]
 Name = Fast ein Viertel
 Icon = FASTEINVIERTEL
-Description = Eine Medallie für 250 gefangene Pokémon.
+Description = Eine Medaille für 250 gefangene Pokémon.
 Tip = Fange 250 verschiedene Pokémon.
 #13-----------------------------------
 [KEINEHALBENSACHEN]
 Name = Keine halben Sachen
 Icon = KEINEHALBENSACHEN
-Description = Eine Medallie für 400 gefangene Pokémon.
+Description = Eine Medaille für 400 gefangene Pokémon.
 Tip = Fange 400 verschiedene Pokémon.
 #14-----------------------------------
 [HALBZEIT]
 Name = Halbzeit
 Icon = HALBZEIT
-Description = Eine Medallie für 513 gefangene Pokémon.
+Description = Eine Medaille für 513 gefangene Pokémon.
 Tip = Fange 513 verschiedene Pokémon.
 #15-----------------------------------
 [ZWEITERMEILENSTEIN]
 Name = Zweiter Meilenstein
 Icon = ZWEITERMEILENSTEIN
-Description = Eine Medallie für 600 gefangene Pokémon.
+Description = Eine Medaille für 600 gefangene Pokémon.
 Tip = Fange 600 verschiedene Pokémon.
 #16-----------------------------------
 [KEINZURUECK]
 Name = Es gibt kein zurück mehr
 Icon = KEINZURUECK
 Rarity = Legendary
-Description = Eine Medallie für 650 gefangene Pokémon.
+Description = Eine Medaille für 650 gefangene Pokémon.
 Tip = Fange 650 verschiedene Pokémon.
 #17-----------------------------------
 [DREIVIERTEL]
 Name = Drei Viertel
 Icon = DREIVIERTEL
 Rarity = Legendary
-Description = Eine Medallie für 770 gefangene Pokémon.
+Description = Eine Medaille für 770 gefangene Pokémon.
 Tip = Fange 770 verschiedene Pokémon.
 #18-----------------------------------
 [ENDSPURT]
 Name = Endspurt
 Icon = ENDSPURT
 Rarity = Legendary
-Description = Eine Medallie für 926 gefangene Pokémon.
+Description = Eine Medaille für 926 gefangene Pokémon.
 Tip = Fange 926 verschiedene Pokémon.
 #19-----------------------------------
 [SCHNAPPSIEDIRALLE]
@@ -122,7 +122,7 @@ Tip = Fange 1000 verschiedene Pokémon.
 Name = Dritter Meilenstein
 Icon = DRITTERMEILENSTEIN
 Rarity = Legendary
-Description = Eine Medallie für 1026 gefangene Pokémon.
+Description = Eine Medaille für 1026 gefangene Pokémon.
 Tip = Fange sämtliche Pokémon.
 #21-----------------------------------
 [KAEFERSAMMLER]
@@ -134,26 +134,26 @@ Tip = Werde Mitglied im Käfersammler-Club.
 [KAEFERPROFI]
 Name = Käfer-Profi
 Icon = KAEFERPROFI
-Description = Eine Medallie für gelöste Aufgaben im Käfersammler-Club.
+Description = Eine Medaille für gelöste Aufgaben im Käfersammler-Club.
 Tip = Erledige Aufgaben im Käfersammler-Club.
 #23-----------------------------------
 [KAEFEREXPERTE]
 Name = Käfer-Experte
 Icon = KAEFEREXPERTE
-Description = Eine Medallie für gelöste Aufgaben im Käfersammler-Club.
+Description = Eine Medaille für gelöste Aufgaben im Käfersammler-Club.
 Tip = Erledige Aufgaben im Käfersammler-Club.
 #24-----------------------------------
 [OBERKAEFERLING]
 Name = Oberkäferling
 Icon = OBERKAEFERLING
-Description = Eine Medallie für das erledigen aller Aufgaben im Käfersammler-Club.
+Description = Eine Medaille für das erledigen aller Aufgaben im Käfersammler-Club.
 Tip = Erledige alle Aufgaben im Käfersammler-Club.
 #25-----------------------------------
 [KAEFERMODUL]
 Name = Käfer-Modul
 Icon = KAEFERMODUL
 Rarity = Legendary
-Description = Eine Medallie für den Erhalt eines Genesect.
+Description = Eine Medaille für den Erhalt eines Genesect.
 Tip = Erhalte ein Genesect.
 Condition = Caught,GENESECT
 #26-----------------------------------
@@ -166,149 +166,149 @@ Tip = Werde Mitglied im Geister-Club.
 [GEISTERANFAENGER]
 Name = Geister-Profi
 Icon = GEISTERANFAENGER
-Description = Eine Medallie für gelöste Aufgaben im Geister-Club.
+Description = Eine Medaille für gelöste Aufgaben im Geister-Club.
 Tip = Erledige Aufgaben im Geister-Club.
 #28-----------------------------------
 [GEISTERPROFI]
 Name = Geister-Experte
 Icon = GEISTERPROFI
-Description = Eine Medallie für gelöste Aufgaben im Geister-Club.
+Description = Eine Medaille für gelöste Aufgaben im Geister-Club.
 Tip = Erledige Aufgaben im Geister-Club.
 #29-----------------------------------
 [GEISTERMEISTER]
 Name = Geister-Meister
 Icon = GEISTERMEISTER
-Description = Eine Medallie für gelöste Aufgaben im Geister-Club.
+Description = Eine Medaille für gelöste Aufgaben im Geister-Club.
 Tip = Erledige Aufgaben im Geister-Club.
 #30-----------------------------------
 [NINJATOM]
 Name = Wunderwache
 Icon = NINJATOM
 Rarity = Legendary
-Description = Eine Medallie für den Erhalt eines Ninjatom.
+Description = Eine Medaille für den Erhalt eines Ninjatom.
 Tip = Erhalte ein Ninjatom.
 Condition = Caught,SHEDINJA
 #31-----------------------------------
 [ANGEL]
 Name = Angler
 Icon = ANGEL
-Description = Eine Medallie für gelöste Aufgaben im Angel-Club.
+Description = Eine Medaille für gelöste Aufgaben im Angel-Club.
 Tip = Erledige Aufgaben im Angel-Club.
 #32-----------------------------------
 [ANGEL1]
 Name = Angel-Profi
 Icon = ANGEL1
-Description = Eine Medallie für gelöste Aufgaben im Angel-Club.
+Description = Eine Medaille für gelöste Aufgaben im Angel-Club.
 Tip = Erledige Aufgaben im Angel-Club.
 #33-----------------------------------
 [ANGEL2]
 Name = Angel-Experte
 Icon = ANGEL2
-Description = Eine Medallie für gelöste Aufgaben im Angel-Club.
+Description = Eine Medaille für gelöste Aufgaben im Angel-Club.
 Tip = Erledige Aufgaben im Angel-Club.
 #34----------------------------------
 [ANGEL3]
 Name = Angel-Meister
 Icon = ANGEL3
-Description = Eine Medallie für gelöste Aufgaben im Angel-Club.
+Description = Eine Medaille für gelöste Aufgaben im Angel-Club.
 Tip = Erledige alle Aufgaben im Angel-Club.
 #35-----------------------------------Noch zu bearbeiten
 [WASSERSPORT]
 Name = Wassersport
 Icon = WASSERSPORT
 Rarity = Legendary
-Description = Eine Medallie für den Erhalt eines Keldeo.
+Description = Eine Medaille für den Erhalt eines Keldeo.
 Condition = Caught,KELDEO
 #36-----------------------------------
 [SANDIMGETRIEBE]
 Name = Sand im Getriebe
 Icon = ARCH
-Description = Du erhälst diese Medallie, wenn du Mitglied im Archäologen-Club wirst.
+Description = Du erhältst diese Medaille, wenn du Mitglied im Archäologen-Club wirst.
 Tip = Erledige Aufgaben im Archäologen-Club.
 #37-----------------------------------
 [SANDKASTENGRAEBER]
 Name = Sandkastengräber
 Icon = ARCH1
-Description = Eine Medallie für gelöste Aufgaben im Archäologen-Club.
+Description = Eine Medaille für gelöste Aufgaben im Archäologen-Club.
 Tip = Erledige Aufgaben im Archäologen-Club.
 #38-----------------------------------
 [RUINENFORSCHER]
 Name = Ruinenforscher
 Icon = ARCH2
-Description = Eine Medallie für gelöste Aufgaben im Archäologen-Club.
+Description = Eine Medaille für gelöste Aufgaben im Archäologen-Club.
 Tip = Erledige Aufgaben im Archäologen-Club.
 #39----------------------------------
 [GRABSCHAENDER]
 Name = Grabschänder
 Icon = ARCH3
-Description = Eine Medallie für gelöste Aufgaben im Archäologen-Club.
+Description = Eine Medaille für gelöste Aufgaben im Archäologen-Club.
 Tip = Erledige alle Aufgaben im Archäologen-Club.
 #40-----------------------------------Noch zu bearbeiten
 [REGIGIGAS]
 Name = Tiefer Schlaf
 Icon = REGIGIGAS
 Rarity = Legendary
-Description = Eine Medallie für den Erhalt eines Regigigas.
+Description = Eine Medaille für den Erhalt eines Regigigas.
 Condition = Caught,REGIGIGAS
 #41-----------------------------------
 [FLUGSTUNDEN]
 Name = I believe...
 Icon = FLUG
-Description = Eine Medallie für gelöste Aufgaben im Vogelfänger-Club.
+Description = Eine Medaille für gelöste Aufgaben im Vogelfänger-Club.
 Tip = Erledige Aufgaben im Vogelfänger-Club.
 #42-----------------------------------
 [TAUBENFEUTTERER]
 Name = Taubenfütterer
 Icon = FLUG1
-Description = Eine Medallie für gelöste Aufgaben im Vogelfänger-Club.
+Description = Eine Medaille für gelöste Aufgaben im Vogelfänger-Club.
 Tip = Erledige Aufgaben im Vogelfänger-Club.
 #43-----------------------------------
 [FLUGHOERNCHEN]
 Name = Flughörnchen
 Icon = FLUG2
-Description = Eine Medallie für gelöste Aufgaben im Vogelfänger-Club.
+Description = Eine Medaille für gelöste Aufgaben im Vogelfänger-Club.
 Tip = Erledige Aufgaben im Vogelfänger-Club.
 #44----------------------------------
 [ORNITHOLOGE]
 Name = Ornithologe
 Icon = FLUG3
-Description = Eine Medallie für gelöste Aufgaben im Vogelfänger-Club.
+Description = Eine Medaille für gelöste Aufgaben im Vogelfänger-Club.
 Tip = Erledige alle Aufgaben im Vogelfänger-Club.
 #45-----------------------------------Noch zu bearbeiten
 [HIMMELSKOENIGE]
 Name = Himmelskönige
 Icon = HIMMELSKOENIGE
 Rarity = Legendary
-Description = Fange Arktos, Zapdos und Lavados, um dir diese Medallie zu verdienen.
+Description = Fange Arktos, Zapdos und Lavados, um dir diese Medaille zu verdienen.
 Condition = Caught,ARTICUNO,Caught,ZAPDOS,Caught,MOLTRES
 #46-----------------------------------
 [DRACHENZAEHMEN]
 Name = Drachenzähmen
 Icon = DRACHEN
-Description = Eine Medallie für gelöste Aufgaben im Drachen-Club.
+Description = Eine Medaille für gelöste Aufgaben im Drachen-Club.
 Tip = Erledige Aufgaben im Drachen-Club.
 #47-----------------------------------
 [OHNEZAHN]
 Name = Ohnezahn
 Icon = DRACHEN1
-Description = Eine Medallie für gelöste Aufgaben im Drachen-Club.
+Description = Eine Medaille für gelöste Aufgaben im Drachen-Club.
 Tip = Erledige Aufgaben im Drachen-Club.
 #48-----------------------------------
 [DRACHENREITER]
 Name = Drachenreiter
 Icon = DRACHEN2
-Description = Eine Medallie für gelöste Aufgaben im Drachen-Club.
+Description = Eine Medaille für gelöste Aufgaben im Drachen-Club.
 Tip = Erledige Aufgaben im Drachen-Club.
 #49----------------------------------
 [TARGARYEN]
 Name = Targaryen
 Icon = DRACHEN3
-Description = Eine Medallie für gelöste Aufgaben im Drachen-Club.
+Description = Eine Medaille für gelöste Aufgaben im Drachen-Club.
 Tip = Erledige alle Aufgaben im Drachen-Club.
 #50-----------------------------------Noch zu bearbeiten
 [SHENLONG]
 Name = Shenlong?
 Icon = SHENLONG
 Rarity = Legendary
-Description = Eine Medallie für den Erhalt eines Rayquaza.
+Description = Eine Medaille für den Erhalt eines Rayquaza.
 Condition = Caught,RAYQUAZA

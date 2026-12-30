@@ -4635,7 +4635,7 @@ Accuracy = 0
 TotalPP = 10
 Target = BothSides
 FunctionCode = StartHailWeather
-Description = Erzeugt 5 Runden lang Hagel; schädigt alle Pokémon außer Eis-Pokémon.
+Description = Erzeugt 5 Runden lang Schnee; erhöht die Verteidigung von Eis-Pokémon.
 #-------------------------------
 [HAZE]
 Name = Dunkelnebel
